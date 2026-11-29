@@ -58,7 +58,6 @@ p{margin:0;text-wrap:pretty}
 
 .stage{background:var(--well);border:1px solid var(--line2);border-radius:16px;padding:20px 24px}
 .split{display:grid;gap:22px;align-items:stretch}
-.split-60{grid-template-columns:1.45fr 1fr}
 .split-65{grid-template-columns:1.65fr 1fr}
 .row{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}
 .card{flex:1;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
@@ -68,10 +67,6 @@ p{margin:0;text-wrap:pretty}
 .stat-hero{background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
 .stat-hero .card{flex:0 0 auto}
 .big-num{font:700 clamp(44px,4.8vw,68px)/1.05 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-0.03em}
-.mini-rule{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--well);border:1px solid var(--line);font-size:16px;color:var(--ink-soft)}
-.mini-swatch{display:inline-flex;gap:5px;flex:none}
-.mini-swatch i{width:16px;height:26px;border-radius:4px;background:var(--cream);display:block}
-.mini-swatch i.alt{background:var(--brown)}
 
 .btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn{background:#216b5c;color:#ffffff;border:1px solid transparent;border-radius:10px;padding:10px 17px;font:700 15.5px/1.35 var(--sans);cursor:pointer;transition:background .15s ease,border-color .15s ease}
@@ -100,7 +95,7 @@ section.hero > .wrap{position:relative;z-index:1;gap:22px;max-width:1480px}
 .hero-sub{margin-top:-8px;font:400 clamp(22px,2.2vw,32px)/1.35 var(--sans);color:var(--ink-soft);text-wrap:balance}
 .steps3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-top:10px}
 .st3{background:rgba(24,32,28,.94);border:1px solid var(--line2);border-radius:16px;padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px}
-.st3 svg{width:100%;height:auto;display:block;background:var(--well);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.st3>svg{width:100%;height:auto;display:block;background:var(--well);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
 .st3-v{display:flex;align-items:center;gap:11px;font:700 clamp(24px,2.2vw,31px)/1.15 var(--sans);color:var(--ink)}
 .st3-v i{font:700 15px var(--mono);font-style:normal;width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--well);border:1px solid var(--line2);color:var(--muted)}
 .st3-t{font-size:clamp(17px,1.55vw,21px);line-height:1.35;color:var(--ink-soft)}
@@ -141,10 +136,19 @@ section.hero > .wrap{position:relative;z-index:1;gap:22px;max-width:1480px}
 .ptest-h i{font:700 15px var(--mono);font-style:normal;width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--muted);color:var(--ink)}
 .ptest-h b{display:block;font:700 21px/1.2 var(--sans);color:var(--ink)}
 .ptest-h span{display:block;font-size:15.5px;line-height:1.35;color:var(--ink-soft)}
+.ptest-h .song{display:flex;align-items:center;gap:7px;margin-top:3px;font:700 17px/1.3 var(--sans);font-style:normal;color:var(--gold)}
+.ptest-h .song svg{flex:none;width:17px;height:17px}
 .ptest svg{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 .ptest-r{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:17px;color:var(--ink-soft)}
 .ptest-r b{font:700 26px/1.1 var(--mono);white-space:nowrap}
 .ptest-r small{flex-basis:100%;font-size:14px;color:var(--muted);margin-top:-2px}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vd{display:flex;align-items:center;gap:14px;padding:13px 18px;border-radius:14px;border:1px solid}
+.vd .ico{width:32px;height:32px;margin:0}
+.vd b{display:block;font:700 clamp(20px,1.9vw,26px)/1.2 var(--sans);color:var(--ink)}
+.vd small{display:block;font-size:16px;line-height:1.35;color:var(--ink-soft);margin-top:2px}
+.vd.ok{background:var(--teal-s);border-color:#3a6a5e}
+.vd.no{background:var(--red-s);border-color:#7c4043}
 .t5{padding:12px 14px;gap:7px}
 .t5 h3{font-size:20px}
 
@@ -155,7 +159,13 @@ section.hero > .wrap{position:relative;z-index:1;gap:22px;max-width:1480px}
 .cols8 .c8 span{font:600 12.5px/1.35 var(--sans)}
 .cols8 .ok{background:var(--teal-s);border:1px solid #3a6a5e;color:var(--teal)}
 .cols8 .br{background:var(--red-s);border:1.5px dashed var(--red);color:var(--red)}
-
+.colbar{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.colbar .btn{padding:8px 13px;font-size:14.5px}
+.colbar .result{min-height:0;padding:8px 14px;font-size:15.5px;line-height:1.4}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fact{display:flex;align-items:center;gap:14px;padding:9px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line2)}
+.fact b{font:700 clamp(26px,2.6vw,34px)/1 var(--mono);white-space:nowrap}
+.fact span{font-size:15.5px;line-height:1.35;color:var(--ink-soft)}
 /* Slide 7 Grid 438 */
 .grid438{display:grid;grid-template-columns:repeat(30,1fr);gap:4px}
 .grid438 i{aspect-ratio:1;border-radius:3px;background:#242f29;display:block;transition:transform .15s ease,background .15s ease}
@@ -311,11 +321,12 @@ nav a:hover{text-decoration:underline;text-underline-offset:3px}
 svg text{user-select:none}
 
 @media(max-width:980px){
-  .split-60,.split-65,.pair,.qa-tray,.sim-grid,.steps3{grid-template-columns:1fr}
+  .split-65,.verdict,.pair,.qa-tray,.sim-grid,.steps3{grid-template-columns:1fr}
   .rules4{grid-template-columns:1fr 1fr}
   .st3-arr{display:none}
   .top5{grid-template-columns:repeat(2,1fr)}
   .cols8{grid-template-columns:repeat(4,1fr)}
+  .colbar,.facts3{grid-template-columns:1fr}
   .step.s2,.step.s3{margin-left:0}
   .grid438{grid-template-columns:repeat(22,1fr)}
   nav .hint{display:none}
@@ -392,99 +403,105 @@ svg text{user-select:none}
     <p class="cue" style="max-width:none">Nunca ponemos <span class="mono">0</span> donde faltan nudos (12,628 cuerdas). Quitamos <b>963 filas vacías</b> sin color ni valor y dejamos intactas 815 cuerdas reales.</p>
   </div>
 </section>
-<!-- 4 · BARAJAR ES VARA BAJA -->
+<!-- 4 · GANARLE AL AZAR NO PRUEBA HUÁNUCO -->
 <section>
   <div class="wrap">
-    <h2>Ganarle al barajado es demasiado fácil</h2>
-    <div class="split split-60">
-      <div class="stage" style="display:grid;gap:12px">
-        <div style="display:grid;gap:6px">
-          <div class="mono" style="font-size:13.5px;color:var(--muted)">PLANTILLA</div>
-          <svg id="shTpl" viewBox="0 0 670 57" width="100%"></svg>
-          <div class="mono" style="font-size:13.5px;color:var(--teal)">ORIGINAL · <span id="shRealScore"></span></div>
-          <svg id="shReal" viewBox="0 0 670 57" width="100%"></svg>
-          <div class="mono" style="font-size:13.5px;color:var(--accent)">BARAJADO · <span id="shMixScore">...</span></div>
-          <svg id="shMix" viewBox="0 0 670 57" width="100%"></svg>
-        </div>
-        <div class="btns">
-          <button class="btn play" id="shPlay" data-play></button>
-          <button class="btn alt" id="shOne">Barajar 1 vez</button>
-          <button class="btn gold" id="shMany">Barajar 1,000 veces</button>
-          <button class="btn alt" id="shReset">Reiniciar</button>
-        </div>
-        <svg id="shHist" viewBox="0 0 670 130" width="100%"></svg>
-        <div class="result" id="shMsg"></div>
+    <h2 style="max-width:none">Ganarle al azar no prueba Huánuco</h2>
+    <p class="lead" style="margin-top:-6px;max-width:none">Hasta una regla de kínder le gana al barajado en casi la mitad de los quipus.</p>
+    <div class="steps3" style="margin-top:0">
+      <div class="st3">
+        <svg id="s4a" viewBox="0 0 300 132" role="img" aria-label="Un quipu de 12 cuerdas claras y café; nueve parejas de cuerdas vecinas tienen el mismo color"></svg>
+        <div class="st3-v"><i>1</i>Una regla de kínder</div>
+        <p class="st3-t">Dos cuerdas vecinas tienen el mismo color. Nada más.</p>
       </div>
-
-      <div class="stat-hero">
-        <div class="big-num gold">46–47 %</div>
-        <p class="cap" style="font-size:21px">de los quipus reales <b>le ganan al barajado</b> con una regla muy simple:</p>
-        <div class="mini-rule">
-          <span class="mini-swatch" aria-hidden="true"><i></i><i></i><i class="alt"></i><i class="alt"></i></span>
-          <span><b>“Dos cuerdas vecinas tienen el mismo color”</b></span>
+      <svg class="st3-arr" width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+      <div class="st3">
+        <svg id="s4b" viewBox="0 0 300 132" role="img" aria-label="El mismo quipu con las cuerdas barajadas: casi siempre hay menos parejas del mismo color"></svg>
+        <div class="st3-v"><i>2</i>La barajamos</div>
+        <p class="st3-t" id="s4Msg"></p>
+        <div class="btns" style="margin-top:2px">
+          <button class="btn play" id="s4Play" data-play></button>
+          <button class="btn alt" id="s4One">1 vez</button>
         </div>
-        <p class="cap" style="font-size:18.5px;color:var(--muted)">Ganarle al azar solo dice que el quipu <b>tiene algún orden</b>. No prueba que sea como Huánuco.</p>
-        <div class="chip y" style="align-self:flex-start">Siguiente paso: probar el Top 5 con controles más duros</div>
+      </div>
+      <svg class="st3-arr" width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+      <div class="st3 key">
+        <svg id="s4c" viewBox="0 0 300 132" role="img" aria-label="De cada 100 quipus, 46 o 47 le ganan al barajado con esa regla"></svg>
+        <div class="st3-v"><i>3</i>Casi la mitad gana</div>
+        <p class="st3-t">de los quipus le ganan al barajado con la regla de kínder.</p>
       </div>
     </div>
-    <p class="cue">Si casi la mitad del corpus pasa una prueba tan simple, ganarle al barajado es solo el primer filtro.</p>
+    <div class="verdict">
+      <div class="vd ok">
+        <span class="ico ico-ok"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-6.5"/></svg></span>
+        <div><b>Tiene algún orden</b><small>ganarle al azar es el examen de bicicleta</small></div>
+      </div>
+      <div class="vd no">
+        <span class="ico ico-no"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7"/></svg></span>
+        <div><b>No prueba que sea como Huánuco</b><small>Huánuco pide licencia de camión</small></div>
+      </div>
+    </div>
+    <p class="cue" style="max-width:none">Ganarle al barajado es solo el primer filtro. <b>Siguiente lámina:</b> le subimos la vara al Top 5.</p>
   </div>
 </section>
-
 <!-- 5 · TOP 5 BAJO EXÁMENES DUROS -->
 <section>
-  <div class="wrap">
-    <h2 style="max-width:none">Nuestro Top 5 bajo dos pruebas duras</h2>
+  <div class="wrap" style="gap:8px">
+    <h2 style="max-width:none">Atacamos nuestro Top 5 con dos pruebas duras</h2>
     <div class="pair">
       <div class="ptest">
-        <div class="ptest-h"><i>1</i><div><b>Dentro del grupo</b><span>Las cuerdas se revuelven, sin salir de su grupo.</span></div></div>
+        <div class="ptest-h"><i>1</i><div><b>Dentro del grupo</b><span>Las cuerdas se revuelven, sin salir de su grupo.</span><em class="song"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.8 12V3.2l7.2-1.6V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="4" cy="12.2" rx="2.3" ry="1.8" fill="currentColor"/><ellipse cx="11.2" cy="10.2" rx="2.3" ry="1.8" fill="currentColor"/></svg>Es como revolver las líneas de cada verso</em></div></div>
         <svg id="pgIn" viewBox="0 0 540 112" width="100%" role="img" aria-label="Un quipu con tres grupos: las cuerdas de cada grupo se revuelven sin salir de su grupo"></svg>
-        <div class="ptest-r"><span>¿Importa el orden de adentro?</span><b class="teal">2 de 5 sí</b></div>
+        <div class="ptest-r"><span>¿Importa el orden de adentro?</span><b class="teal">2 de 5 sí</b><small>Si al revolver se arruina la canción, el orden fino importa: prueba más fuerte.</small></div>
       </div>
       <div class="ptest">
-        <div class="ptest-h"><i>2</i><div><b>Orden de bloques</b><span>Cada grupo queda intacto, pero cambia de lugar.</span></div></div>
+        <div class="ptest-h"><i>2</i><div><b>Orden de bloques</b><span>Cada grupo queda intacto, pero cambia de lugar.</span><em class="song"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.8 12V3.2l7.2-1.6V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="4" cy="12.2" rx="2.3" ry="1.8" fill="currentColor"/><ellipse cx="11.2" cy="10.2" rx="2.3" ry="1.8" fill="currentColor"/></svg>Es como cambiar de lugar los versos</em></div></div>
         <svg id="pgBl" viewBox="0 0 540 112" width="100%" role="img" aria-label="Un quipu con tres grupos: los grupos enteros cambian de lugar"></svg>
-        <div class="ptest-r"><span>¿Importa el orden de los grupos?</span><b class="red">0 de 5</b><small>prueba débil: con pocos grupos casi no decide</small></div>
+        <div class="ptest-r"><span>¿Importa el orden de los grupos?</span><b class="red">0 de 5</b><small>Cambias los versos de lugar y casi suena igual. Prueba más débil: con pocos grupos casi no decide.</small></div>
       </div>
     </div>
     <div class="top5" id="top5"></div>
-    <p class="cue" style="max-width:none">Presentamos estos cinco como una <b>lista de trabajo para revisar con un arqueólogo</b>, no como quipus confirmados de Huánuco.</p>
+    <p class="cue" style="max-width:none">Estos 5 son una <b>lista de trabajo para un arqueólogo</b>, no quipus confirmados de Huánuco. <b>Siguiente iteración:</b> las mismas pruebas con más de 5.</p>
   </div>
 </section>
 
 <!-- 6 · EL GIRO QU0168 -->
 <section>
-  <div class="wrap" style="gap:14px">
-    <h2 style="max-width:34ch">Un quipu descartado tenía las cuentas exactas</h2>
-    <div class="stage" style="display:grid;gap:11px;padding:15px 20px">
-      <div class="mono" style="font-size:14px;color:var(--ink-soft)">QU0168 · AS156 (Pachacamac · puesto #46/171 en parecido) · cada cabecera suma sus 7 cuerdas</div>
-      <svg id="colSvg" viewBox="0 0 1120 225" width="100%"></svg>
-      <div class="btns">
-        <button class="btn play" id="cPlay" data-play></button>
-        <button class="btn warn" id="cZero">Poner 0 en la rota</button>
-        <button class="btn gold" id="cNull">Dejarla vacía (NULL)</button>
-        <button class="btn" id="cFill">¿Cuánto faltaba?</button>
-        <button class="btn alt" id="cReset">Reiniciar</button>
+  <div class="wrap" style="gap:8px">
+    <h2 style="max-width:none">El quipu que descartamos sabía sumar</h2>
+    <p class="lead" style="margin-top:-4px;max-width:none">No es un gemelo de Huánuco: la cuerda de arriba marca el total de las cuerdas de abajo.</p>
+    <div class="stage" style="display:grid;gap:8px;padding:12px 20px 12px">
+      <div class="mono" style="font-size:14px;color:var(--ink-soft)">QU0168 · AS156 · Pachacamac · puesto #46 de 171 en parecido</div>
+      <svg id="colSvg" viewBox="0 0 1120 200" width="100%" role="img" aria-label="Una cabecera de 350 y siete cuerdas que cuelgan de ella; la tercera es un cabo roto"></svg>
+      <div class="colbar">
+        <div class="btns">
+          <button class="btn play" id="cPlay" data-play></button>
+          <button class="btn warn" id="cZero">Poner 0</button>
+          <button class="btn gold" id="cNull">Dejarla vacía</button>
+          <button class="btn" id="cFill">¿Cuánto faltaba?</button>
+          <button class="btn alt" id="cReset">Reiniciar</button>
+        </div>
+        <div class="result" id="colMsg"></div>
       </div>
-      <div class="result" id="colMsg" style="min-height:46px;padding:10px 14px;font-size:16px"></div>
     </div>
-    <div style="display:grid;gap:9px">
-      <div class="cols8">
-        <div class="c8 ok"><b>160</b><span>exacta</span></div>
-        <div class="c8 br"><b>350</b><span>rota (−50)</span></div>
-        <div class="c8 ok"><b>160</b><span>exacta</span></div>
-        <div class="c8 ok"><b>330</b><span>exacta</span></div>
-        <div class="c8 ok"><b>140</b><span>exacta</span></div>
-        <div class="c8 br"><b>360</b><span>rota (−104)</span></div>
-        <div class="c8 ok"><b>140</b><span>exacta</span></div>
-        <div class="c8 ok"><b>360</b><span>exacta</span></div>
-      </div>
-      <p class="cap" style="font-size:17.5px"><b>Las 6 columnas completas cuadran exacto</b>; las únicas 2 que fallan son las 2 con cabos rotos (Ascher, 1978). Repitiendo toda la búsqueda en <b>20,000 barajados</b>, el azar llegó como máximo a <b>1</b>. En Ica, <span class="mono">QU0131</span> (<span class="mono">AS120</span>) cuadra <b>7 de 8</b>.</p>
+    <div class="cols8">
+      <div class="c8 ok"><b>160</b><span>exacta</span></div>
+      <div class="c8 br"><b>350</b><span>rota (−50)</span></div>
+      <div class="c8 ok"><b>160</b><span>exacta</span></div>
+      <div class="c8 ok"><b>330</b><span>exacta</span></div>
+      <div class="c8 ok"><b>140</b><span>exacta</span></div>
+      <div class="c8 br"><b>360</b><span>rota (−104)</span></div>
+      <div class="c8 ok"><b>140</b><span>exacta</span></div>
+      <div class="c8 ok"><b>360</b><span>exacta</span></div>
     </div>
-    <p class="cue" style="padding-top:9px;font-size:15.5px">Aquí el propio quipu muestra por qué una cuerda sin nudos no es un cero: poner 0 rompe una suma real.</p>
+    <div class="facts3">
+      <div class="fact"><b class="teal">6 de 6</b><span>columnas completas suman exacto. Las 2 que fallan son las 2 con cabo roto.</span></div>
+      <div class="fact"><b class="gold">6 vs 1</b><span>QU0168 tiene 6. Al repetir toda la búsqueda en 20,000 barajados, el azar llegó a 1.</span></div>
+      <div class="fact"><b class="red">#46</b><span>en parecido a Huánuco: el motor lo descartó porque no veía las sumas.</span></div>
+    </div>
+    <p class="cue" style="max-width:none;padding-top:8px;font-size:15px"><b>La regla:</b> <span class="mono">cabecera = suma</span>, en columnas de 2 a 12 cuerdas y 3 o más repeticiones. Solo cuentan las completas. Ascher, 1978; recuperado a ciegas.</p>
   </div>
 </section>
-
 <!-- 7 · INKAWASI -->
 <section>
   <div class="wrap">
@@ -1088,70 +1105,61 @@ function drawNullHist(svg,scores,obs,upto,label){
  G.forEach((g,j)=>{g.style.cursor='pointer';g.style.transition='opacity .25s ease';g.addEventListener('click',()=>show(sel===j?-1:j))});
  show(-1);
 })();
-/* ---------- 4 · barajar ---------- */
-const TPL='CCCCCCBCBCBCBCBC'.split('');
-const REAL=TPL.slice();[REAL[4],REAL[6]]=[REAL[6],REAL[4]];
-const colr={C:'#ece0c4',B:'#9c6844'};
-function drawBars(id,arr,ref){
- const svg=$(id);svg.innerHTML='';
- S('rect',{x:2,y:2,width:666,height:9,rx:4.5,fill:'url(#qRope)'},svg);
- arr.forEach((c,i)=>{
-  const ok=ref&&ref[i]===c;
-  const x=8+i*41;
-  drawCord(svg,{x:x+3,top:10,w:27,h:43,code:c==='C'?'W':'AB',val:0,tip:`Posición ${i+1} · cuerda ${c==='C'?'clara':'café'}`+(ref?(ok?' · coincide con la plantilla':' · no coincide'):'')});
-  if(ref){
-   S('rect',{x:x+1,y:9,width:31,height:46,rx:9,fill:'none',stroke:ok?'#7ad0be':'#f0908e','stroke-width':2.6},svg);
-   if(!ok)S('path',{d:`M ${x+11} 25 L ${x+22} 36 M ${x+22} 25 L ${x+11} 36`,stroke:'#0a0f0c','stroke-width':3,'stroke-linecap':'round',opacity:.75},svg);
+/* ---------- 4 · regla tonta, barajado, casi la mitad ---------- */
+(function(){
+ const SOFT='#cfd7d1',TEAL='#7ad0be',RED='#f0908e',GOLD='#dfb96a';
+ const MONO='ui-monospace,Menlo,monospace';
+ const REAL='CCCBBBBBBCCC'.split(''),EX='CCBCBBCBCCBB'.split('');
+ const pairs=a=>{let n=0;for(let i=1;i<a.length;i++)if(a[i]===a[i-1])n++;return n};
+ const GOAL=pairs(REAL);
+ function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ function quipu(svg,arr,label,col){
+  svg.innerHTML='';
+  S('rect',{x:14,y:8,width:272,height:9,rx:4.5,fill:'url(#qRope)'},svg);
+  arr.forEach((c,i)=>drawCord(svg,{x:22+i*22,top:20,w:14,h:58,code:c==='C'?'W':'AB',val:0}));
+  for(let i=1;i<arr.length;i++)if(arr[i]===arr[i-1]){
+   const a=22+(i-1)*22+7,b=22+i*22+7;
+   S('path',{d:`M${a} 84V92H${b}V84`,fill:'none',stroke:TEAL,'stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'},svg);
   }
- });
-}
-function score(a){let s=0;for(let i=0;i<16;i++)if(a[i]===TPL[i])s++;return s}
-let hist=new Array(17).fill(0),nSh=0;
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function drawHist(){
- const svg=$('shHist');svg.innerHTML='';const mx=Math.max(1,...hist);
- for(let s=0;s<=16;s++){
-  const h=hist[s]/mx*78;
-  S('rect',{x:16+s*38,y:106-h,width:30,height:Math.max(h,1.5),rx:4,fill:s>=score(REAL)?'#f0908e':'#44574d'},svg);
-  T(s,{x:31+s*38,y:124,'text-anchor':'middle','font-size':12.5,fill:'#9fb0a5','font-family':'ui-monospace,Menlo'},svg);
+  T(label,{x:150,y:121,'text-anchor':'middle','font-size':17,'font-weight':700,fill:col,'font-family':MONO},svg);
  }
- const x=31+score(REAL)*38;
- S('line',{x1:x,y1:22,x2:x,y2:106,stroke:'#7ad0be','stroke-width':2.5,'stroke-dasharray':'5 4'},svg);
- T('Original (14)',{x:x,y:15,'text-anchor':'middle','font-size':13.5,'font-weight':700,fill:'#7ad0be'},svg);
-}
-function shMsg(){
- const real=score(REAL),m=$('shMsg');
- if(nSh<=1){m.className='result';m.textContent=`El original logra ${real}/16. Al barajarlo cae a 6/16. Pulsa “Reproducir” para verlo barajar en vivo.`;return}
- const ge=hist.slice(real).reduce((a,b)=>a+b,0);
- m.className='result '+(ge/nSh<0.05?'good':'mid');
- m.textContent=`${nSh.toLocaleString('es')} barajados: solo ${ge} llegaron a ${real}/16 o más (${(100*ge/nSh).toFixed(1)}%). Descarta azar puro, pero no alcanza para confirmar Huánuco.`;
-}
-function resetSh(){
- hist=new Array(17).fill(0);nSh=0;
- drawBars('shTpl',TPL);drawBars('shReal',REAL,TPL);$('shRealScore').textContent=score(REAL)+' / 16 coinciden';
- const demo='BCBCBCCBCBCCCCCC'.split('');
- const ds=score(demo);hist[ds]=1;nSh=1;drawBars('shMix',demo,TPL);$('shMixScore').textContent=ds+' / 16 coinciden (ejemplo)';
- drawHist();shMsg();
-}
-let shTimer=null;
-function stopSh(label){if(shTimer){clearTimeout(shTimer);shTimer=null}$('shPlay').innerHTML=label||(IC_PLAY+' Reproducir')}
-$('shOne').onclick=()=>{stopSh();const m=shuffle(REAL);const s=score(m);hist[s]++;nSh++;drawBars('shMix',m,TPL);$('shMixScore').textContent=s+' / 16 coinciden';drawHist();shMsg()};
-$('shMany').onclick=()=>{stopSh();let m;for(let i=0;i<1000;i++){m=shuffle(REAL);hist[score(m)]++;nSh++}drawBars('shMix',m,TPL);$('shMixScore').textContent=score(m)+' / 16 (último)';drawHist();shMsg()};
-$('shReset').onclick=()=>{stopSh();resetSh()};resetSh();stopSh();
-$('shPlay').onclick=()=>{
- if(shTimer){stopSh(IC_PLAY+' Continuar');return}
- if(nSh>=1000)resetSh();
- $('shPlay').innerHTML=IC_PAUSE+' Pausar';
- const step=()=>{
-  const batch=nSh<25?1:nSh<150?6:30;let m;
-  for(let i=0;i<batch&&nSh<1000;i++){m=shuffle(REAL);hist[score(m)]++;nSh++}
-  drawBars('shMix',m,TPL);$('shMixScore').textContent=score(m)+' / 16 coinciden';drawHist();shMsg();
-  if(nSh>=1000){shTimer=null;$('shPlay').innerHTML=IC_REPLAY+' Repetir';return}
-  shTimer=setTimeout(step,nSh<25?380:nSh<150?130:60);
- };
- step();
-};
+ const noun=n=>`${n} ${n===1?'pareja':'parejas'}`;
+ quipu($('s4a'),REAL,noun(GOAL)+' iguales',TEAL);
 
+ const msg=$('s4Msg');
+ let tot=0,hit=0,last=pairs(EX),timer=null,paused=false;
+ function show(a){last=pairs(a);quipu($('s4b'),a,noun(last),last>=GOAL?TEAL:RED)}
+ function say(){
+  if(tot<=1){msg.innerHTML=`${tot?'Este barajado':'Un barajado'}: <b>${noun(last)}</b>. El original tiene <b class="teal">${GOAL}</b>.`;return}
+  msg.innerHTML=`${tot.toLocaleString('en')} barajados: ${hit?`solo <b class="teal">${hit}</b> llegan`:'<b>ninguno</b> llega'} a ${noun(GOAL)}.`;
+ }
+ function stop(label){if(timer){clearTimeout(timer);timer=null}$('s4Play').innerHTML=label||(IC_PLAY+' Barajar 1,000 veces')}
+ $('s4One').onclick=()=>{
+  stop();paused=false;
+  if(tot>=1000){tot=0;hit=0}
+  const a=shuf(REAL);tot++;if(pairs(a)>=GOAL)hit++;show(a);say();
+ };
+ $('s4Play').onclick=()=>{
+  if(timer){paused=true;stop(IC_PLAY+' Continuar');return}
+  if(!paused||tot>=1000){tot=0;hit=0}
+  paused=false;
+  $('s4Play').innerHTML=IC_PAUSE+' Pausar';
+  const step=()=>{
+   const batch=tot<8?1:tot<100?6:50;let a;
+   for(let i=0;i<batch&&tot<1000;i++){a=shuf(REAL);tot++;if(pairs(a)>=GOAL)hit++}
+   show(a);say();
+   if(tot>=1000){timer=null;$('s4Play').innerHTML=IC_REPLAY+' Repetir';return}
+   timer=setTimeout(step,tot<8?280:tot<100?110:70);
+  };
+  step();
+ };
+ quipu($('s4b'),EX,noun(last),RED);say();stop();
+
+ const w=$('s4c');
+ for(let r=0;r<10;r++)for(let c=0;c<10;c++)S('rect',{x:16+c*11,y:6+r*12,width:7,height:10,rx:3,fill:r*10+c<46?GOLD:'#2d3a33'},w);
+ T('46–47 %',{x:216,y:68,'text-anchor':'middle','font-size':34,'font-weight':700,fill:GOLD,'font-family':MONO},w);
+ T('de los quipus',{x:216,y:92,'text-anchor':'middle','font-size':15,fill:SOFT},w);
+})();
 /* ---------- 5 · dos pruebas, dibujo antes / después ---------- */
 (function(){
  const GRP=[{c:'CBCB',col:'#7ad0be'},{c:'CCB',col:'#dfb96a'},{c:'BC',col:'#6f98bc'}];
@@ -1207,26 +1215,26 @@ $('shPlay').onclick=()=>{
  });
 })();
 
-/* ---------- 6 · QU0168 colgando como quipu real (1120x225) ---------- */
-const colVals=[50,40,null,60,50,50,50];let colState='init',colTimer=null;
+/* ---------- 6 · QU0168 colgando como quipu real (1120x200) ---------- */
+const colVals=[50,40,null,60,50,50,50];const ch=v=>56+v*1.1;let colState='init',colTimer=null;
 function drawCol(){
  const svg=$('colSvg');svg.innerHTML='';
  const topY=34;
  S('rect',{x:22,y:topY-10,width:798,height:11,rx:5.5,fill:'url(#qRope)'},svg);
  S('rect',{x:22,y:topY-10,width:798,height:11,rx:5.5,fill:'none',stroke:'rgba(0,0,0,.35)'},svg);
 
- const hd=drawCord(svg,{x:48,top:topY+1,w:34,h:142,code:'W',val:350,tip:'Cabecera · valor 350 (3 nudos de centena + 5 de decena)'});
+ const hd=drawCord(svg,{x:48,top:topY+1,w:34,h:130,code:'W',val:350,tip:'Cabecera · valor 350 (3 nudos de centena + 5 de decena)'});
  if(colState==='fill')hd.classList.add('ok');
  if(colState==='zero')hd.classList.add('bad');
- T('CABECERA',{x:65,y:16,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#dfb96a','font-family':'ui-monospace,Menlo'},svg);
- T('350',{x:65,y:206,'text-anchor':'middle','font-size':24,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
+ T('CABECERA',{x:65,y:18,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#dfb96a','font-family':'ui-monospace,Menlo'},svg);
+ T('350',{x:65,y:190,'text-anchor':'middle','font-size':24,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
  T('=',{x:126,y:112,'text-anchor':'middle','font-size':36,'font-weight':700,fill:'#9fb0a5'},svg);
 
  colVals.forEach((v,i)=>{
   const x=166+i*92;
   if(i>0)T('+',{x:x-26,y:108,'text-anchor':'middle','font-size':24,fill:'#5e7066','font-family':'ui-monospace,Menlo'},svg);
   if(v!==null){
-   const h=60+v*1.25;
+   const h=ch(v);
    drawCord(svg,{x,top:topY+1,w:30,h,code:'AB',val:v,tip:`Cuerda ${i+1} · valor ${v} (${v/10} nudos de decena)`});
    T(v,{x:x+15,y:topY+h+27,'text-anchor':'middle','font-size':21,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
   } else {
@@ -1234,7 +1242,7 @@ function drawCol(){
    const br=drawCord(svg,{x,top:topY+1,w:30,code:'AB',val:null,stub:sh,tip:'Cabo roto de 5.5 cm: el valor original se perdió'});
    if(colState==='zero')br.classList.add('bad');
    if(colState==='fill'){
-    const fh=60+50*1.25;
+    const fh=ch(50);
     S('rect',{class:'ghost',x,y:topY+1+sh+13,width:30,height:fh-sh-13,rx:7,fill:'rgba(122,208,190,.20)',stroke:'#7ad0be','stroke-width':2.8,'stroke-dasharray':'6 5'},svg);
     T('+50',{x:x+15,y:topY+fh+27,'text-anchor':'middle','font-size':22,'font-weight':700,fill:'#7ad0be','font-family':'ui-monospace,Menlo'},svg);
    } else {
@@ -1259,10 +1267,10 @@ function drawCol(){
  T(cfg[3],{x:bx+127,y:150,'text-anchor':'middle','font-size':16,'font-weight':600,fill:'#f1ede4'},svg);
 
  const m=$('colMsg');
- if(colState==='init'){m.className='result';m.textContent='Siete cuerdas cuelgan bajo la cabecera (350). La tercera es un cabo roto de 5.5 cm. Prueba cada opción.';}
- if(colState==='zero'){m.className='result bad';m.textContent='Si pones 0 da 300 en vez de 350. Inventar un cero donde el hilo se rompió arruina una cuenta real.';}
- if(colState==='null'){m.className='result mid';m.textContent='Si la dejas vacía (NULL), no cuenta ni a favor ni en contra. Por eso solo evaluamos las 6 columnas completas (6 de 6 exactas).';}
- if(colState==='fill'){m.className='result good';m.textContent='Faltaban 50 aquí (y 104 en la otra columna rota). Al sumar esos 154 vuelve a dar 2,000 / 2,000, igual que publicó Ascher (1978).';}
+ if(colState==='init'){m.className='result';m.textContent='Siete cuerdas cuelgan de la cabecera (350) y la tercera es un cabo roto. ¿Qué le ponemos? Prueba.';}
+ if(colState==='zero'){m.className='result bad';m.textContent='Con un 0 da 300, no 350. Ese cero lo inventamos nosotros y arruina una cuenta que estaba bien.';}
+ if(colState==='null'){m.className='result mid';m.textContent='Vacía (NULL): ni suma ni resta. Por eso solo juzgamos las 6 columnas completas, sin inventar nada.';}
+ if(colState==='fill'){m.className='result good';m.textContent='Faltaban 50 aquí y 104 en la otra. Con esos 154, el cuerpo suma 2,000, igual que las cabeceras.';}
 }
 function stopCol(label){if(colTimer){clearTimeout(colTimer);colTimer=null}$('cPlay').innerHTML=label||(IC_PLAY+' Reproducir')}
 const setCol=s=>{stopCol();colState=s;drawCol()};
