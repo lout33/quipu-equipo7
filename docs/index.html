@@ -409,7 +409,7 @@ svg text{user-select:none}
       </div>
       <div class="qcalc" id="funCap" style="font-family:var(--sans);font-size:16.5px"></div>
     </div>
-    <p class="cue" style="max-width:none">Nunca ponemos <span class="mono">0</span> donde faltan nudos (12,628 cuerdas). Quitamos <b>963 filas vacías</b> y dejamos intactas 815 cuerdas reales.</p>
+    <p class="cue" style="max-width:none">Nunca ponemos <span class="mono">0</span> donde faltan nudos (12,628 cuerdas). Quitamos <b>963 filas vacías</b> de la base, sin tocar las cuerdas reales.</p>
   </div>
 </section>
 <!-- 4 · GANARLE AL AZAR NO PRUEBA HUÁNUCO -->
@@ -478,7 +478,7 @@ svg text{user-select:none}
 <section>
   <div class="wrap" style="gap:4px">
     <h2 style="max-width:none">El quipu que descartamos sabía sumar</h2>
-    <p class="lead" style="margin-top:-4px;max-width:none"><b>2 mitades × 4 columnas.</b> La cuerda de arriba marca el total de las 7 cuerdas de su columna.</p>
+    <p class="lead" style="margin-top:-4px;max-width:none">Como una <b>tabla de Excel</b> (2 mitades × 4 columnas): la primera cuerda marca el total de sus 7 filas.</p>
     <div class="stage" style="display:grid;gap:7px;padding:10px 20px 11px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
         <span class="mono" style="font-size:13.5px;color:var(--ink-soft)" id="colBanner">QU0168 · AS156 · Pachacamac · puesto #46/171 en parecido</span>
@@ -529,7 +529,7 @@ svg text{user-select:none}
   <div class="wrap" style="gap:4px">
     <div>
       <h2 style="max-width:none">Buscamos sumas. Encontramos Inkawasi.</h2>
-      <p class="lead" style="margin-top:4px;max-width:none;font-size:clamp(18px,1.75vw,23px)">En cada grupo: <b>¿la primera o la última cuerda es el total?</b> Revisamos <b>438</b> quipus sin mirar el origen.</p>
+      <p class="lead" style="margin-top:4px;max-width:none;font-size:clamp(18px,1.75vw,23px)">En cada grupo: <b>¿la primera o la última cuerda es el total?</b> Revisamos los <b>438</b> quipus con suficientes números, sin mirar el origen.</p>
     </div>
     <div class="split split-65">
       <div class="stage" style="display:grid;gap:12px;padding:10px 20px">
@@ -770,14 +770,24 @@ function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return
 
 /* ---------- navegación ---------- */
 const slides=[...document.querySelectorAll('section')];let cur=0;
+const syncCh=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('quipu-equipo7-sync'):null;
 const dots=$('dots');
 slides.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Ir a lámina '+(k+1));b.onclick=()=>go(k);dots.appendChild(b)});
-function go(k){
+function go(k,fromSync){
  cur=Math.max(0,Math.min(slides.length-1,k));
  slides.forEach((s,j)=>s.classList.toggle('on',j===cur));
  [...dots.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
  $('pg').textContent=(cur+1)+' / '+slides.length;
  history.replaceState(null,'','#'+(cur+1));
+ if(syncCh&&!fromSync)try{syncCh.postMessage({type:'slide',index:cur})}catch(_){}
+}
+if(syncCh){
+ syncCh.onmessage=e=>{
+  const d=e.data||{};
+  if(d.type==='goto'&&typeof d.index==='number')go(d.index,true);
+  else if(d.type==='play'){const b=[...slides[cur].querySelectorAll('[data-play]')].find(x=>x.offsetParent!==null);if(b)b.click()}
+  else if(d.type==='ping')try{syncCh.postMessage({type:'slide',index:cur})}catch(_){}
+ };
 }
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 if($('goSim'))$('goSim').onclick=()=>go(slides.length-1);

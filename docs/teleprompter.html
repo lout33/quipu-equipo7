@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b100d">
+<title>Teleprompter · Parecerse no basta · Equipo7</title>
+<style>
+:root{
+  --bg:#0b100d;
+  --surf:#131b17;
+  --well:#0f1612;
+  --ink:#f5f1e8;
+  --soft:#d3dcd6;
+  --muted:#8fa397;
+  --line:#24322a;
+  --line2:#33463c;
+  --gold:#e5be6a;
+  --gold-s:rgba(229,190,106,.14);
+  --teal:#7ad0be;
+  --teal-s:rgba(122,208,190,.14);
+  --red:#f0908e;
+  --red-s:rgba(240,144,142,.15);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --fs:21px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;padding:0;width:100%;max-width:100vw;height:100%;height:100dvh;
+  background:var(--bg);color:var(--ink);
+  font-family:var(--sans);overflow:hidden;
+  touch-action:manipulation;
+}
+.app{
+  display:flex;flex-direction:column;
+  width:100%;max-width:720px;height:100%;height:100dvh;
+  margin:0 auto;overflow-x:hidden;
+  background:var(--bg);
+}
+
+/* Top bar */
+header{
+  flex:none;width:100%;min-width:0;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background:rgba(11,16,13,.96);
+  border-bottom:1px solid var(--line);
+  display:grid;gap:7px;
+  z-index:20;
+}
+.top-row{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;
+}
+.brand{
+  display:flex;align-items:center;gap:6px;min-width:0;
+}
+.slide-pill{
+  font:700 12.5px/1 var(--mono);
+  padding:6px 9px;border-radius:999px;
+  background:var(--gold-s);border:1px solid rgba(229,190,106,.4);
+  color:var(--gold);white-space:nowrap;
+}
+.sync-dot{
+  display:none;align-items:center;gap:4px;
+  font:600 11px var(--mono);color:var(--teal);
+  padding:4px 7px;border-radius:999px;
+  background:var(--teal-s);border:1px solid rgba(122,208,190,.35);
+  white-space:nowrap;
+}
+.sync-dot.on{display:inline-flex}
+.sync-dot i{width:6px;height:6px;border-radius:50%;background:var(--teal);display:block}
+
+/* Timer */
+.timer-wrap{display:flex;align-items:center;gap:5px;flex:none}
+.timer-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font:700 14px/1 var(--mono);font-variant-numeric:tabular-nums;
+  padding:7px 10px;border-radius:10px;
+  background:var(--surf);border:1px solid var(--line2);color:var(--ink);
+  cursor:pointer;white-space:nowrap;
+}
+.timer-btn.run{border-color:var(--teal);color:var(--teal);background:var(--teal-s)}
+.timer-btn.warn{border-color:var(--gold);color:var(--gold);background:var(--gold-s)}
+.timer-btn.over{border-color:var(--red);color:var(--red);background:var(--red-s)}
+.icon-btn{
+  width:32px;height:32px;border-radius:9px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--surf);border:1px solid var(--line);color:var(--soft);
+  font:700 13.5px var(--mono);cursor:pointer;
+}
+.icon-btn:active,.timer-btn:active,.tab:active,.nav-btn:active,.pill-num:active{transform:scale(.96)}
+
+/* Controls row */
+.ctrl-row{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;
+}
+.tabs{
+  display:flex;gap:2px;background:var(--well);padding:3px;
+  border-radius:10px;border:1px solid var(--line);min-width:0;
+}
+.tab{
+  border:0;background:transparent;color:var(--muted);
+  font:600 12.5px/1 var(--sans);padding:7px 9px;border-radius:7px;
+  cursor:pointer;white-space:nowrap;
+}
+.tab.on{background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.font-ctrls{display:flex;align-items:center;gap:4px;flex:none}
+.font-ctrls .icon-btn{width:30px;height:30px;font-size:12px}
+.deck-link{
+  font:600 12px var(--sans);color:var(--teal);text-decoration:none;
+  padding:6px 8px;border-radius:8px;border:1px solid rgba(122,208,190,.35);
+  background:var(--teal-s);white-space:nowrap;
+}
+
+/* Progress strip */
+.prog-track{
+  height:3px;background:var(--line);border-radius:2px;overflow:hidden;
+  margin-top:-1px;
+}
+.prog-fill{
+  height:100%;width:11%;background:linear-gradient(90deg,var(--teal),var(--gold));
+  transition:width .25s ease;
+}
+
+/* Slide jump strip (single-slide mode) */
+.jump-strip{
+  flex:none;width:100%;
+  display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;
+  padding:7px 12px;border-bottom:1px solid var(--line);
+  background:var(--well);
+}
+.pill-num{
+  width:100%;height:30px;padding:0;border-radius:8px;
+  border:1px solid var(--line);background:var(--surf);color:var(--muted);
+  font:700 13px var(--mono);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.pill-num.on{
+  background:var(--gold);color:#0b100d;border-color:var(--gold);
+}
+.pill-num.done{border-color:rgba(122,208,190,.45);color:var(--teal)}
+
+/* Main scroll area */
+main{
+  flex:1;width:100%;min-width:0;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  position:relative;
+  padding:14px 14px 28px;
+}
+main.scroll-mode{
+  padding-top:26px;padding-bottom:55vh;
+}
+
+/* Reading guide line for auto-scroll (near top camera lens) */
+.eye-band{
+  display:none;position:fixed;left:0;right:0;top:156px;height:56px;
+  pointer-events:none;z-index:5;
+  border-top:1px dashed rgba(229,190,106,.28);
+  border-bottom:1px dashed rgba(229,190,106,.18);
+  background:linear-gradient(180deg,rgba(229,190,106,.05),rgba(229,190,106,.02));
+}
+body.mode-scroll .eye-band{display:block}
+
+/* Slide header card */
+.sl-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:8px;flex-wrap:wrap;
+}
+.sl-tag{
+  font:700 12.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  color:var(--teal);
+}
+.sl-pace{
+  font:600 12.5px var(--mono);color:var(--muted);
+  padding:3px 8px;border-radius:6px;background:var(--surf);border:1px solid var(--line);
+}
+.sl-title{
+  font-size:clamp(19px,5vw,24px);line-height:1.2;font-weight:800;
+  margin:0 0 6px;color:var(--ink);letter-spacing:-.01em;
+}
+.sl-screen{
+  font-size:13.5px;line-height:1.35;color:var(--muted);
+  padding:8px 11px;border-radius:10px;
+  background:var(--surf);border:1px solid var(--line);
+  margin-bottom:16px;
+}
+.sl-screen b{color:var(--soft)}
+
+/* Spoken script typography */
+.script{
+  font-size:var(--fs);line-height:1.52;color:var(--ink);
+  letter-spacing:-.005em;
+}
+.script p{margin:0 0 .92em}
+.script p:last-child{margin-bottom:0}
+.script strong{color:#fff7e2;font-weight:750}
+.script em{font-style:normal;color:var(--teal);font-weight:650}
+
+/* Action & pause cues inside script */
+.cue-click{
+  display:inline-flex;align-items:center;gap:6px;
+  font:700 13.5px/1.25 var(--mono);
+  color:#111713;background:var(--gold);
+  padding:5px 10px;border-radius:8px;
+  margin:2px 4px 6px 0;vertical-align:middle;
+  letter-spacing:.01em;
+}
+.cue-click.clickable{cursor:pointer}
+.cue-pause{
+  display:inline-block;
+  font:700 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  color:var(--teal);background:var(--teal-s);
+  border:1px solid rgba(122,208,190,.35);
+  padding:4px 8px;border-radius:6px;margin:0 4px;vertical-align:middle;
+}
+
+/* Optional backup drawer per slide */
+details.backup{
+  margin-top:20px;border-radius:12px;
+  background:var(--surf);border:1px solid var(--line);
+  overflow:hidden;
+}
+details.backup summary{
+  list-style:none;cursor:pointer;padding:11px 13px;
+  font:600 13.5px var(--sans);color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;
+}
+details.backup summary::-webkit-details-marker{display:none}
+details.backup[open] summary{color:var(--gold);border-bottom:1px solid var(--line)}
+.backup-body{
+  padding:11px 13px;font-size:15px;line-height:1.48;color:var(--soft);
+}
+.backup-body ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.backup-body b{color:var(--ink)}
+
+/* Continuous scroll mode dividers */
+.stream-block{
+  padding:0 0 28px;margin-bottom:26px;
+  border-bottom:1px solid var(--line);
+}
+.stream-block:last-child{border-bottom:0}
+.stream-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 11px;border-radius:10px;margin-bottom:12px;
+  background:var(--surf);border:1px solid var(--line2);
+}
+.stream-hdr b{font:700 13.5px var(--mono);color:var(--gold)}
+.stream-hdr span{font:600 12.5px var(--mono);color:var(--muted)}
+
+/* Q&A cards */
+.qa-list{display:grid;gap:10px}
+.qa-card{
+  background:var(--surf);border:1px solid var(--line);border-radius:13px;
+  overflow:hidden;
+}
+.qa-card summary{
+  list-style:none;cursor:pointer;padding:13px 14px;
+  font-size:16.5px;line-height:1.3;font-weight:700;color:var(--ink);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.qa-card summary::-webkit-details-marker{display:none}
+.qa-card[open]{border-color:var(--gold)}
+.qa-card[open] summary{color:var(--gold);border-bottom:1px solid var(--line)}
+.qa-ans{
+  padding:13px 14px 15px;font-size:calc(var(--fs) - 3px);line-height:1.48;color:var(--ink);
+}
+.qa-ans p{margin:0 0 .7em}
+.qa-ans p:last-child{margin-bottom:0}
+.qa-ans .q-num{
+  display:block;margin-top:8px;font:600 13px/1.4 var(--mono);color:var(--teal);
+}
+
+/* Bottom thumb navigation */
+footer{
+  flex:none;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(11,16,13,.98);
+  border-top:1px solid var(--line);
+  z-index:20;
+}
+.nav-bar{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+.nav-bar.with-play{grid-template-columns:.9fr auto 1.25fr}
+.nav-btn{
+  min-height:54px;border-radius:14px;border:1px solid var(--line2);
+  background:var(--surf);color:var(--ink);
+  font:700 16.5px/1 var(--sans);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  cursor:pointer;user-select:none;padding:0 14px;
+}
+.nav-btn.primary{
+  background:var(--gold);border-color:var(--gold);color:#0b100d;
+}
+.nav-btn.teal{
+  background:var(--teal-s);border-color:rgba(122,208,190,.55);color:var(--teal);
+  font-size:15px;padding:0 12px;
+}
+.nav-btn:disabled{opacity:.32;pointer-events:none}
+
+/* Auto-scroll bottom controls */
+.scroll-bar{
+  display:flex;align-items:center;gap:8px;
+}
+.scroll-bar .nav-btn{flex:1;min-height:52px}
+.spd-wrap{
+  display:flex;align-items:center;gap:4px;
+  background:var(--surf);border:1px solid var(--line2);border-radius:12px;
+  padding:4px;
+}
+.spd-val{
+  min-width:42px;text-align:center;font:700 13.5px var(--mono);color:var(--gold);
+}
+.spd-btn{
+  width:38px;height:42px;border-radius:9px;border:0;
+  background:var(--well);color:var(--ink);font:700 18px var(--mono);cursor:pointer;
+}
+
+.hidden{display:none !important}
+@media (min-width:680px){
+  :root{--fs:25px}
+  header,footer{padding-left:20px;padding-right:20px}
+  main{padding:20px 24px 36px}
+}
+</style>
+</head>
+<body>
+<div class="eye-band" aria-hidden="true"></div>
+<div class="app">
+  <header>
+    <div class="top-row">
+      <div class="brand">
+        <span class="slide-pill" id="slidePill">Lámina 1 / 9</span>
+        <span class="sync-dot" id="syncDot" title="Conectado con la presentación en este navegador"><i></i>Sync</span>
+      </div>
+      <div class="timer-wrap">
+        <button type="button" class="timer-btn" id="timerBtn" title="Toca para iniciar o pausar el reloj de 5 minutos">
+          <span id="timerIco">▶</span>
+          <span id="timerTxt">0:00 / 5:00</span>
+        </button>
+        <button type="button" class="icon-btn" id="timerReset" title="Reiniciar reloj" aria-label="Reiniciar reloj">↺</button>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <div class="tabs" role="tablist" aria-label="Modo de lectura">
+        <button type="button" class="tab on" data-mode="slide" role="tab" aria-selected="true">Lámina</button>
+        <button type="button" class="tab" data-mode="scroll" role="tab" aria-selected="false">Scroll</button>
+        <button type="button" class="tab" data-mode="qa" role="tab" aria-selected="false">Q&amp;A</button>
+      </div>
+      <div class="font-ctrls">
+        <button type="button" class="icon-btn" id="fsDown" aria-label="Reducir texto">A−</button>
+        <button type="button" class="icon-btn" id="fsUp" aria-label="Aumentar texto">A+</button>
+        <a class="deck-link" id="openDeck" href="index.html#1" target="_blank" rel="noopener">Slides ↗</a>
+      </div>
+    </div>
+
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </header>
+
+  <div class="jump-strip" id="jumpStrip" aria-label="Saltar a lámina"></div>
+
+  <main id="main"></main>
+
+  <footer>
+    <div class="nav-bar" id="slideFooter">
+      <button type="button" class="nav-btn" id="btnPrev">‹ Anterior</button>
+      <button type="button" class="nav-btn teal hidden" id="btnPlayDeck" title="Reproduce la animación en la ventana de slides">▶ Animar</button>
+      <button type="button" class="nav-btn primary" id="btnNext">Siguiente ›</button>
+    </div>
+
+    <div class="scroll-bar hidden" id="scrollFooter">
+      <button type="button" class="nav-btn primary" id="btnAuto">▶ Iniciar scroll</button>
+      <div class="spd-wrap" aria-label="Velocidad de scroll">
+        <button type="button" class="spd-btn" id="spdDown" aria-label="Más lento">−</button>
+        <span class="spd-val" id="spdVal">1.0×</span>
+        <button type="button" class="spd-btn" id="spdUp" aria-label="Más rápido">+</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnTop" style="width:48px;height:52px;font-size:18px" title="Volver arriba" aria-label="Volver arriba">↑</button>
+    </div>
+
+    <div class="nav-bar hidden" id="qaFooter" style="grid-template-columns:1fr">
+      <button type="button" class="nav-btn" id="btnBackSlides">← Volver al guion del pitch</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+const SLIDES = [
+  {
+    n: 1,
+    tag: 'Lámina 1 · Portada',
+    title: 'Parecerse no basta.',
+    dur: '~25 s · Meta 0:25',
+    screen: '<b>En pantalla:</b> 3 pasos dibujados — 1 Buscamos, 2 Barajamos, 3 Sumamos.',
+    hasPlay: false,
+    body: [
+      'Hola a todos, soy Luis, del <strong>Equipo 7</strong>.',
+      'Nuestra conclusión cabe en tres palabras: <strong>parecerse no basta</strong>. <span class="cue-pause">pausa 1 s</span>',
+      'Hicimos tres cosas. Primero, <em>buscamos</em> los quipus más parecidos a la plantilla de Huánuco de 1549.',
+      'Segundo, <em>barajamos</em> sus cuerdas al azar y descubrimos una trampa: <strong>el azar también se parece</strong>.',
+      'Y tercero, subimos la vara a <em>sumas exactas</em> que se pueden comprobar cuerda por cuerda.'
+    ],
+    backup: [
+      '<b>Nivel principal:</b> responde Niveles 1, 2 y 3 con una sola tesis: separar parecido débil de evidencia verificable.',
+      '<b>Ritmo:</b> entra directo, con calma y voz clara; esta lámina solo abre el hilo.'
+    ]
+  },
+  {
+    n: 2,
+    tag: 'Lámina 2 · El molde',
+    title: 'Huánuco 1549 en 4 reglas',
+    dur: '~30 s · Meta 0:55',
+    screen: '<b>En pantalla:</b> Las 26 cuerdas de QU10001 y 4 botones de reglas (teclas 1–4).',
+    hasPlay: false,
+    body: [
+      'Para buscar sin inventar, tradujimos la plantilla de Huánuco de <strong>Alejo Rojas</strong> a <strong>cuatro reglas simples de forma</strong>. No buscamos los mismos colores ni números, sino la misma estructura.',
+      '<span class="cue-click">OPCIONAL · toca reglas 1–4</span> <strong>Uno:</strong> dos mitades parecidas en valor, 2,000 y 1,880.',
+      '<strong>Dos:</strong> saltos simples entre cuerdas vecinas — iguales, el doble o diez veces, que en un quipu es bajar los nudos un piso.',
+      '<strong>Tres:</strong> dos colores que se alternan. <strong>Cuatro:</strong> cortes limpios al cambiar de grupo.',
+      'Como no asumimos por qué extremo empezaban a leer, probamos cada quipu de izquierda a derecha y al revés. Y el control funciona: al barajar el propio modelo mil veces, <em>ningún barajado lo iguala</em>.'
+    ],
+    backup: [
+      '<b>Control de QU10001:</b> S = 0.876, z = +7.34, p = 0.001 en 1,000 barajados.',
+      '<b>Sin cola:</b> la regla 1 también acepta dos mitades sin cola (como Canta 1549).'
+    ]
+  },
+  {
+    n: 3,
+    tag: 'Lámina 3 · El filtro',
+    title: '587 fichas, tres preguntas',
+    dur: '~30 s · Meta 1:25',
+    screen: '<b>En pantalla:</b> Flujo 587 → 446 → 279 / 167 → 14 y 48 que le ganan al azar.',
+    hasPlay: false,
+    body: [
+      'Con esas reglas revisamos las <strong>587 fichas</strong> del corpus haciéndoles solo <strong>tres preguntas</strong>.',
+      '<strong>Primera:</strong> ¿se puede leer? Pide al menos doce cuerdas, dos grupos y color. Pasan <em>446</em>.',
+      '<strong>Segunda:</strong> ¿tiene suficientes números? <em>279</em> sí. Pero <strong>167</strong> tienen pocos nudos, y aquí tomamos una decisión clave: <strong>nunca rellenamos un vacío con cero</strong>. Las medimos solo por color y posición.',
+      '<strong>Tercera:</strong> ¿le ganan a mil barajados? De las <strong>171</strong> fichas tipo Huánuco —las otras 108 ya eran tablas o sumas—, <em>14</em> le ganan al azar. Y de las 167 sin números, <em>48</em>.'
+    ],
+    backup: [
+      '<b>De 600 carpetas a 587 fichas:</b> 18 sin cuerdas y 5 carpetas con dos fichas.',
+      '<b>Limpieza:</b> 12,628 cuerdas sin nudos quedan NULL (jamás 0); se quitan 963 filas vacías de la base.',
+      '<b>q ≤ 0.10 (FDR):</b> margen de hasta 1 de cada 10 colados al probar muchos quipus.'
+    ]
+  },
+  {
+    n: 4,
+    tag: 'Lámina 4 · La trampa',
+    title: 'Ganarle al azar no prueba Huánuco',
+    dur: '~30 s · Meta 1:55',
+    screen: '<b>En pantalla:</b> Regla de kínder → Barajar 1,000 veces → 46–47 % gana. Bici vs camión.',
+    hasPlay: true,
+    body: [
+      'Aquí nos frenamos a nosotros mismos. Porque ganarle al azar suena impresionante… hasta que lo pruebas con una <strong>regla de kínder</strong>.',
+      'Imaginen esta regla tonta: solo contar cuántas cuerdas vecinas tienen el mismo color. Nada más.',
+      '<span class="cue-click clickable" data-act="play">CLIC · Barajar 1,000 veces (P)</span> Si barajamos este quipu mil veces, casi ningún barajado empata. Y con esa regla tan simple, <strong>casi la mitad de todo el corpus</strong> —46 a 47 %— le gana al azar.',
+      '¿Qué significa? Que ganarle al barajado es el <em>examen de bicicleta</em>: prueba que el quipu tiene <strong>algún orden</strong>. Pero decir que se parece a Huánuco pide <strong>licencia de camión</strong>.'
+    ],
+    backup: [
+      '<b>Idea fuerza:</b> el barajado global es un filtro demasiado fácil porque casi cualquier quipu real agrupa colores parecidos.',
+      '<b>Puente:</b> por eso en la siguiente lámina atacamos nuestro propio Top 5.'
+    ]
+  },
+  {
+    n: 5,
+    tag: 'Lámina 5 · El ataque al Top 5',
+    title: 'Atacamos nuestro Top 5 con dos pruebas duras',
+    dur: '~35 s · Meta 2:30',
+    screen: '<b>En pantalla:</b> 2 diagramas de la canción + tarjetas del Top 5 (2/5 y 0/5).',
+    hasPlay: false,
+    body: [
+      'Así que atacamos nuestro propio <strong>Top 5</strong> con dos pruebas mucho más duras. Piénsenlo como una <strong>canción</strong>.',
+      '<strong>Prueba uno:</strong> revolvemos las líneas <em>dentro</em> de cada verso, sin mezclar versos distintos. Si la canción se arruina, el orden fino importa. Solo <em>2 de los 5</em> la pasan: <strong>QU0200</strong> y <strong>QU0247</strong>.',
+      '<strong>Prueba dos:</strong> dejamos cada verso intacto, pero cambiamos los versos de lugar. Ahí pasan <strong>0 de 5</strong> —y siendo honestos, con pocos grupos esta prueba casi no logra decidir.',
+      'Además, el puesto 5 y el 6 se separan por apenas <em>cinco milésimas</em>. Por eso no vendemos este Top 5 como Huánuco confirmado: es una <strong>lista de trabajo honesta para un arqueólogo</strong>.'
+    ],
+    backup: [
+      '<b>Los 5 candidatos:</b> QU0200 (Pachacamac, p=0.021), QU0283, QU0031 (La Puntilla), QU0247 (Leymebamba, p=0.001), QU0055.',
+      '<b>Cómo leer p:</b> si p < 0.05, el azar casi nunca iguala el puntaje.'
+    ]
+  },
+  {
+    n: 6,
+    tag: 'Lámina 6 · El giro (QU0168)',
+    title: 'El quipu que descartamos sabía sumar',
+    dur: '~45 s · Meta 3:15',
+    screen: '<b>En pantalla:</b> Tabla 2×4 de QU0168 + columna 2 rota (350) + botones interactivos.',
+    hasPlay: true,
+    body: [
+      'Entonces nos hicimos una pregunta más exigente: ¿hay quipus donde podamos probar algo que pueda <strong>fallar cuerda por cuerda</strong>? Por ejemplo, <em>si sus cuerdas suman exacto</em>.',
+      'Un buscador ciego señaló a <strong>QU0168</strong>, de Pachacamac —un quipu que nuestro ranking de parecido había mandado al puesto <strong>46</strong>.',
+      'Funciona como una <strong>tabla de Excel</strong>: dos mitades de cuatro columnas, donde la primera cuerda marca el total de sus siete filas. Las <em>6 columnas completas cuadran al número exacto</em>.',
+      'Y miren la columna 2: el total es <strong>350</strong>, pero la fila 3 es un cabo roto. <span class="cue-click clickable" data-act="play">CLIC · Reproducir (P)</span>',
+      'Si le <em>ponemos cero</em>, la suma falla en falso. Si la <em>dejamos vacía</em>, no ensucia la prueba. Y si preguntamos <em>cuánto faltaba</em>: exactamente <strong>50</strong> —y 104 en la columna 6— para cerrar en <strong>2,000</strong>.',
+      'Lo mejor: lo encontró a ciegas, y recién después abrimos a <strong>Ascher (1978)</strong> y coincidía exacto. <span class="cue-pause">pausa 1 s</span>'
+    ],
+    backup: [
+      '<b>Control 20,000 barajados:</b> el azar llegó como máximo a 1 columna exacta; QU0168 tiene 6 de 6.',
+      '<b>Otro caso:</b> en Ica, QU0131 (AS120) cuadra 7 de 8 columnas completas.',
+      '<b>Si tocas col. 6 (360):</b> tiene 2 cabos rotos (2.5 y 3.0 cm); faltan 104 (Ascher propone 52 + 52).'
+    ]
+  },
+  {
+    n: 7,
+    tag: 'Lámina 7 · Inkawasi',
+    title: 'Buscamos sumas. Encontramos Inkawasi.',
+    dur: '~35 s · Meta 3:50',
+    screen: '<b>En pantalla:</b> Cuadrícula de 438 bolitas + recibo de almacén (115 = 15 + 100) + 6/6.',
+    hasPlay: true,
+    body: [
+      'Probamos una segunda regla igual de simple en los <strong>438 quipus</strong> con suficientes números, sin mirar jamás de dónde venían: en cada grupo, ¿la primera o la última cuerda es el <strong>total del resto</strong>? Como un recibo de almacén: <em>115 = 15 + 100</em>.',
+      'El detector marcó <strong>6 quipus</strong>. Al abrir la columna de origen después, <em>los 6 eran de Inkawasi</em>.',
+      '<span class="cue-click clickable" data-act="play">CLIC · Reproducir / 6 al azar (P)</span> Es como sacar <strong>6 bolitas doradas seguidas</strong> de una bolsa con 438 bolitas donde solo 26 son doradas: <strong>1 en 41 millones</strong>.',
+      'No son copias: son 6 quipus distintos con la misma regla, ya publicada por <strong>Urton y Chu</strong>. Y también mostramos su límite: cuadran 66 de 118 grupos completos; 52 no.'
+    ],
+    backup: [
+      '<b>¿Por qué 438?</b> De 587 fichas, son las que tienen 12+ cuerdas, 10+ con valor numérico y sin anomalías de Dallas.',
+      '<b>Autoría:</b> Gary Urton y Alejandro Chu (2015, 2019) publicaron esta regla de almacén; nosotros la recuperamos a ciegas.'
+    ]
+  },
+  {
+    n: 8,
+    tag: 'Lámina 8 · El veredicto',
+    title: 'Tres pruebas, de fácil a difícil',
+    dur: '~35 s · Meta 4:25',
+    screen: '<b>En pantalla:</b> Escalera de 3 niveles + frase dorada + pestañas de Q&A.',
+    hasPlay: false,
+    body: [
+      'En resumen, separamos la evidencia en <strong>tres escalones claros</strong>:',
+      '<strong>Uno:</strong> tiene orden — el <em>examen de bicicleta</em>.',
+      '<strong>Dos:</strong> se parece a Huánuco bajo pruebas duras — nuestro <em>Top 5</em>, con sus límites a la vista.',
+      '<strong>Tres:</strong> sus cuentas cuadran cuerda por cuerda — <em>8 fichas</em> validadas contra estudios publicados.',
+      'Y esta es la foto honesta de hoy: <span class="cue-pause">más lento</span> <strong>el Top 5 se parece a Huánuco, pero no muestra sumas. Las 8 que suman no se parecen. Todavía falta un quipu que haga las dos cosas.</strong>',
+      'No decimos qué contaban. Entregamos una herramienta verificable, en Python estándar, que cualquiera reproduce con un solo comando.'
+    ],
+    backup: [
+      '<b>Las 8 fichas del nivel 3:</b> QU0168 (Pachacamac), QU0131 (Ica) y 6 quipus de Inkawasi.',
+      '<b>Cajones desplegables abajo:</b> úsalos en los 3 minutos de preguntas si piden p, q, z, Leymebamba o uso de IA.'
+    ]
+  },
+  {
+    n: 9,
+    tag: 'Lámina 9 · Demo en vivo',
+    title: '¿Qué quipus pasan cada valla?',
+    dur: '~20 s · Meta 4:45',
+    screen: '<b>En pantalla:</b> Carrera de 4 casos conocidos contra las 3 vallas + botón Reproducir.',
+    hasPlay: true,
+    body: [
+      'Para cerrar, todo esto corre <strong>en vivo aquí en el navegador</strong>, con exactamente las mismas reglas del código en Python.',
+      '<span class="cue-click clickable" data-act="play">CLIC · Reproducir carrera (P)</span> Probamos cuatro casos conocidos: Huánuco pasa parecido, las tablas pasan sumas, el ruido no pasa nada… y <em>ninguno pasa las tres vallas a la vez</em>.',
+      'Si quieren, durante las preguntas podemos abrir cualquiera, <strong>romperle cuerdas con un clic</strong> o cargar el CSV oficial localmente.',
+      'Muchas gracias. Quedo atento a sus preguntas.'
+    ],
+    backup: [
+      '<b>Respaldo si falla internet o el tiempo apremia:</b> hay un video narrado de 42 s en el botón de abajo a la derecha.',
+      '<b>Privacidad (§8):</b> si cargan el CSV oficial, todo corre 100 % local en el navegador; nada sale a ningún servidor.'
+    ]
+  }
+];
+
+const QA = [
+  {
+    q: '1. ¿Entonces descifraron los quipus o encontraron otro Huánuco?',
+    a: 'No. No sabemos qué bienes contaban ni afirmamos que el Top 5 sea de Huánuco. Lo que sí logramos es separar honestamente qué quipus solo tienen orden, cuáles se parecen al molde bajo pruebas duras, y 8 fichas cuyas sumas exactas pudimos recuperar a ciegas y comprobar contra estudios ya publicados.',
+    num: 'Nivel 1: 14/171 · Nivel 2: Top 5 (2/5 dentro de grupo) · Nivel 3: 8 fichas'
+  },
+  {
+    q: '2. ¿Por qué ningún Top 5 pasa la prueba de "orden de bloques"?',
+    a: 'Porque con pocos grupos (por ejemplo 2 o 3 bloques) hay muy pocas formas de reordenarlos, así que casi cualquier permutación suena parecido — igual que cambiar el orden de dos versos cortos. Por eso avisamos nosotros mismos que esa prueba tiene poco poder y tratamos el Top 5 como lista de trabajo.',
+    num: 'QU0200 solo tiene 2 bloques (p=1.00); incluso QU10001 con 4 bloques da p=0.125'
+  },
+  {
+    q: '3. ¿Por qué no rellenaron con 0 las cuerdas sin nudos o rotas?',
+    a: 'Porque en el corpus hay 12,628 cuerdas sin valor registrado — muchas están rotas, como vimos en QU0168. Si inventas un 0 donde el hilo se quebró, arruinas sumas reales y fabricas falsos rechazos. Dejarlas como vacío (NULL) excluye la cuerda rota sin mentir.',
+    num: '12,628 sin valor = NULL · 963 filas vacías (NONPOSITIVE_LENGTH) retiradas'
+  },
+  {
+    q: '4. ¿No hicieron cherry-picking con QU0168 e Inkawasi?',
+    a: 'No, porque los detectores corrieron a ciegas sobre todo el corpus sin usar el nombre del sitio ni la bibliografía. En QU0168 repetimos toda la búsqueda de tablas en 20,000 versiones barajadas y el azar llegó máximo a 1 columna; QU0168 tiene 6. En Inkawasi, acertar 6 de 6 entre 438 fichas tiene probabilidad de 1 en 41 millones.',
+    num: 'QU0168: 6 vs máx 1 (20k) · Inkawasi: 6/6 de 26/438 (p = 2.4e-08)'
+  },
+  {
+    q: '5. ¿Qué pasó con Leymebamba? ¿Es un hallazgo o no?',
+    a: 'Es solo una pista, no un hallazgo firme. Depende mucho de dónde pongas el corte: en el Top 10 hay 2 de 10 (p = 0.108, no significativo), y solo aparece señal justo en el Top 11 (p = 0.019). Preferimos declararlo en límites honestos antes que venderlo de más.',
+    num: 'Top 10: 2/10 (p=0.108) · Top 11: p=0.019 (sensible al corte)'
+  },
+  {
+    q: '6. ¿Usaron posicion_cm para separar los grupos?',
+    a: 'No. Al auditar la base descubrimos que posicion_cm vale 0 en 37,523 de 37,526 cuerdas. Por eso cortamos grupos estrictamente por grupo_uid, sin inventar distancias físicas en centímetros.',
+    num: 'posicion_cm = 0 en 99.99 % del corpus → cortes por grupo_uid'
+  },
+  {
+    q: '7. ¿Qué hizo la IA (§9) y qué corre al calcular?',
+    a: 'Usamos modelos de IA para construir el motor (Gemini), auditarlo (GPT), explorar cuentas exactas (Fable) e integrar la presentación (Claude) — todo declarado en el README. Pero al momento de calcular puntajes, barajados y sumas no corre ningún LLM: es Python 3.10 puro, determinista, con semillas fijas.',
+    num: 'python3 run_all.py · ~2 min · Python estándar · licencia MIT'
+  },
+  {
+    q: '8. ¿El repo o esta web filtran datos privados del corpus (§8)?',
+    a: 'Cero. Ni el repo ni la web incluyen filas privadas del corpus oficial. Solo publicamos resúmenes agregados, el modelo público de Huánuco 1549 y los valores ya publicados de AS156 (Ascher, 1978). Si alguien carga el CSV oficial en el simulador, se procesa 100 % local en su navegador.',
+    num: '0 filas privadas en GitHub o GitHub Pages · licencia MIT'
+  }
+];
+
+const $ = id => document.getElementById(id);
+const syncCh = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('quipu-equipo7-sync') : null;
+
+let idx = Math.max(0, Math.min(SLIDES.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+let mode = 'slide'; // 'slide' | 'scroll' | 'qa'
+let fontSize = Number(localStorage.getItem('tp_fs')) || (innerWidth >= 680 ? 25 : 21);
+let synced = false;
+
+// Timer state (5:00 = 300s)
+let elapsed = 0, timerId = null, lastTick = 0;
+
+// Auto-scroll state
+let scrolling = false, scrollSpeed = Number(localStorage.getItem('tp_spd')) || 1.0;
+let rafId = null, lastFrame = 0, scrollCarry = 0;
+let wakeLock = null;
+
+async function keepAwake(on) {
+  if (!('wakeLock' in navigator)) return;
+  try {
+    if (on && !wakeLock) wakeLock = await navigator.wakeLock.request('screen');
+    else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch (_) {}
+}
+
+function applyFont() {
+  fontSize = Math.max(17, Math.min(34, fontSize));
+  document.documentElement.style.setProperty('--fs', fontSize + 'px');
+  localStorage.setItem('tp_fs', String(fontSize));
+}
+applyFont();
+
+function fmtTime(sec) {
+  const s = Math.floor(sec);
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+
+function updateTimerUI() {
+  $('timerTxt').textContent = fmtTime(elapsed) + ' / 5:00';
+  $('timerIco').textContent = timerId ? '⏸' : '▶';
+  const b = $('timerBtn');
+  b.classList.remove('run', 'warn', 'over');
+  if (elapsed >= 290) b.classList.add('over');
+  else if (elapsed >= 255) b.classList.add('warn');
+  else if (timerId) b.classList.add('run');
+}
+
+function toggleTimer() {
+  if (timerId) {
+    clearInterval(timerId); timerId = null;
+    if (!scrolling) keepAwake(false);
+  } else {
+    lastTick = Date.now();
+    timerId = setInterval(() => {
+      const now = Date.now();
+      elapsed += (now - lastTick) / 1000;
+      lastTick = now;
+      updateTimerUI();
+    }, 250);
+    keepAwake(true);
+  }
+  updateTimerUI();
+}
+$('timerBtn').onclick = toggleTimer;
+$('timerReset').onclick = () => {
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  elapsed = 0;
+  if (!scrolling) keepAwake(false);
+  updateTimerUI();
+};
+updateTimerUI();
+
+// Build jump pills
+const jumpStrip = $('jumpStrip');
+SLIDES.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'pill-num';
+  b.textContent = s.n;
+  b.setAttribute('aria-label', 'Lámina ' + s.n);
+  b.onclick = () => goSlide(i);
+  jumpStrip.appendChild(b);
+});
+
+function renderSlideView() {
+  const s = SLIDES[idx];
+  $('slidePill').textContent = `Lámina ${s.n} / ${SLIDES.length}`;
+  $('openDeck').href = 'index.html#' + s.n;
+  $('progFill').style.width = ((idx + 1) / SLIDES.length * 100) + '%';
+  [...jumpStrip.children].forEach((b, i) => {
+    b.classList.toggle('on', i === idx);
+    b.classList.toggle('done', i < idx);
+    if (i === idx) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+
+  const m = $('main');
+  m.classList.remove('scroll-mode');
+  m.innerHTML = `
+    <div class="sl-meta">
+      <span class="sl-tag">${s.tag}</span>
+      <span class="sl-pace">${s.dur}</span>
+    </div>
+    <h1 class="sl-title">${s.title}</h1>
+    <div class="sl-screen">${s.screen}</div>
+    <div class="script">${s.body.map(p => `<p>${p}</p>`).join('')}</div>
+    <details class="backup">
+      <summary><span>Respaldo rápido (si preguntan un número aquí)</span><span>+</span></summary>
+      <div class="backup-body"><ul>${s.backup.map(x => `<li>${x}</li>`).join('')}</ul></div>
+    </details>
+  `;
+  m.scrollTop = 0;
+
+  m.querySelectorAll('[data-act="play"]').forEach(el => {
+    el.onclick = () => {
+      if (syncCh) try { syncCh.postMessage({ type: 'play' }); } catch (_) {}
+    };
+  });
+
+  $('btnPrev').disabled = idx === 0;
+  $('btnNext').textContent = idx === SLIDES.length - 1 ? 'Ver Q&A →' : 'Siguiente ›';
+  const showPlay = synced && s.hasPlay;
+  $('btnPlayDeck').classList.toggle('hidden', !showPlay);
+  $('slideFooter').classList.toggle('with-play', showPlay);
+}
+
+function renderScrollView() {
+  $('slidePill').textContent = 'Guion completo · 4:45';
+  $('progFill').style.width = '100%';
+  const m = $('main');
+  m.classList.add('scroll-mode');
+  m.innerHTML = SLIDES.map(s => `
+    <article class="stream-block" data-s="${s.n - 1}">
+      <div class="stream-hdr">
+        <b>LÁMINA ${s.n} · ${s.title}</b>
+        <span>${s.dur}</span>
+      </div>
+      <div class="script">${s.body.map(p => `<p>${p}</p>`).join('')}</div>
+    </article>
+  `).join('');
+  m.scrollTop = 0;
+}
+
+function renderQAView() {
+  $('slidePill').textContent = 'Q&A · 3 min';
+  $('progFill').style.width = '100%';
+  const m = $('main');
+  m.classList.remove('scroll-mode');
+  m.innerHTML = `
+    <div class="sl-screen" style="margin-bottom:12px"><b>Respuestas rápidas (15–20 s cada una).</b> Toca la pregunta que haga el jurado para leer la respuesta directa.</div>
+    <div class="qa-list">
+      ${QA.map((item, k) => `
+        <details class="qa-card"${k === 0 ? ' open' : ''}>
+          <summary><span>${item.q}</span><span style="color:var(--gold)">+</span></summary>
+          <div class="qa-ans"><p>${item.a}</p><span class="q-num">${item.num}</span></div>
+        </details>
+      `).join('')}
+    </div>
+  `;
+  m.scrollTop = 0;
+}
+
+function stopAutoScroll() {
+  scrolling = false;
+  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  $('btnAuto').textContent = '▶ Iniciar scroll';
+  if (!timerId) keepAwake(false);
+}
+
+function startAutoScroll() {
+  if (scrolling) { stopAutoScroll(); return; }
+  scrolling = true;
+  if (!timerId) toggleTimer();
+  keepAwake(true);
+  $('btnAuto').textContent = '⏸ Pausar scroll';
+  lastFrame = performance.now();
+  scrollCarry = 0;
+  const m = $('main');
+  const tick = now => {
+    if (!scrolling) return;
+    const dt = Math.min(80, now - lastFrame) / 1000;
+    lastFrame = now;
+    // ~32 px/sec at 1.0x matches ~135 wpm on mobile vertical screens
+    scrollCarry += 32 * scrollSpeed * dt;
+    const px = Math.floor(scrollCarry);
+    if (px >= 1) {
+      m.scrollTop += px;
+      scrollCarry -= px;
+    }
+    if (m.scrollTop + m.clientHeight >= m.scrollHeight - 2) {
+      stopAutoScroll();
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+  };
+  rafId = requestAnimationFrame(tick);
+}
+
+function setMode(nextMode) {
+  if (nextMode !== 'scroll') stopAutoScroll();
+  mode = nextMode;
+  document.body.classList.toggle('mode-scroll', mode === 'scroll');
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.mode === mode;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-selected', on);
+  });
+  jumpStrip.classList.toggle('hidden', mode !== 'slide');
+  $('slideFooter').classList.toggle('hidden', mode !== 'slide');
+  $('scrollFooter').classList.toggle('hidden', mode !== 'scroll');
+  $('qaFooter').classList.toggle('hidden', mode !== 'qa');
+  if (mode === 'slide') renderSlideView();
+  else if (mode === 'scroll') renderScrollView();
+  else renderQAView();
+}
+
+function goSlide(k, fromSync) {
+  if (k >= SLIDES.length) { setMode('qa'); return; }
+  idx = Math.max(0, Math.min(SLIDES.length - 1, k));
+  history.replaceState(null, '', '#' + (idx + 1));
+  if (mode !== 'slide') setMode('slide');
+  else renderSlideView();
+  if (syncCh && !fromSync) try { syncCh.postMessage({ type: 'goto', index: idx }); } catch (_) {}
+}
+
+// Button handlers
+$('btnPrev').onclick = () => goSlide(idx - 1);
+$('btnNext').onclick = () => goSlide(idx + 1);
+$('btnPlayDeck').onclick = () => { if (syncCh) try { syncCh.postMessage({ type: 'play' }); } catch (_) {} };
+$('btnBackSlides').onclick = () => setMode('slide');
+$('btnAuto').onclick = startAutoScroll;
+$('btnTop').onclick = () => { $('main').scrollTo({ top: 0, behavior: 'smooth' }); };
+
+function setSpeed(v) {
+  scrollSpeed = Math.max(0.5, Math.min(2.2, Math.round(v * 10) / 10));
+  $('spdVal').textContent = scrollSpeed.toFixed(1) + '×';
+  localStorage.setItem('tp_spd', String(scrollSpeed));
+}
+setSpeed(scrollSpeed);
+$('spdDown').onclick = () => setSpeed(scrollSpeed - 0.1);
+$('spdUp').onclick = () => setSpeed(scrollSpeed + 0.1);
+
+$('fsDown').onclick = () => { fontSize -= 2; applyFont(); };
+$('fsUp').onclick = () => { fontSize += 2; applyFont(); };
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => setMode(t.dataset.mode));
+
+// Tap text in auto-scroll mode to pause/resume
+$('main').addEventListener('click', e => {
+  if (mode === 'scroll' && !e.target.closest('button,a,summary')) startAutoScroll();
+});
+
+// Horizontal swipe on mobile in slide mode
+let sx = 0, sy = 0;
+$('main').addEventListener('touchstart', e => {
+  if (mode !== 'slide' || e.touches.length !== 1) return;
+  sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+}, { passive: true });
+$('main').addEventListener('touchend', e => {
+  if (mode !== 'slide' || !sx) return;
+  const dx = e.changedTouches[0].clientX - sx;
+  const dy = e.changedTouches[0].clientY - sy;
+  sx = 0; sy = 0;
+  if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.7) {
+    if (dx < 0) goSlide(idx + 1);
+    else goSlide(idx - 1);
+  }
+}, { passive: true });
+
+// Keyboard shortcuts (laptop)
+addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+  if (mode === 'slide') {
+    if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && e.target === document.body)) { e.preventDefault(); goSlide(idx + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) goSlide(idx - 1);
+    else if (/^[1-9]$/.test(e.key)) goSlide(Number(e.key) - 1);
+    else if (e.key === 'p' || e.key === 'P') { if (syncCh) try { syncCh.postMessage({ type: 'play' }); } catch (_) {} }
+  } else if (mode === 'scroll' && e.key === ' ') {
+    e.preventDefault(); startAutoScroll();
+  }
+  if (e.key === 't' || e.key === 'T') toggleTimer();
+});
+
+// Optional live sync with index.html on the same device
+if (syncCh) {
+  syncCh.onmessage = e => {
+    const d = e.data || {};
+    if (d.type === 'slide' && typeof d.index === 'number') {
+      if (!synced) {
+        synced = true;
+        $('syncDot').classList.add('on');
+      }
+      if (mode === 'slide' && d.index !== idx) goSlide(d.index, true);
+      else if (mode === 'slide') renderSlideView();
+    }
+  };
+  try { syncCh.postMessage({ type: 'ping' }); } catch (_) {}
+}
+
+setMode('slide');
+</script>
+</body>
+</html>
