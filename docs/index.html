@@ -94,9 +94,32 @@ p{margin:0;text-wrap:pretty}
 
 /* Slide 1 Hero */
 .hero{overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,19,16,.96) 28%,rgba(14,19,16,.44) 100%),url(img/quipu-real.jpg) center top/cover;z-index:0}
-section.hero > .wrap{position:relative;z-index:1;gap:24px}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,19,16,.55) 0%,rgba(14,19,16,.96) 55%),linear-gradient(90deg,rgba(14,19,16,.98) 35%,rgba(14,19,16,.7) 100%),url(img/quipu-real.jpg) center top/cover;z-index:0}
+section.hero > .wrap{position:relative;z-index:1;gap:22px;max-width:1480px}
+.hero-t{font-size:clamp(52px,6.2vw,88px);line-height:1.02}
+.hero-sub{margin-top:-8px;font:400 clamp(22px,2.2vw,32px)/1.35 var(--sans);color:var(--ink-soft);text-wrap:balance}
+.steps3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-top:10px}
+.st3{background:rgba(24,32,28,.94);border:1px solid var(--line2);border-radius:16px;padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.st3 svg{width:100%;height:auto;display:block;background:var(--well);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.st3-v{display:flex;align-items:center;gap:11px;font:700 clamp(24px,2.2vw,31px)/1.15 var(--sans);color:var(--ink)}
+.st3-v i{font:700 15px var(--mono);font-style:normal;width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--well);border:1px solid var(--line2);color:var(--muted)}
+.st3-t{font-size:clamp(17px,1.55vw,21px);line-height:1.35;color:var(--ink-soft)}
+.st3.key{border-color:#3a6a5e;background:rgba(22,48,43,.94)}
+.st3.key .st3-v i{color:var(--teal);border-color:var(--teal)}
+.st3-arr{align-self:center;color:var(--muted)}
 .meta-pill{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:7px 14px;border-radius:99px;background:rgba(24,32,28,.88);border:1px solid var(--line2);font:600 14px var(--mono);color:var(--teal)}
+
+/* Slide 2 reglas */
+.rules4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:9px 14px;color:var(--ink);cursor:pointer;font:inherit;transition:border-color .15s,background .15s}
+.rule i{grid-row:span 2;font:700 14px var(--mono);font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--well);border:1px solid var(--line2);color:var(--muted)}
+.rule b{font:700 16.5px/1.25 var(--sans)}
+.rule span{font:600 13px/1.3 var(--mono);color:var(--muted)}
+.rule:hover{border-color:var(--teal)}
+.rule.on{border-color:var(--gold);background:var(--gold-s)}
+.rule.on i{color:var(--gold);border-color:var(--gold)}
+#tplSvg .cord{transition:opacity .25s ease}
+#tplSvg .blk{transition:opacity .25s ease}
 
 /* Slide 5 Top 5 */
 .score-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -280,7 +303,9 @@ nav a:hover{text-decoration:underline;text-underline-offset:3px}
 svg text{user-select:none}
 
 @media(max-width:980px){
-  .split-60,.split-65,.score-strip,.qa-tray,.sim-grid{grid-template-columns:1fr}
+  .split-60,.split-65,.score-strip,.qa-tray,.sim-grid,.steps3{grid-template-columns:1fr}
+  .rules4{grid-template-columns:1fr 1fr}
+  .st3-arr{display:none}
   .top5{grid-template-columns:repeat(2,1fr)}
   .cols8{grid-template-columns:repeat(4,1fr)}
   .step.s2,.step.s3{margin-left:0}
@@ -298,33 +323,47 @@ svg text{user-select:none}
 <section class="on hero">
   <div class="hero-bg"></div>
   <div class="wrap">
-    <div class="meta-pill">Equipo7 · Hackatón Global del Quipu 2026 · Nivel 2 y Nivel 3</div>
-    <h1>Parecerse<br>no basta.</h1>
-    <p class="lead">Buscamos quipus parecidos a Huánuco 1549, pusimos a prueba nuestro propio resultado y nos quedamos con un criterio que puede fallar cuerda por cuerda.</p>
-    <p class="quote">“Donde no cuadra, hay una cuerda rota.”</p>
-    <p class="cue">Revisamos las 587 fichas sin inventar ceros, mostramos dónde falla el parecido y probamos sumas exactas que sí se pueden verificar.</p>
+    <div class="meta-pill">Equipo7 · Hackatón Global del Quipu 2026</div>
+    <h1 class="hero-t">Parecerse no basta.</h1>
+    <p class="hero-sub">Buscamos los quipus más parecidos a Huánuco 1549<br>y medimos cuánto de ese parecido podría ser azar.</p>
+    <div class="steps3">
+      <div class="st3">
+        <svg id="h1a" viewBox="0 0 300 132" role="img" aria-label="Un quipu candidato se parece al modelo de Huánuco 1549"></svg>
+        <div class="st3-v"><i>1</i>Buscamos</div>
+        <p class="st3-t">quipus parecidos a Huánuco 1549</p>
+      </div>
+      <svg class="st3-arr" width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+      <div class="st3">
+        <svg id="h1b" viewBox="0 0 300 132" role="img" aria-label="Un quipu barajado al azar también se parece a Huánuco"></svg>
+        <div class="st3-v"><i>2</i>Barajamos</div>
+        <p class="st3-t">y el azar también se parece</p>
+      </div>
+      <svg class="st3-arr" width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+      <div class="st3">
+        <svg id="h1c" viewBox="0 0 300 132" role="img" aria-label="En un quipu de suma la primera cuerda, 300, es la suma de las otras dos; al barajar, la suma ya no cuadra"></svg>
+        <div class="st3-v"><i>3</i>Sumamos</div>
+        <p class="st3-t">una prueba más dura, solo en quipus de suma</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- 2 · LA PLANTILLA HUÁNUCO -->
 <section>
   <div class="wrap">
-    <h2>La plantilla de Huánuco 1549 y qué buscamos en el corpus</h2>
-    <div class="stage" style="padding:16px 22px 12px;display:grid;gap:8px">
-      <svg id="tplSvg" viewBox="0 0 1160 300" width="100%"></svg>
-      <div class="player-row">
-        <button class="btn play" id="tplPlay" data-play></button>
-        <div class="qcalc" id="tplCap" style="flex:1;font-family:var(--sans);font-size:16px"><span>Pasa el mouse por un bloque o una cuerda: cada nudo es un dígito (centenas arriba, unidades abajo).</span></div>
+    <h2>Huánuco 1549 en 4 reglas</h2>
+    <p class="lead" style="margin-top:-6px;max-width:none">No buscamos los mismos colores ni los mismos números: buscamos la misma forma.</p>
+    <div class="stage" style="padding:10px 20px 6px;display:grid;gap:8px">
+      <svg id="tplSvg" viewBox="0 0 1160 312" width="100%" role="img" aria-label="Las 26 cuerdas del modelo de Huánuco 1549 (QU10001)"></svg>
+      <div class="rules4" id="tplRules">
+        <button class="rule" data-rule="0"><i>1</i><b>Dos mitades parecidas</b><span>2,000 ≈ 1,880</span></button>
+        <button class="rule" data-rule="1"><i>2</i><b>Proporciones simples</b><span>1:1 · 2:1 · 10:1</span></button>
+        <button class="rule" data-rule="2"><i>3</i><b>Dos colores alternados</b><span>A-B-A-B-A-B</span></button>
+        <button class="rule" data-rule="3"><i>4</i><b>Cortes limpios</b><span>cambia al pasar de grupo</span></button>
       </div>
+      <div class="qcalc" id="tplCap" style="font-family:var(--sans);font-size:16.5px"></div>
     </div>
-    <div class="row" style="align-items:center">
-      <p class="cap" style="flex:1.6">Convertimos <b>QU10001</b> en cuatro reglas simples, sin depender de nombres de colores ni montos fijos: dos mitades parecidas, proporciones internas, dos colores que se alternan y cortes limpios entre grupos. Cada quipu se lee en los dos sentidos (<span class="mono">L→R</span> y <span class="mono">R→L</span>), también al barajarlo.</p>
-      <div class="card" style="flex:0.85;border-color:#3a6a5e;background:var(--teal-s)">
-        <div class="card-title teal mono">Control ciego · QU10001</div>
-        <p><b class="mono" style="color:var(--ink);font-size:20px">z = +7.34 · p = 0.001</b><br>26 cuerdas (y <span class="mono">z = +4.89</span> en las 23 centrales)</p>
-      </div>
-    </div>
-    <p class="cue">También aceptamos quipus sin cola final de 500 + 500 (como el caso costero de Canta 1549) y cualquier pareja de colores.</p>
+    <p class="cue" style="max-width:none">Cada quipu se lee en los dos sentidos (<span class="mono">L→R</span> y <span class="mono">R→L</span>). <b>Control:</b> ninguno de 1,000 barajados de QU10001 puntúa tan alto como el original (<span class="mono">p = 0.001</span>).</p>
   </div>
 </section>
 
@@ -698,6 +737,7 @@ addEventListener('keydown',e=>{
  if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&e.target===document.body)){e.preventDefault();go(cur+1)}
  else if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);
  else if(e.key==='p'||e.key==='P'){const b=[...slides[cur].querySelectorAll('[data-play]')].find(x=>x.offsetParent!==null);if(b)b.click()}
+ else if(/^[1-9]$/.test(e.key)){const b=slides[cur].querySelectorAll('[data-rule]')[+e.key-1];if(b)b.click()}
  else if(e.key==='h'||e.key==='H'){const n=document.querySelector('nav');n.style.display=n.style.display==='none'?'flex':'none'}
 });
 
@@ -752,10 +792,11 @@ function drawCord(parent,o){
   return g;
  }
  const H=Math.floor(val/100),Tn=Math.floor(val/10)%10,U=val%10;
- const rk=Math.min(w*0.44,7.5),sp=Math.max(6.5,rk*1.5),kf=shade(base,-0.22);
+ const tr=o.tiers;
+ const rk=tr?tr.rk:Math.min(w*0.44,7.5),sp=tr?tr.sp:Math.max(6.5,rk*1.5),kf=shade(base,-0.22);
  const uLen=U?2*(3+U*1.6)+6:0;
  const need=28+(H+Tn)*sp+(H&&Tn?sp*.6:0)+uLen;
- const h=Math.max(o.h||0,need);
+ const h=tr?tr.h:Math.max(o.h||0,need);
  layer(h,fill);layer(h,'url(#qTwist)');layer(h,'url(#qCyl)');
  const cx=x+w/2;
  const knot=y=>{
@@ -763,10 +804,15 @@ function drawCord(parent,o){
   S('ellipse',{cx,cy:y,rx:rk,ry:rk*.62,fill:kf,stroke:'rgba(0,0,0,.55)','stroke-width':.8},g);
   S('path',{d:`M ${cx-rk*.7} ${y-rk*.1} Q ${cx} ${y-rk*.75} ${cx+rk*.7} ${y-rk*.1}`,fill:'none',stroke:'#fff','stroke-opacity':.38,'stroke-width':Math.max(1,rk*.22),'stroke-linecap':'round'},g);
  };
- let y=top+12+rk*.6;
- for(let k=0;k<H;k++){knot(y);y+=sp}
- if(H&&Tn)y+=sp*.6;
- for(let k=0;k<Tn;k++){knot(y);y+=sp}
+ if(tr){
+  for(let k=0;k<H;k++)knot(top+tr.y[0]+k*sp);
+  for(let k=0;k<Tn;k++)knot(top+tr.y[1]+k*sp);
+ }else{
+  let y=top+12+rk*.6;
+  for(let k=0;k<H;k++){knot(y);y+=sp}
+  if(H&&Tn)y+=sp*.6;
+  for(let k=0;k<Tn;k++){knot(y);y+=sp}
+ }
  if(U===1){
   const cy=top+h-10-rk;
   S('ellipse',{cx,cy:cy-rk*.5,rx:rk*.8,ry:rk*.55,fill:kf,stroke:'rgba(0,0,0,.55)','stroke-width':.8},g);
@@ -804,6 +850,36 @@ function layoutQuipu(svg,rows,o={}){
  });
  return{cords,xs,groups,w};
 }
+/* Lámina 1: buscamos, barajamos, sumamos */
+(function(){
+ const mono={'font-family':'ui-monospace,Menlo,monospace','font-weight':700};
+ const rope=(svg,x,w)=>S('rect',{x,y:19,width:w,height:10,rx:5,fill:'url(#qRope)'},svg);
+ const mini=(svg,x0,cords)=>{rope(svg,x0,cords.length*24+6);cords.forEach(([c,v],i)=>drawCord(svg,{x:x0+7+i*24,top:29,w:16,code:c,val:v}))};
+ const lbl=(svg,x,txt,fill)=>T(txt,{x,y:129,'text-anchor':'middle','font-size':13,fill,...mono},svg);
+ const HUA=[['W',300],['AB',200],['W',100],['AB',300],['W',200]];
+ const a=$('h1a');
+ mini(a,6,HUA);lbl(a,69,'Huánuco 1549','#dfb96a');
+ T('≈',{x:150,y:72,'text-anchor':'middle','font-size':34,fill:'#dfb96a'},a);
+ mini(a,168,[['W',300],['AB',200],['W',100],['AB',200],['W',200]]);lbl(a,231,'candidato','#cfd7d1');
+ const b=$('h1b');
+ mini(b,6,HUA);lbl(b,69,'Huánuco 1549','#dfb96a');
+ T('≈',{x:150,y:72,'text-anchor':'middle','font-size':34,fill:'#f0908e'},b);
+ mini(b,168,[['AB',200],['W',300],['W',100],['W',200],['AB',300]]);lbl(b,231,'al azar','#f0908e');
+ [[183,231],[231,279]].forEach(([x1,x2])=>S('path',{d:`M${x1} 15 Q${(x1+x2)/2} -2 ${x2} 15`,fill:'none',stroke:'#f0908e','stroke-width':1.8,'stroke-dasharray':'4 3'},b));
+ const c=$('h1c');
+ const sumQ=(x0,vals,ok)=>{
+  rope(c,x0,128);
+  const xs=vals.map((_,i)=>x0+16+i*40);
+  S('rect',{x:xs[0]-6,y:24,width:28,height:70,rx:8,fill:'none',stroke:'#dfb96a','stroke-width':1.5,'stroke-dasharray':'4 3'},c);
+  vals.forEach(([code,v],i)=>drawCord(c,{x:xs[i],top:29,w:16,code,val:v}));
+  vals.forEach(([,v],i)=>T(String(v),{x:xs[i]+8,y:110,'text-anchor':'middle','font-size':13,fill:i?'#cfd7d1':'#dfb96a',...mono},c));
+  [ok?'=':'≠','+'].forEach((s,i)=>T(s,{x:xs[i]+28,y:110,'text-anchor':'middle','font-size':14,fill:ok?'#7ad0be':'#f0908e',...mono},c));
+  return xs;
+ };
+ sumQ(10,[['W',300],['AB',100],['AB',200]],true);lbl(c,74,'quipu de suma ✓','#7ad0be');
+ const xr=sumQ(162,[['AB',100],['W',300],['AB',200]],false);lbl(c,226,'al azar ✗','#f0908e');
+ S('path',{d:`M${xr[0]+8} 15 Q${xr[1]+8} -4 ${xr[2]+8} 15`,fill:'none',stroke:'#f0908e','stroke-width':1.8,'stroke-dasharray':'4 3'},c);
+})();
 /* Histograma de puntajes al azar con la marca del quipu real */
 function drawNullHist(svg,scores,obs,upto,label){
  svg.innerHTML='';
@@ -837,72 +913,109 @@ function drawNullHist(svg,scores,obs,upto,label){
   tip.style.left=x+'px';tip.style.top=y+'px';
  });
 })();
-/* ---------- 2 · plantilla Huánuco (1160x300, colores reales de QU10001) ---------- */
+/* ---------- 2 · plantilla Huánuco (1160x310, colores reales de QU10001) ---------- */
 (function(){
  const svg=$('tplSvg');
+ const mono={'font-family':'ui-monospace,Menlo','font-weight':700};
+ /* Nudos por nivel: centenas arriba, decenas al medio, unidades abajo. Todas las cuerdas miden igual,
+    así que 400 y 40 tienen los mismos 4 nudos pero en pisos distintos. */
+ const TI={rk:7,sp:8.6,y:[11,57],h:147};
  const blocks=[
-  {cords:[['W',400],['W:KB',400],['KB',150],['KB',150],['W',200],['W',200]],lab:'Bloque estatal',sub:'6 cuerdas · 1,500',col:'#7ad0be',dx:0,
-   say:'<span><b>Mitad estatal.</b> Seis cuerdas que suman 1,500; con la cola de 500 llegan a 2,000.</span>'},
-  {cords:[['AB',120],['AB',60],['AB',120],['AB',60],['W',400],['W',40],['AB',240],['W',40],['W',40],['W',40],['W',60],['AB',40],['W',40],['W',40],['W',40]],lab:'Bloque local (6 rachas A-B)',sub:'15 cuerdas · 1,380',col:'#dfb96a',dx:0,
-   say:'<span><b>Mitad local.</b> Seis rachas que alternan dos colores (A-B). Suman 1,380 y, con la cola, 1,880: casi 50 / 50 con la mitad estatal.</span>'},
-  {cords:[['BL',68],['GG',40],['GG',40]],lab:'Margen',sub:'3c · +148',col:'#6f98bc',dx:-10,
-   say:'<span><b>Margen.</b> Tres cuerdas pequeñas (+148) con colores propios, fuera del balance principal.</span>'},
-  {cords:[['W',500],['W:KB',500]],lab:'Cola espejo',sub:'500 + 500',col:'#7ad0be',dx:10,
-   say:'<span><b>Cola espejo.</b> Repite el par inicial (W, W:KB) y cierra el quipu como empezó.</span>'}
+  {cords:[['W',400],['W:KB',400],['KB',150],['KB',150],['W',200],['W',200]],lab:'Bloque estatal',sub:'6 cuerdas · 1,500',col:'#7ad0be',dx:0},
+  {cords:[['AB',120],['AB',60],['AB',120],['AB',60],['W',400],['W',40],['AB',240],['W',40],['W',40],['W',40],['W',60],['AB',40],['W',40],['W',40],['W',40]],lab:'Bloque local',sub:'15 cuerdas · 1,380',col:'#dfb96a',dx:0},
+  {cords:[['BL',68],['GG',40],['GG',40]],lab:'Margen',sub:'3c · +148',col:'#6f98bc',dx:-10},
+  {cords:[['W',500],['W:KB',500]],lab:'Cola',sub:'500 + 500',col:'#7ad0be',dx:10}
  ];
  const arc=S('g',{class:'blk'},svg);
  S('path',{d:'M 69 42 Q 580 -8 1089 42',fill:'none',stroke:'#7ad0be','stroke-width':2,'stroke-dasharray':'6 5',opacity:'0.8'},arc);
  S('rect',{x:405,y:5,width:350,height:26,rx:13,fill:'#16302b',stroke:'#3a6a5e'},arc);
- T('cola repite el par inicial (W, W:KB)',{x:580,y:23,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'#7ad0be'},arc);
+ T('la cola repite el par inicial (W, W:KB)',{x:580,y:23,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'#7ad0be'},arc);
  S('rect',{x:28,y:44,width:1104,height:12,rx:6,fill:'url(#qRope)'},svg);
  S('rect',{x:28,y:44,width:1104,height:12,rx:6,fill:'none',stroke:'rgba(0,0,0,.35)'},svg);
-
- const groups=[];
+ const tint=S('g',{class:'blk'},svg),tierG=S('g',{class:'blk'},svg);
+ const cords=[];
  let x=44,num=0;const step=38,gap=36;
- blocks.forEach(b=>{
-  const bg=S('g',{class:'blk'},svg);
+ blocks.forEach((b,bi)=>{
+  const bg=S('g',{},svg);
   const x0=x;
   b.cords.forEach(([code,val])=>{
    num++;
-   const h=74+Math.round(Math.log10(val/30)*44);
-   drawCord(bg,{x:x-3,top:55,w:18,h,code,val,tip:`${b.lab} · cuerda ${num} · color ${code} · valor ${val}`});
+   const g=drawCord(bg,{x:x-3,top:55,w:18,tiers:TI,code,val,tip:`${b.lab} · cuerda ${num} · color ${code} · valor ${val}`});
+   cords.push({g,x,code,val,b:bi});
    x+=step;
   });
   const w=x-step-x0+12;
-  S('rect',{x:x0-6,y:242,width:w+12,height:6,rx:3,fill:b.col},bg);
-  T(b.lab,{x:x0+w/2+b.dx,y:270,'text-anchor':'middle','font-size':17,'font-weight':700,fill:'#f1ede4'},bg);
-  T(b.sub,{x:x0+w/2+b.dx,y:292,'text-anchor':'middle','font-size':14,fill:'#9fb0a5','font-family':'ui-monospace,Menlo'},bg);
-  groups.push({g:bg,say:b.say});
+  S('rect',{x:x0-6,y:260,width:w+12,height:6,rx:3,fill:b.col},bg);
+  T(b.lab,{x:x0+w/2+b.dx,y:288,'text-anchor':'middle','font-size':17,'font-weight':700,fill:'#f1ede4'},bg);
+  T(b.sub,{x:x0+w/2+b.dx,y:308,'text-anchor':'middle','font-size':14,fill:'#9fb0a5','font-family':'ui-monospace,Menlo'},bg);
   x+=gap;
  });
+ /* Regla 1: cada mitad con su color y su suma */
+ const tintR=(a,b,col)=>S('rect',{x:cords[a].x-8,y:49,width:cords[b].x-cords[a].x+28,height:156,rx:9,fill:col,'fill-opacity':.14,stroke:col,'stroke-opacity':.6,'stroke-width':1.5},tint);
+ tintR(0,5,'#7ad0be');tintR(24,24,'#7ad0be');tintR(6,20,'#dfb96a');tintR(25,25,'#dfb96a');
  const bal=S('g',{class:'blk'},svg);
- S('rect',{x:185,y:198,width:790,height:32,rx:16,fill:'#18201c',stroke:'#44574d'},bal);
- S('rect',{x:191,y:203,width:392,height:22,rx:11,fill:'#16302b'},bal);
- S('rect',{x:587,y:203,width:382,height:22,rx:11,fill:'#2f2818'},bal);
- T('Estatal 2,000 (1,500 + 500)',{x:387,y:219,'text-anchor':'middle','font-size':14.5,'font-weight':700,fill:'#7ad0be','font-family':'ui-monospace,Menlo'},bal);
- T('Local 1,880 (1,380 + 500) · ~50 / 50',{x:778,y:219,'text-anchor':'middle','font-size':14.5,'font-weight':700,fill:'#dfb96a','font-family':'ui-monospace,Menlo'},bal);
-
- const cap=$('tplCap'),def=cap.innerHTML,btn=$('tplPlay');
- let touring=null;
- function focus(i){
-  groups.forEach((o,k)=>o.g.style.opacity=(i<0||k===i)?1:.18);
-  arc.style.opacity=(i<0||i===0||i===3)?1:.18;
-  bal.style.opacity=(i<0||i===0||i===1)?1:.18;
-  cap.innerHTML=i<0?def:groups[i].say;
- }
- groups.forEach((o,k)=>{
-  o.g.addEventListener('mouseenter',()=>{if(!touring)focus(k)});
-  o.g.addEventListener('mouseleave',()=>{if(!touring)focus(-1)});
- });
- function stop(){clearTimeout(touring);touring=null;btn.innerHTML=IC_PLAY+' Recorrer la plantilla';focus(-1)}
- btn.onclick=()=>{
-  if(touring){stop();return}
-  btn.innerHTML=IC_PAUSE+' Detener';
-  let i=0;focus(0);
-  const nextStep=()=>{i++;if(i>=groups.length){stop();return}focus(i);touring=setTimeout(nextStep,3400)};
-  touring=setTimeout(nextStep,3400);
+ const pill=(px,w,col,bgc,name,total,parts)=>{
+  S('rect',{x:px,y:210,width:w,height:40,rx:20,fill:bgc,stroke:col,'stroke-width':1.5},bal);
+  T(name,{x:px+22,y:236,'font-size':15,'font-weight':700,fill:col,'letter-spacing':1.5},bal);
+  T(total,{x:px+w/2,y:240,'text-anchor':'middle','font-size':28,fill:'#f1ede4',...mono},bal);
+  T(parts,{x:px+w-22,y:235,'text-anchor':'end','font-size':14,fill:col,...mono},bal);
  };
- stop();
+ pill(28,552,'#7ad0be','#16302b','ESTATAL','2,000','1,500 + 500 cola');
+ pill(612,520,'#dfb96a','#2f2818','LOCAL','1,880','1,380 + 500 cola');
+ T('≈',{x:596,y:242,'text-anchor':'middle','font-size':32,'font-weight':700,fill:'#f1ede4'},bal);
+ /* Regla 2: pisos de centenas y decenas detrás de la pareja 400 y 40 */
+ const hy0=55+TI.y[0]-4,hy1=55+TI.y[0]+4*TI.sp+4,ty0=55+TI.y[1]-4,ty1=55+TI.y[1]+5*TI.sp+4;
+ const yH=(hy0+hy1)/2,yT=(ty0+ty1)/2;
+ const tierX0=cords[10].x-8,tierX1=cords[11].x+22;
+ [[hy0,hy1],[ty0,ty1]].forEach(([a,b])=>S('rect',{x:tierX0,y:a,width:tierX1-tierX0+92,height:b-a,rx:8,fill:'#e88b67','fill-opacity':.14,stroke:'#e88b67','stroke-opacity':.5,'stroke-dasharray':'4 3'},tierG));
+ const over=S('g',{},svg);
+ const cx=i=>cords[i].x+6;
+ const chip=(xm,txt,col)=>{const w=txt.length*10+24;S('rect',{x:xm-w/2,y:6,width:w,height:26,rx:13,fill:'#0a0f0c',stroke:col,'stroke-width':1.5},over);T(txt,{x:xm,y:24,'text-anchor':'middle','font-size':15,fill:col,...mono},over)};
+ const PAIRS=[[0,1,'1 : 1','#7ad0be'],[6,7,'2 : 1','#dfb96a'],[10,11,'10 : 1','#e88b67']];
+ const inPair=i=>PAIRS.some(p=>p[0]===i||p[1]===i);
+ const near=(a,b)=>{const q=Math.max(a,b)/Math.min(a,b);return Math.abs(q-1)<=.05||Math.abs(q-2)<=.08||Math.abs(q-10)<=.4};
+ const simple=i=>(i>0&&near(cords[i].val,cords[i-1].val))||(i<cords.length-1&&near(cords[i].val,cords[i+1].val));
+ const RULES=[
+  {hot:i=>cords[i].b!==2,arc:1,bal:1,
+   say:'<b>Dos mitades parecidas.</b> Sumamos cada mitad con su cuerda de la cola (500): estatal 2,000 y local 1,880, casi iguales. Si un quipu no tiene cola, como Canta 1549, bastan las dos mitades.'},
+  {lvl:i=>inPair(i)?1:simple(i)?.35:.12,tier:1,
+   draw:()=>{
+    PAIRS.forEach(([a,b,t,col])=>{chip((cx(a)+cx(b))/2,t,col);[a,b].forEach(i=>T(String(cords[i].val),{x:cx(i),y:224,'text-anchor':'middle','font-size':15,fill:col,...mono},over))});
+    [[yH,'centenas'],[yT,'decenas']].forEach(([y,l])=>{
+     S('rect',{x:tierX1+4,y:y-11,width:84,height:22,rx:11,fill:'#0a0f0c',stroke:'#e88b67'},over);
+     T(l,{x:tierX1+46,y:y+5,'text-anchor':'middle','font-size':13,fill:'#e88b67',...mono},over)});
+   },
+   say:'<b>Proporciones simples.</b> Cuerdas vecinas iguales (400 y 400), el doble (120 y 60) o diez veces (400 y 40). Diez veces es el mismo número de nudos, un piso más abajo: de centenas a decenas.'},
+  {hot:i=>cords[i].b===1,
+   draw:()=>{
+    const runs=[[6,9,'A'],[10,11,'B'],[12,12,'A'],[13,16,'B'],[17,17,'A'],[18,20,'B']];
+    runs.forEach(([a,b,l])=>{const col=l==='A'?'#c98a5c':'#ece0c4',x1=cords[a].x-3,x2=cords[b].x+15;
+     S('path',{d:`M${x1} 205 L${x1} 212 L${x2} 212 L${x2} 205`,fill:'none',stroke:col,'stroke-width':2},over);
+     T(l,{x:(x1+x2)/2,y:238,'text-anchor':'middle','font-size':16,fill:col,...mono},over)});
+   },
+   say:'<b>Dos colores que se alternan.</b> En el bloque local hay seis rachas: A-B-A-B-A-B. No importa qué colores son, solo que se alternen.'},
+  {hot:i=>[5,6,20,21,23,24].includes(i),
+   draw:()=>{[[5,6],[20,21],[23,24]].forEach(([a,b])=>{const xm=(cords[a].x+15+cords[b].x-3)/2;
+     S('line',{x1:xm,y1:36,x2:xm,y2:252,stroke:'#dfb96a','stroke-width':2,'stroke-dasharray':'5 4'},over);
+     chip(xm,'corte','#dfb96a')})},
+   say:'<b>Cortes limpios.</b> Al pasar de un grupo al siguiente cambian el color y el tamaño del número. Dentro de cada grupo, casi no.'}
+ ];
+ const cap=$('tplCap'),btns=[...document.querySelectorAll('#tplRules .rule')];
+ const DEF='<span>Toca una regla (o las teclas 1 a 4) para verla en el quipu. Pasa el mouse por una cuerda para ver su valor.</span>';
+ let sel=-1;
+ function show(k){
+  sel=k;over.innerHTML='';
+  btns.forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-pressed',j===k)});
+  const R=RULES[k];
+  cords.forEach((c,i)=>{c.g.style.opacity=!R?1:R.lvl?R.lvl(i):(R.hot(i)?1:.16)});
+  arc.style.opacity=(!R||R.arc)?1:0;
+  const one=R&&R.bal?1:0;tint.style.opacity=one;bal.style.opacity=one;
+  tierG.style.opacity=R&&R.tier?1:0;
+  if(R&&R.draw)R.draw();
+  cap.innerHTML=R?R.say:DEF;
+ }
+ btns.forEach((b,j)=>b.onclick=()=>show(sel===j?-1:j));
+ show(-1);
 })();
 /* ---------- 3 · embudo visual (1160x285) ---------- */
 (function(){
