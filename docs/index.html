@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parecerse no basta · Equipo7 · Hackatón Global del Quipu 2026</title>
-<meta name="description" content="Equipo7: buscamos parientes de Huánuco 1549, atacamos nuestro propio Top 5 y subimos la vara a cuentas exactas que pueden fallar cuerda por cuerda.">
+<meta name="description" content="Equipo7: buscamos quipus parecidos a Huánuco 1549, atacamos nuestro propio Top 5 y subimos la vara a cuentas exactas que pueden fallar cuerda por cuerda.">
 <style>
 :root{
   --paper:#0e1310;
@@ -153,12 +153,20 @@ section.hero > .wrap{position:relative;z-index:1;gap:22px;max-width:1480px}
 .t5 h3{font-size:20px}
 
 /* Slide 6 Columns */
-.cols8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
-.cols8 .c8{padding:8px 6px;border-radius:10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
-.cols8 .c8 b{font:700 17px/1.3 var(--mono);font-variant-numeric:tabular-nums}
-.cols8 .c8 span{font:600 12.5px/1.35 var(--sans)}
+.cols8-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols4-grp{display:grid;gap:4px}
+.cols4-lbl{font:700 11.5px var(--mono);color:var(--muted);letter-spacing:.04em;display:flex;justify-content:space-between;padding:0 2px}
+.cols8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.cols8 .c8{padding:7px 6px;border-radius:10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font:inherit;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.cols8 .c8:hover{transform:translateY(-2px)}
+.cols8 .c8.sel{box-shadow:0 0 0 2px var(--ink);transform:translateY(-1px)}
+.cols8 .c8 b{font:700 17px/1.25 var(--mono);font-variant-numeric:tabular-nums}
+.cols8 .c8 span{font:600 12px/1.3 var(--sans)}
 .cols8 .ok{background:var(--teal-s);border:1px solid #3a6a5e;color:var(--teal)}
 .cols8 .br{background:var(--red-s);border:1.5px dashed var(--red);color:var(--red)}
+.ink-rule{background:var(--well);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:6px}
+.ink-rule-hd{font:700 12.5px var(--mono);color:var(--gold);letter-spacing:.03em}
+.step .stitle em{font:600 14.5px var(--sans);font-style:normal;color:var(--gold);margin-left:8px;opacity:.92}
 .colbar{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
 .colbar .btn{padding:8px 13px;font-size:14.5px}
 .colbar .result{min-height:0;padding:8px 14px;font-size:15.5px;line-height:1.4}
@@ -167,7 +175,7 @@ section.hero > .wrap{position:relative;z-index:1;gap:22px;max-width:1480px}
 .fact b{font:700 clamp(26px,2.6vw,34px)/1 var(--mono);white-space:nowrap}
 .fact span{font-size:15.5px;line-height:1.35;color:var(--ink-soft)}
 /* Slide 7 Grid 438 */
-.grid438{display:grid;grid-template-columns:repeat(30,1fr);gap:4px}
+.grid438{display:grid;grid-template-columns:repeat(32,1fr);gap:4px}
 .grid438 i{aspect-ratio:1;border-radius:3px;background:#242f29;display:block;transition:transform .15s ease,background .15s ease}
 .grid438 i.g{background:#7d672b}
 .grid438 i.f{background:var(--gold);border:2px solid var(--ink);transform:scale(1.12)}
@@ -325,6 +333,7 @@ svg text{user-select:none}
   .rules4{grid-template-columns:1fr 1fr}
   .st3-arr{display:none}
   .top5{grid-template-columns:repeat(2,1fr)}
+  .cols8-wrap{grid-template-columns:1fr}
   .cols8{grid-template-columns:repeat(4,1fr)}
   .colbar,.facts3{grid-template-columns:1fr}
   .step.s2,.step.s3{margin-left:0}
@@ -344,7 +353,7 @@ svg text{user-select:none}
   <div class="wrap">
     <div class="meta-pill">Equipo7 · Hackatón Global del Quipu 2026</div>
     <h1 class="hero-t">Parecerse no basta.</h1>
-    <p class="hero-sub">Buscamos los quipus más parecidos a Huánuco 1549<br>y medimos cuánto de ese parecido podría ser azar.</p>
+    <p class="hero-sub">Buscamos los quipus más parecidos a la plantilla de Huánuco 1549<br>y medimos cuánto de ese parecido podría ser azar.</p>
     <div class="steps3">
       <div class="st3">
         <svg id="h1a" viewBox="0 0 300 132" role="img" aria-label="Un quipu candidato se parece al modelo de Huánuco 1549"></svg>
@@ -371,7 +380,7 @@ svg text{user-select:none}
 <section>
   <div class="wrap">
     <h2>Huánuco 1549 en 4 reglas</h2>
-    <p class="lead" style="margin-top:-6px;max-width:none">No buscamos los mismos colores ni los mismos números: buscamos la misma forma.</p>
+    <p class="lead" style="margin-top:-6px;max-width:none">Plantilla de Alejo Rojas: buscamos la misma forma, no los mismos colores ni números.</p>
     <div class="stage" style="padding:10px 20px 6px;display:grid;gap:8px">
       <svg id="tplSvg" viewBox="0 0 1160 312" width="100%" role="img" aria-label="Las 26 cuerdas del modelo de Huánuco 1549 (QU10001)"></svg>
       <div class="rules4" id="tplRules">
@@ -382,7 +391,7 @@ svg text{user-select:none}
       </div>
       <div class="qcalc" id="tplCap" style="font-family:var(--sans);font-size:16.5px"></div>
     </div>
-    <p class="cue" style="max-width:none">Cada quipu se lee en los dos sentidos (<span class="mono">L→R</span> y <span class="mono">R→L</span>). <b>Control:</b> ninguno de 1,000 barajados de QU10001 puntúa tan alto como el original (<span class="mono">p = 0.001</span>).</p>
+    <p class="cue" style="max-width:none">Leemos cada quipu en los dos sentidos. <b>Control:</b> ninguno de 1,000 barajados de QU10001 iguala al original (<span class="mono">p = 0.001</span>).</p>
   </div>
 </section>
 
@@ -400,7 +409,7 @@ svg text{user-select:none}
       </div>
       <div class="qcalc" id="funCap" style="font-family:var(--sans);font-size:16.5px"></div>
     </div>
-    <p class="cue" style="max-width:none">Nunca ponemos <span class="mono">0</span> donde faltan nudos (12,628 cuerdas). Quitamos <b>963 filas vacías</b> sin color ni valor y dejamos intactas 815 cuerdas reales.</p>
+    <p class="cue" style="max-width:none">Nunca ponemos <span class="mono">0</span> donde faltan nudos (12,628 cuerdas). Quitamos <b>963 filas vacías</b> y dejamos intactas 815 cuerdas reales.</p>
   </div>
 </section>
 <!-- 4 · GANARLE AL AZAR NO PRUEBA HUÁNUCO -->
@@ -461,20 +470,23 @@ svg text{user-select:none}
       </div>
     </div>
     <div class="top5" id="top5"></div>
-    <p class="cue" style="max-width:none">Estos 5 son una <b>lista de trabajo para un arqueólogo</b>, no quipus confirmados de Huánuco. <b>Siguiente iteración:</b> las mismas pruebas con más de 5.</p>
+    <p class="cue" style="max-width:none"><span class="mono">p &lt; 0.05</span>: el azar casi nunca empata. #5 y #6 difieren por solo <span class="mono">0.005</span>: <b>lista de trabajo para un arqueólogo</b>, no Huánuco confirmado.</p>
   </div>
 </section>
 
 <!-- 6 · EL GIRO QU0168 -->
 <section>
-  <div class="wrap" style="gap:8px">
+  <div class="wrap" style="gap:4px">
     <h2 style="max-width:none">El quipu que descartamos sabía sumar</h2>
-    <p class="lead" style="margin-top:-4px;max-width:none">No es un gemelo de Huánuco: la cuerda de arriba marca el total de las cuerdas de abajo.</p>
-    <div class="stage" style="display:grid;gap:8px;padding:12px 20px 12px">
-      <div class="mono" style="font-size:14px;color:var(--ink-soft)">QU0168 · AS156 · Pachacamac · puesto #46 de 171 en parecido</div>
-      <svg id="colSvg" viewBox="0 0 1120 200" width="100%" role="img" aria-label="Una cabecera de 350 y siete cuerdas que cuelgan de ella; la tercera es un cabo roto"></svg>
+    <p class="lead" style="margin-top:-4px;max-width:none"><b>2 mitades × 4 columnas.</b> La cuerda de arriba marca el total de las 7 cuerdas de su columna.</p>
+    <div class="stage" style="display:grid;gap:7px;padding:10px 20px 11px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="mono" style="font-size:13.5px;color:var(--ink-soft)" id="colBanner">QU0168 · AS156 · Pachacamac · puesto #46/171 en parecido</span>
+        <span class="mono" style="font-size:12.5px;color:var(--gold)" id="colWhich">Viendo columna 2 de 8 · Mitad 1 (toca cualquier columna abajo)</span>
+      </div>
+      <svg id="colSvg" viewBox="0 0 1120 208" width="100%" role="img" aria-label="Una cuerda de total y las siete cuerdas de su columna; en las columnas 2 y 6 hay cabos rotos"></svg>
       <div class="colbar">
-        <div class="btns">
+        <div class="btns" id="colBtns">
           <button class="btn play" id="cPlay" data-play></button>
           <button class="btn warn" id="cZero">Poner 0</button>
           <button class="btn gold" id="cNull">Dejarla vacía</button>
@@ -484,30 +496,43 @@ svg text{user-select:none}
         <div class="result" id="colMsg"></div>
       </div>
     </div>
-    <div class="cols8">
-      <div class="c8 ok"><b>160</b><span>exacta</span></div>
-      <div class="c8 br"><b>350</b><span>rota (−50)</span></div>
-      <div class="c8 ok"><b>160</b><span>exacta</span></div>
-      <div class="c8 ok"><b>330</b><span>exacta</span></div>
-      <div class="c8 ok"><b>140</b><span>exacta</span></div>
-      <div class="c8 br"><b>360</b><span>rota (−104)</span></div>
-      <div class="c8 ok"><b>140</b><span>exacta</span></div>
-      <div class="c8 ok"><b>360</b><span>exacta</span></div>
+    <div class="cols8-wrap">
+      <div class="cols4-grp">
+        <div class="cols4-lbl"><span>MITAD 1 · 4 COLUMNAS (7 FILAS C/U)</span><span class="teal">TOTAL = 1,000</span></div>
+        <div class="cols8" id="colsHalf1">
+          <button type="button" class="c8 ok" data-col="0"><b>160</b><span>col. 1 · exacta</span></button>
+          <button type="button" class="c8 br sel" data-col="1"><b>350</b><span>col. 2 · rota (−50)</span></button>
+          <button type="button" class="c8 ok" data-col="2"><b>160</b><span>col. 3 · exacta</span></button>
+          <button type="button" class="c8 ok" data-col="3"><b>330</b><span>col. 4 · exacta</span></button>
+        </div>
+      </div>
+      <div class="cols4-grp">
+        <div class="cols4-lbl"><span>MITAD 2 · 4 COLUMNAS (7 FILAS C/U)</span><span class="teal">TOTAL = 1,000</span></div>
+        <div class="cols8" id="colsHalf2">
+          <button type="button" class="c8 ok" data-col="4"><b>140</b><span>col. 5 · exacta</span></button>
+          <button type="button" class="c8 br" data-col="5"><b>360</b><span>col. 6 · rota (−104)</span></button>
+          <button type="button" class="c8 ok" data-col="6"><b>140</b><span>col. 7 · exacta</span></button>
+          <button type="button" class="c8 ok" data-col="7"><b>360</b><span>col. 8 · exacta</span></button>
+        </div>
+      </div>
     </div>
     <div class="facts3">
-      <div class="fact"><b class="teal">6 de 6</b><span>columnas completas suman exacto. Las 2 que fallan son las 2 con cabo roto.</span></div>
-      <div class="fact"><b class="gold">6 vs 1</b><span>QU0168 tiene 6. Al repetir toda la búsqueda en 20,000 barajados, el azar llegó a 1.</span></div>
-      <div class="fact"><b class="red">#46</b><span>en parecido a Huánuco: el motor lo descartó porque no veía las sumas.</span></div>
+      <div class="fact"><b class="teal">6 de 6</b><span>columnas completas cuadran. Las otras 2 tienen cuerdas rotas.</span></div>
+      <div class="fact"><b class="gold">6 vs 1</b><span>el azar llegó máximo a 1 al repetir toda la búsqueda 20,000 veces.</span></div>
+      <div class="fact"><b class="red">#46</b><span>en parecido a Huánuco. No era un gemelo, pero sus cuentas cuadran.</span></div>
     </div>
-    <p class="cue" style="max-width:none;padding-top:8px;font-size:15px"><b>La regla:</b> <span class="mono">cabecera = suma</span>, en columnas de 2 a 12 cuerdas y 3 o más repeticiones. Solo cuentan las completas. Ascher, 1978; recuperado a ciegas.</p>
+    <p class="cue" style="max-width:none;padding-top:7px;font-size:14.5px"><b>Lo encontró un buscador ciego</b>; después vimos que coincidía con <b>Ascher (1978)</b>. En Ica, <span class="mono">QU0131</span> cuadra <b>7 de 8</b>.</p>
   </div>
 </section>
 <!-- 7 · INKAWASI -->
 <section>
-  <div class="wrap">
-    <h2>Otro detector marcó 6 de 438 quipus. Los 6 son de Inkawasi.</h2>
+  <div class="wrap" style="gap:4px">
+    <div>
+      <h2 style="max-width:none">Buscamos sumas. Encontramos Inkawasi.</h2>
+      <p class="lead" style="margin-top:4px;max-width:none;font-size:clamp(18px,1.75vw,23px)">En cada grupo: <b>¿la primera o la última cuerda es el total?</b> Revisamos <b>438</b> quipus sin mirar el origen.</p>
+    </div>
     <div class="split split-65">
-      <div class="stage" style="display:grid;gap:14px">
+      <div class="stage" style="display:grid;gap:12px;padding:10px 20px">
         <div class="legend-row">
           <span class="leg"><b style="background:#242f29;border:1px solid var(--line2)"></b>412 otros sitios</span>
           <span class="leg"><b style="background:#7d672b"></b>26 de Inkawasi</span>
@@ -521,57 +546,63 @@ svg text{user-select:none}
           <button class="btn alt" id="gMany">Probar 20,000 veces</button>
           <button class="btn alt" id="gReset">Reiniciar</button>
         </div>
-        <div class="result" id="gMsg"></div>
+        <div class="result" id="gMsg" style="min-height:48px;padding:10px 14px;font-size:15.5px"></div>
       </div>
 
-      <div class="stat-hero">
-        <div class="big-num gold">6 / 6</div>
-        <p class="cap" style="font-size:20px">fichas encontradas sin ver el lugar de origen caen dentro de las 26 de <b>Inkawasi</b>.</p>
-        <div class="card" style="background:var(--well)">
-          <div class="card-title teal mono">1 en 41 millones</div>
-          <p>Probabilidad por azar (<span class="mono">p = 2.4e-08</span>). <b>66 de 118</b> grupos cuadran exacto: primera cuerda = suma del resto.</p>
+      <div class="stat-hero" style="padding:10px 20px;gap:10px">
+        <div class="ink-rule">
+          <div class="ink-rule-hd">LA REGLA: UNA CUERDA ES EL TOTAL</div>
+          <svg id="inkRuleSvg" viewBox="0 0 360 128" width="100%" role="img" aria-label="Ejemplo ilustrativo: primera cuerda 115 igual a 15 de cuota fija más 100 del resto"></svg>
         </div>
-        <p class="cap" style="font-size:17px;color:var(--muted)">Llegamos a ciegas a la misma fórmula del almacén que publicaron <b>Urton y Chu (2015, 2019)</b>. Dos de estas fichas habían salido como ruido en el buscador de parecido.</p>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="big-num gold" style="font-size:clamp(32px,3.2vw,44px);white-space:nowrap">6 / 6</div>
+          <p class="cap" style="font-size:16px;line-height:1.35">quipus marcados. Al mirar el origen después: <b>los 6 son de Inkawasi</b>.</p>
+        </div>
+        <div class="card" style="background:var(--well);padding:12px 15px">
+          <div class="card-title teal mono" style="font-size:17px">1 en 41 millones (p = 2.4e-08)</div>
+          <p style="font-size:15px">Solo <b>26 de 438</b> eran de Inkawasi. Y no todo cuadra: suman <b>66 de 118</b> grupos completos; 52 no.</p>
+        </div>
+        <p class="cap" style="font-size:15px;color:var(--muted);line-height:1.4"><b>No son copias:</b> son 6 quipus distintos con la misma regla, ya publicada por <b>Urton y Chu</b>. La recuperamos a ciegas.</p>
       </div>
     </div>
-    <p class="cue">Que esta regla ya estuviera publicada nos sirve como verificación externa: el detector encuentra cuentas reales sin forzar los datos.</p>
+    <p class="cue" style="max-width:none;padding-top:5px;font-size:15px"><b>Qué demuestra:</b> recuperamos cuentas conocidas. <b>Qué no:</b> descifrar los quipus.</p>
   </div>
 </section>
 
 <!-- 8 · CIERRE + TRANSPARENCIA EXPANDIBLE -->
 <section>
-  <div class="wrap">
-    <h2>Tres niveles de evidencia</h2>
+  <div class="wrap" style="gap:8px">
+    <h2>Tres pruebas, de fácil a difícil</h2>
     <div class="steps">
       <div class="step">
         <div class="snum">1</div>
         <div>
-          <div class="stitle">Tiene orden</div>
-          <div class="sdesc">Supera el barajado (casi medio corpus con una regla simple; <b>48/167</b> usando solo color y posición). Muestra estructura, pero no parentesco con Huánuco.</div>
+          <div class="stitle">Tiene orden<em>· el examen de bicicleta</em></div>
+          <div class="sdesc">Casi la mitad le gana al azar con la regla de kínder; <b>48 de 167</b> usando solo color y posición. Tiene orden, pero eso no prueba que sea como Huánuco.</div>
         </div>
       </div>
       <div class="step s2">
         <div class="snum">2</div>
         <div>
-          <div class="stitle">Se parece a Huánuco bajo pruebas duras</div>
-          <div class="sdesc">Nuestro Top 5 (<b>2/5</b> pasan orden dentro del grupo, <b>0/5</b> orden de bloques): sirve como lista de trabajo con sus límites visibles.</div>
+          <div class="stitle">Se parece a Huánuco bajo pruebas duras<em>· la licencia de camión</em></div>
+          <div class="sdesc">En el Top 5, <b>2 de 5</b> pasan al revolver las líneas de cada verso; <b>0 de 5</b> al cambiar los versos, una prueba que casi no decide. Son candidatos, no quipus confirmados.</div>
         </div>
       </div>
       <div class="step s3">
         <div class="snum">3</div>
         <div>
-          <div class="stitle">Sus cuentas cuadran cuerda por cuerda</div>
-          <div class="sdesc">Sumas exactas que resisten repetir toda la búsqueda al azar y coinciden con estudios publicados: <b>8 fichas</b> (<span class="mono">QU0168</span>, <span class="mono">QU0131</span> y 6 de Inkawasi).</div>
+          <div class="stitle">Sus cuentas cuadran cuerda por cuerda<em>· el total sí cuadra</em></div>
+          <div class="sdesc">Las cabeceras suman sus cuerdas incluso al repetir toda la búsqueda al azar. Son <b>8 fichas</b> (<span class="mono">QU0168</span>, <span class="mono">QU0131</span> y 6 de Inkawasi), con lecturas ya publicadas.</div>
         </div>
       </div>
     </div>
 
-    <p class="quote">Ninguna ficha está hoy en los niveles 2 y 3 al mismo tiempo. La primera que lo logre será el primer pariente verificable de Huánuco.</p>
+    <p class="quote" style="font-size:clamp(20px,2vw,25px);max-width:none">El Top 5 se parece a Huánuco, pero no muestra sumas. Las 8 que suman no se parecen. <b>Todavía falta un quipu que haga las dos cosas.</b></p>
 
     <div class="btns" style="gap:8px">
-      <span class="chip r" style="padding:5px 11px;font-size:13.5px">No desciframos significado</span>
+      <span class="chip r" style="padding:5px 11px;font-size:13.5px">No sabemos qué contaban</span>
       <span class="chip r" style="padding:5px 11px;font-size:13.5px">No decimos que el Top 5 sea Huánuco</span>
-      <span class="chip g" style="padding:5px 11px;font-size:13.5px">Prueba verificable cuerda por cuerda</span>
+      <span class="chip g" style="padding:5px 11px;font-size:13.5px">Las sumas se pueden comprobar</span>
       <span class="chip g" style="padding:5px 11px;font-size:13.5px">Python estándar · 1 comando · MIT</span>
       <button class="btn" id="goSim" style="margin-left:auto;padding:6px 13px;font-size:13.5px">Probar simulador en vivo →</button>
     </div>
@@ -586,7 +617,7 @@ svg text{user-select:none}
           <li><b>Leymebamba:</b> depende del corte (Top 10 suave: 2/10, <span class="mono">p=0.108</span>; solo Top 11 da <span class="mono">p=0.019</span>). Es una pista, no un hallazgo firme.</li>
           <li><b><span class="mono">posicion_cm</span>:</b> vale 0 en 37,523 de 37,526 cuerdas; cortamos grupos por <span class="mono">grupo_uid</span>, sin usar distancia en cm.</li>
           <li><b>Alcance:</b> esta base no trae subsidiarias; nuestros detectores buscan solo dos formas de suma; en Inkawasi 52 de 118 grupos no cuadran.</li>
-          <li><b>Autoría:</b> Ascher (1978) y Urton y Chu (2015, 2019) publicaron esas lecturas. Lo nuestro es encontrarlas a ciegas y medirlas contra el azar.</li>
+          <li><b>Autoría:</b> Ascher (1978) y Gary Urton y Alejandro Chu (2015, 2019) publicaron esas lecturas. Lo nuestro es encontrarlas a ciegas y medirlas contra el azar.</li>
         </ul></div>
       </details>
       <details>
@@ -595,6 +626,7 @@ svg text{user-select:none}
           <svg class="qa-plus" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg>
         </summary>
         <div class="qa-body"><ul>
+          <li><b>Guía rápida:</b> <span class="mono">p</span> = veces que el azar empata (menor es mejor); <span class="mono">q</span> = margen de colados al probar muchos; <span class="mono">z</span> = cuán lejos está del azar.</li>
           <li><b>Control QU10001:</b> <span class="mono">S=0.876, z=+7.34, p=0.001</span> (26c; <span class="mono">N3=0.125</span> en 4 bloques); <span class="mono">z=+4.89</span> (23c); solo color y posición <span class="mono">z=+3.47</span>.</li>
           <li><b>FDR (171):</b> 14 con <span class="mono">q≤0.10</span> (11 con <span class="mono">q≤0.05</span>). Solo color y posición: 48/167 (<span class="mono">q≤0.10</span>).</li>
           <li><b>Top 5 N2 / N3 (p crudo; N3 exacto si g≤6):</b> QU0200 <span class="mono">0.021/1.00</span> (2 bloques) · QU0283 <span class="mono">0.264/0.421</span> · QU0031 <span class="mono">0.123/0.258</span> · QU0247 <span class="mono">0.001/0.208</span> · QU0055 <span class="mono">0.185/0.164</span>.</li>
@@ -608,7 +640,7 @@ svg text{user-select:none}
         </summary>
         <div class="qa-body"><ul>
           <li><b>Reproducir:</b> <span class="mono">python3 run_all.py</span> (≈2 min, solo Python 3.10+, semillas fijas) en <a href="https://github.com/lout33/quipu-equipo7">github.com/lout33/quipu-equipo7</a>.</li>
-          <li><b>Datos (§8):</b> 0 filas del corpus privado en repo o web; solo resúmenes y una columna de AS156 (Ascher, 1978).</li>
+          <li><b>Datos (§8):</b> 0 filas del corpus privado en repo o web; solo resúmenes y valores públicos de AS156 (Ascher, 1978).</li>
           <li><b>IA (§9):</b> Gemini 4 Neon (motor v4), GPT-6.2 Astra (auditoría v3), Fable 5.2 (cuentas exactas), Claude Sonnet 5.5 (integración y web). Ningún LLM corre al calcular.</li>
         </ul></div>
       </details>
@@ -618,16 +650,19 @@ svg text{user-select:none}
 
 <!-- 9 · SIMULADOR EN VIVO: carrera de vallas + detalle por quipu -->
 <section>
-  <div class="wrap" style="gap:12px">
+  <div class="wrap" style="gap:10px">
     <div id="raceView" class="race">
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap">
-        <h2 style="max-width:none;font-size:clamp(30px,3.4vw,48px)">¿Qué quipus pasan cada valla?</h2>
-        <span class="mono" style="font-size:13.5px;color:var(--teal)">100 % local en tu navegador · mismas reglas que el motor Python</span>
+      <div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap">
+          <h2 style="max-width:none;font-size:clamp(30px,3.4vw,46px)">¿Qué quipus pasan cada valla?</h2>
+          <span class="mono" style="font-size:13.5px;color:var(--teal)">100 % local en tu navegador · mismas reglas que el motor Python</span>
+        </div>
+        <p class="cap" style="font-size:17px;margin-top:4px;max-width:none">Como probar un filtro con <b>4 casos conocidos</b> antes de llevarlo al museo: el modelo de Huánuco, una tabla que suma, un almacén sintético y ruido puro.</p>
       </div>
       <div class="race-grid" id="raceGrid"></div>
       <div class="player-row">
         <button class="btn play pulse" id="racePlay" data-play></button>
-        <span class="sim-note" style="font-size:14.5px">Cada quipu corre las tres vallas. Clic en un quipu para ver el detalle cuerda por cuerda.</span>
+        <span class="sim-note" style="font-size:14.5px">Cada quipu corre las tres vallas en vivo. Clic en cualquiera para abrirlo y romperle cuerdas.</span>
         <a class="btn alt" href="carrera-de-vallas.mp4" target="_blank" rel="noopener" style="margin-left:auto;text-decoration:none">Video narrado · 42 s</a>
       </div>
       <p class="race-end" id="raceEnd" aria-live="polite"></p>
@@ -1082,7 +1117,8 @@ function drawNullHist(svg,scores,obs,upto,label){
  tx(c,'barajamos las cuerdas 1,000 veces',892,45,14.5,SOFT);
  tx(c,'q ≤ 0.10: hasta 1 de 10 es colado',892,65,14.5,GOLD,{w:700});
  box(c,892,78,268,118,'#2f2818',GOLD,1.8);
- tx(c,'14',914,148,46,GOLD,{w:700,m:1});tx(c,'le ganan al azar',982,130,17,INK,{w:700});tx(c,'de 171 tipo Huánuco',982,153,15,SOFT);
+ tx(c,'14',914,142,46,GOLD,{w:700,m:1});tx(c,'le ganan al azar',982,124,17,INK,{w:700});tx(c,'de 171 tipo Huánuco',982,147,15,SOFT);
+ tx(c,'aparte: 101 tablas + 7 sumas (= 279)',914,178,12.5,MUT);
  box(c,892,208,268,116,'#16302b',TEAL,1.8);
  tx(c,'48',914,272,46,TEAL,{w:700,m:1});tx(c,'le ganan al azar',982,254,17,INK,{w:700});tx(c,'de 167 sin números',982,277,15,SOFT);
  tx(c,'incluye 8 sin ningún nudo',914,306,13,MUT);
@@ -1215,71 +1251,109 @@ function drawNullHist(svg,scores,obs,upto,label){
  });
 })();
 
-/* ---------- 6 · QU0168 colgando como quipu real (1120x200) ---------- */
-const colVals=[50,40,null,60,50,50,50];const ch=v=>56+v*1.1;let colState='init',colTimer=null;
+/* ---------- 6 · QU0168 colgando como quipu real (8 columnas públicas de Ascher 1978) ---------- */
+const QU168_COLS=[
+ {n:1,half:1,code:'B:BB:GG',head:160,vals:[20,20,20,40,20,20,20],stubs:[]},
+ {n:2,half:1,code:'W',head:350,vals:[50,40,null,60,50,50,50],stubs:['cabo 5.5 cm'],fill:[50]},
+ {n:3,half:1,code:'B',head:160,vals:[20,20,20,40,20,20,20],stubs:[]},
+ {n:4,half:1,code:'B',head:330,vals:[50,40,50,60,50,40,40],stubs:[]},
+ {n:5,half:2,code:'B:BB:GG',head:140,vals:[20,20,20,20,20,20,20],stubs:[]},
+ {n:6,half:2,code:'W',head:360,vals:[52,52,52,null,null,50,50],stubs:['2.5 cm','3.0 cm'],fill:[52,52]},
+ {n:7,half:2,code:'B',head:140,vals:[20,20,20,20,20,20,20],stubs:[]},
+ {n:8,half:2,code:'B',head:360,vals:[51,51,51,52,51,52,52],stubs:[]}
+];
+const ch=v=>52+Math.min(v,70)*1.1;let colIdx=1,colState='init',colTimer=null;
 function drawCol(){
+ const col=QU168_COLS[colIdx];
+ const hasBroken=col.vals.some(v=>v===null);
+ const bodySum=col.vals.reduce((a,v)=>a+(v||0),0);
+ const miss=col.head-bodySum;
  const svg=$('colSvg');svg.innerHTML='';
- const topY=34;
+ const topY=36;
+ $('colWhich').textContent=`Viendo columna ${col.n} de 8 · Mitad ${col.half} `+(hasBroken?'(con cuerda rota · prueba los botones)':'(completa · toca 350 o 360 para probar roturas)');
+ document.querySelectorAll('.cols8 .c8').forEach(b=>b.classList.toggle('sel',Number(b.dataset.col)===colIdx));
+
  S('rect',{x:22,y:topY-10,width:798,height:11,rx:5.5,fill:'url(#qRope)'},svg);
  S('rect',{x:22,y:topY-10,width:798,height:11,rx:5.5,fill:'none',stroke:'rgba(0,0,0,.35)'},svg);
 
- const hd=drawCord(svg,{x:48,top:topY+1,w:34,h:130,code:'W',val:350,tip:'Cabecera · valor 350 (3 nudos de centena + 5 de decena)'});
- if(colState==='fill')hd.classList.add('ok');
- if(colState==='zero')hd.classList.add('bad');
- T('CABECERA',{x:65,y:18,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#dfb96a','font-family':'ui-monospace,Menlo'},svg);
- T('350',{x:65,y:190,'text-anchor':'middle','font-size':24,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
+ const hd=drawCord(svg,{x:48,top:topY+1,w:34,h:126,code:col.code,val:col.head,tip:`Total columna ${col.n} · color ${col.code} · valor ${col.head}`});
+ if(!hasBroken||colState==='fill')hd.classList.add('ok');
+ if(hasBroken&&colState==='zero')hd.classList.add('bad');
+ T(`TOTAL (col. ${col.n})`,{x:65,y:17,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#dfb96a','font-family':'ui-monospace,Menlo'},svg);
+ T(String(col.head),{x:65,y:197,'text-anchor':'middle','font-size':23,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
  T('=',{x:126,y:112,'text-anchor':'middle','font-size':36,'font-weight':700,fill:'#9fb0a5'},svg);
+ T(`7 FILAS DE LA COLUMNA ${col.n} (MITAD ${col.half})`,{x:470,y:17,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#9fb0a5','font-family':'ui-monospace,Menlo'},svg);
 
- colVals.forEach((v,i)=>{
+ let stubN=0;
+ col.vals.forEach((v,i)=>{
   const x=166+i*92;
   if(i>0)T('+',{x:x-26,y:108,'text-anchor':'middle','font-size':24,fill:'#5e7066','font-family':'ui-monospace,Menlo'},svg);
   if(v!==null){
    const h=ch(v);
-   drawCord(svg,{x,top:topY+1,w:30,h,code:'AB',val:v,tip:`Cuerda ${i+1} · valor ${v} (${v/10} nudos de decena)`});
-   T(v,{x:x+15,y:topY+h+27,'text-anchor':'middle','font-size':21,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
+   drawCord(svg,{x,top:topY+1,w:30,h,code:col.code==='W'?'AB':col.code,val:v,tip:`Fila ${i+1} · valor ${v}`});
+   T(String(v),{x:x+15,y:topY+h+26,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
   } else {
-   const sh=34;
-   const br=drawCord(svg,{x,top:topY+1,w:30,code:'AB',val:null,stub:sh,tip:'Cabo roto de 5.5 cm: el valor original se perdió'});
+   const sh=34,stLab=col.stubs[stubN]||'cabo roto',fVal=(col.fill&&col.fill[stubN])||miss;stubN++;
+   const br=drawCord(svg,{x,top:topY+1,w:30,code:'AB',val:null,stub:sh,tip:`Fila ${i+1} · ${stLab}: el hilo se quebró`});
    if(colState==='zero')br.classList.add('bad');
    if(colState==='fill'){
-    const fh=ch(50);
+    const fh=ch(fVal);
     S('rect',{class:'ghost',x,y:topY+1+sh+13,width:30,height:fh-sh-13,rx:7,fill:'rgba(122,208,190,.20)',stroke:'#7ad0be','stroke-width':2.8,'stroke-dasharray':'6 5'},svg);
-    T('+50',{x:x+15,y:topY+fh+27,'text-anchor':'middle','font-size':22,'font-weight':700,fill:'#7ad0be','font-family':'ui-monospace,Menlo'},svg);
+    T(`+${fVal}`,{x:x+15,y:topY+fh+26,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#7ad0be','font-family':'ui-monospace,Menlo'},svg);
    } else {
     const lbl=colState==='zero'?'0':colState==='null'?'NULL':'?';
     const clr=colState==='zero'?'#f0908e':'#e88b67';
     T(lbl,{x:x+15,y:topY+sh+42,'text-anchor':'middle','font-size':colState==='null'?18:24,'font-weight':700,fill:clr,'font-family':'ui-monospace,Menlo'},svg);
-    T('cabo 5.5 cm',{x:x+15,y:topY+sh+64,'text-anchor':'middle','font-size':13,fill:'#9fb0a5'},svg);
+    T(stLab,{x:x+15,y:topY+sh+63,'text-anchor':'middle','font-size':12.5,fill:'#9fb0a5'},svg);
    }
   }
  });
 
  const bx=848;
- const cfg={
-  init:['#18201c','#44574d','300 + ?','cuerda rota','#dfb96a'],
-  zero:['#381c1e','#f0908e','300 ≠ 350','falla falsa','#f0908e'],
-  null:['#2f2818','#dfb96a','300 + NULL','excluida del conteo','#dfb96a'],
-  fill:['#16302b','#7ad0be','300 + 50 = 350','cuadra exacto','#7ad0be']
- }[colState];
+ let cfg;
+ if(!hasBroken){
+  cfg=['#16302b','#7ad0be',`${bodySum} = ${col.head}`,'cuadra exacto ✓','#7ad0be'];
+ } else {
+  cfg={
+   init:['#18201c','#44574d',`${bodySum} + ?`,col.stubs.length>1?'2 cuerdas rotas':'1 cuerda rota','#dfb96a'],
+   zero:['#381c1e','#f0908e',`${bodySum} ≠ ${col.head}`,'falla falsa','#f0908e'],
+   null:['#2f2818','#dfb96a',`${bodySum} + NULL`,'excluida del conteo','#dfb96a'],
+   fill:['#16302b','#7ad0be',`${bodySum} + ${miss} = ${col.head}`,'cuadra exacto ✓','#7ad0be']
+  }[colState];
+ }
  S('rect',{x:bx,y:44,width:254,height:126,rx:14,fill:cfg[0],stroke:cfg[1],'stroke-width':2},svg);
- T('SUMA DE LA COLUMNA',{x:bx+127,y:72,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:'#9fb0a5','font-family':'ui-monospace,Menlo'},svg);
- T(cfg[2],{x:bx+127,y:116,'text-anchor':'middle','font-size':25,'font-weight':700,fill:cfg[4],'font-family':'ui-monospace,Menlo'},svg);
+ T(`SUMA COLUMNA ${col.n}`,{x:bx+127,y:72,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:'#9fb0a5','font-family':'ui-monospace,Menlo'},svg);
+ T(cfg[2],{x:bx+127,y:116,'text-anchor':'middle','font-size':24,'font-weight':700,fill:cfg[4],'font-family':'ui-monospace,Menlo'},svg);
  T(cfg[3],{x:bx+127,y:150,'text-anchor':'middle','font-size':16,'font-weight':600,fill:'#f1ede4'},svg);
 
  const m=$('colMsg');
- if(colState==='init'){m.className='result';m.textContent='Siete cuerdas cuelgan de la cabecera (350) y la tercera es un cabo roto. ¿Qué le ponemos? Prueba.';}
- if(colState==='zero'){m.className='result bad';m.textContent='Con un 0 da 300, no 350. Ese cero lo inventamos nosotros y arruina una cuenta que estaba bien.';}
- if(colState==='null'){m.className='result mid';m.textContent='Vacía (NULL): ni suma ni resta. Por eso solo juzgamos las 6 columnas completas, sin inventar nada.';}
- if(colState==='fill'){m.className='result good';m.textContent='Faltaban 50 aquí y 104 en la otra. Con esos 154, el cuerpo suma 2,000, igual que las cabeceras.';}
+ if(!hasBroken){
+  m.className='result good';
+  m.textContent=`Columna ${col.n} completa: las 7 filas suman ${bodySum}, exactamente igual al total (${col.head}). Toca 350 o 360 abajo para ver las rotas.`;
+ } else if(colState==='init'){
+  m.className='result';
+  m.textContent=col.n===2?'Siete filas suman al total (350), pero la fila 3 es un cabo roto de 5.5 cm. ¿Qué le ponemos? Prueba.':'Siete filas suman al total (360), pero las filas 4 y 5 son cabos rotos (2.5 y 3.0 cm). Prueba cada opción.';
+ } else if(colState==='zero'){
+  m.className='result bad';
+  m.textContent=`Si rellenas con 0 da ${bodySum} en vez de ${col.head}. Inventar ceros donde se rompió el hilo arruina una cuenta real.`;
+ } else if(colState==='null'){
+  m.className='result mid';
+  m.textContent='Al dejarla vacía (NULL), no cuenta ni a favor ni en contra. Por eso solo evaluamos las 6 columnas completas: 6 de 6 exactas.';
+ } else if(colState==='fill'){
+  m.className='result good';
+  m.textContent=col.n===2?'Faltaban exactamente 50 aquí (y 104 en la col. 6). Con esos 154, el cuerpo suma 2,000, igual que los totales.':'Faltaban 104 entre las dos cuerdas rotas (Ascher 1978 propone 52 + 52, igual que sus vecinas 52, 52, 52, 50, 50).';
+ }
 }
 function stopCol(label){if(colTimer){clearTimeout(colTimer);colTimer=null}$('cPlay').innerHTML=label||(IC_PLAY+' Reproducir')}
-const setCol=s=>{stopCol();colState=s;drawCol()};
+const setCol=s=>{stopCol();if(!QU168_COLS[colIdx].vals.some(v=>v===null))colIdx=1;colState=s;drawCol()};
+document.querySelectorAll('.cols8 .c8').forEach(b=>b.onclick=()=>{stopCol();colIdx=Number(b.dataset.col);colState='init';drawCol()});
 $('cZero').onclick=()=>setCol('zero');
 $('cNull').onclick=()=>setCol('null');
 $('cFill').onclick=()=>setCol('fill');
-$('cReset').onclick=()=>setCol('init');
+$('cReset').onclick=()=>{stopCol();colIdx=1;colState='init';drawCol()};
 $('cPlay').onclick=()=>{
  if(colTimer){stopCol();return}
+ if(!QU168_COLS[colIdx].vals.some(v=>v===null))colIdx=1;
  const seq=['init','zero','null','fill'];let k=0;
  $('cPlay').innerHTML=IC_PAUSE+' Detener';
  colState=seq[0];drawCol();
@@ -1289,6 +1363,25 @@ $('cPlay').onclick=()=>{
 stopCol();drawCol();
 /* ---------- 7 · Inkawasi ---------- */
 (function(){
+ /* Mini-quipu de ejemplo: recibo de almacén (115 = 15 + 100) */
+ (function(){
+  const svg=$('inkRuleSvg');if(!svg)return;
+  const mono={'font-family':'ui-monospace,Menlo,monospace','font-weight':700};
+  S('rect',{x:16,y:17,width:328,height:8,rx:4,fill:'url(#qRope)'},svg);
+  S('rect',{x:34,y:22,width:42,height:80,rx:9,fill:'rgba(122,208,190,.12)',stroke:'#7ad0be','stroke-width':1.3,'stroke-dasharray':'4 3'},svg);
+  drawCord(svg,{x:48,top:25,w:14,h:68,code:'W',val:115,tip:'Primera cuerda del grupo: total del depósito (ejemplo: 115)'});
+  T('115',{x:55,y:120,'text-anchor':'middle','font-size':14,fill:'#7ad0be',...mono},svg);
+  T('total',{x:55,y:11,'text-anchor':'middle','font-size':10.5,fill:'#7ad0be',...mono},svg);
+  T('=',{x:114,y:66,'text-anchor':'middle','font-size':26,fill:'#dfb96a',...mono},svg);
+  drawCord(svg,{x:150,top:25,w:14,h:60,code:'AB',val:15,tip:'Número fijo que se repite en muchos grupos (ej. 15 o 10)'});
+  T('15',{x:157,y:120,'text-anchor':'middle','font-size':14,fill:'#dfb96a',...mono},svg);
+  T('cuota fija',{x:157,y:11,'text-anchor':'middle','font-size':10.5,fill:'#dfb96a',...mono},svg);
+  T('+',{x:210,y:66,'text-anchor':'middle','font-size':22,fill:'#9fb0a5',...mono},svg);
+  drawCord(svg,{x:248,top:25,w:14,h:60,code:'KB',val:100,tip:'Resto del grupo (una o más cuerdas que completan el total)'});
+  T('100',{x:255,y:120,'text-anchor':'middle','font-size':14,fill:'#cfd7d1',...mono},svg);
+  T('resto',{x:255,y:11,'text-anchor':'middle','font-size':10.5,fill:'#9fb0a5',...mono},svg);
+  T('✓',{x:316,y:66,'text-anchor':'middle','font-size':22,fill:'#7ad0be',...mono},svg);
+ })();
  const N=438,box=$('g438'),r=rng(11);
  const idx=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
  const gold=new Set(idx.slice(0,26)),flag=new Set(idx.slice(0,6));
@@ -1302,7 +1395,7 @@ stopCol();drawCol();
  const clear=()=>cells.forEach(c=>c.classList.remove('d'));
  let gTimer=null,gTrials=0,gHits=0;
  function stopG(label){if(gTimer){clearTimeout(gTimer);gTimer=null}$('gPlay').innerHTML=label||(IC_PLAY+' Reproducir')}
- stopG(); const resetMsg='Regla general sin ver procedencia: la primera cuerda del grupo vale la suma del resto. ¿Caerían las 6 en Inkawasi por azar?';
+ stopG(); const resetMsg='Imagina 438 bolitas en una bolsa (solo 26 doradas de Inkawasi). ¿Sacarías 6 doradas seguidas al azar? Pruébalo.';
  $('gMsg').textContent=resetMsg;
  $('gDraw').onclick=()=>{
   stopG();clear();const pick=new Set();while(pick.size<6)pick.add(Math.floor(Math.random()*N));
@@ -1875,7 +1968,7 @@ stopCol();drawCol();
   const vBox={};
   if(pass3&&pass2!=='no'){
    vBox.className='sim-verdict good';
-   vBox.innerHTML='<b>Pasa parecido duro y cuentas exactas.</b> Este sería el perfil de un pariente verificable: orden real y aritmética que cuadra cuerda por cuerda.';
+   vBox.innerHTML='<b>Pasa parecido duro y cuentas exactas.</b> Este quipu se parece a Huánuco y además sus cuentas cuadran cuerda por cuerda.';
   } else if(pass3){
    vBox.className='sim-verdict good';
    vBox.innerHTML='<b>Pasa la Valla 3 (cuentas exactas), pero no se parece a Huánuco.</b> Tiene contabilidad real comprobable cuerda por cuerda, de otro género.';
@@ -1887,7 +1980,7 @@ stopCol();drawCol();
    vBox.innerHTML='<b>Pasa orden y parte del parecido duro, pero sin cuentas exactas explícitas.</b> Queda como candidato para revisar con un arqueólogo.';
   } else if(pass1){
    vBox.className='sim-verdict gold';
-   vBox.innerHTML='<b>Solo pasa la Valla 1 (tiene orden frente al azar).</b> Ganarle al barajado simple no basta para probar parentesco ni contabilidad exacta.';
+   vBox.innerHTML='<b>Solo pasa la Valla 1 (tiene orden frente al azar).</b> Ganarle al barajado no prueba que sea como Huánuco ni que sus cuentas cuadren.';
   } else {
    vBox.className='sim-verdict bad';
    vBox.innerHTML='<b>No pasa ninguna de las tres vallas.</b> Con estas reglas no se distingue del azar ni muestra sumas exactas internas.';
@@ -2187,7 +2280,7 @@ stopCol();drawCol();
   {key:'store',name:'Almacén',sub:'sintético · suma por grupo'},
   {key:'noise',name:'Al azar',sub:'ruido sintético'}
  ];
- const VALLAS=['Orden frente al azar','Parecido bajo pruebas duras','Cuentas exactas'];
+ const VALLAS=['Orden frente al azar','Parecido con Huánuco','Cuentas exactas'];
  const race={lanes:[],running:false,activeId:0};
  function laneResults(R){
   const v1={cls:R.v1.cls==='pass'?'pass':'fail',title:R.v1.cls==='pass'?'PASA':'NO PASA',sub:`barajado global · p\u00a0=\u00a0${R.p1.toFixed(3)}`};
