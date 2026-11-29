@@ -6,6 +6,7 @@
 
 **Presentación y simulador en vivo (sin datos privados):** <https://lout33.github.io/quipu-equipo7/> (simulador directo en `#9`)
 **Video demo (≤ 1 min):** *(pendiente: enlace)*
+**Video narrado de la carrera de vallas (42 s):** <https://lout33.github.io/quipu-equipo7/carrera-de-vallas.mp4>
 
 ## De qué trata
 

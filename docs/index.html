@@ -162,8 +162,8 @@ section.hero > .wrap{position:relative;z-index:1;gap:24px}
 .sim-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sim-bar .btn{padding:7px 13px;font-size:14px}
 .sim-bar select{background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:9px;padding:7px 11px;font:600 13.5px var(--mono);max-width:250px}
-.sim-grid{display:grid;grid-template-columns:1.05fr 1.25fr;gap:18px;align-items:stretch}
-.sim-panel{background:var(--well);border:1px solid var(--line2);border-radius:14px;padding:15px 17px;display:flex;flex-direction:column;gap:10px}
+.sim-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:stretch}
+.sim-panel{background:var(--well);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .sim-ed{width:100%;height:175px;resize:none;background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font:500 13px/1.45 var(--mono);font-variant-numeric:tabular-nums}
 .sim-ed:focus{border-color:var(--teal);outline:none}
 .sim-verdict{padding:12px 15px;border-radius:12px;background:var(--surface);border:1.5px solid var(--line2);font-size:16.5px;line-height:1.4;color:var(--ink)}
@@ -190,6 +190,84 @@ section.hero > .wrap{position:relative;z-index:1;gap:24px}
 .abar-tr i{display:block;height:100%;border-radius:99px;background:var(--teal)}
 .sim-note{font-size:13px;color:var(--muted);line-height:1.4}
 
+/* Quipu renderer */
+.cord{transition:opacity .25s ease,filter .25s ease}
+.cord.dim{opacity:.2}
+.cord.hot{filter:brightness(1.7)}
+.cord.head{filter:drop-shadow(0 0 6px #dfb96a) brightness(1.15)}
+.cord.part{filter:drop-shadow(0 0 5px #7ad0be) brightness(1.1)}
+.cord.ok{filter:drop-shadow(0 0 8px #7ad0be) brightness(1.2)}
+.cord.bad{filter:drop-shadow(0 0 8px #f0908e) brightness(1.1)}
+.cord.shuf{transition:transform .48s cubic-bezier(.3,.7,.3,1),opacity .25s ease,filter .25s ease}
+#simStrip .cord{cursor:pointer}
+#simStrip .cord:hover{filter:brightness(1.4)}
+.blk{transition:opacity .3s ease}
+.ghost{animation:ghost 1.2s ease-in-out infinite alternate}
+@keyframes ghost{from{opacity:.55}to{opacity:1}}
+#qtip{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:#0a0f0c;border:1px solid var(--line2);color:var(--ink);font:600 13px/1.4 var(--mono);padding:7px 11px;border-radius:9px;max-width:320px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#qtip.on{opacity:1;transform:none}
+.btn.play{display:inline-flex;align-items:center;gap:8px}
+.btn.play svg{flex:none}
+.btn.play.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(122,208,190,.45)}50%{box-shadow:0 0 0 8px rgba(122,208,190,0)}}
+.qcalc{min-height:42px;display:block;font:600 14.5px/1.45 var(--mono);color:var(--ink-soft);padding:2px 4px}
+.qcalc b{color:var(--ink)}
+.qcalc b.gold{color:var(--gold)}.qcalc b.teal{color:var(--teal)}.qcalc b.red{color:var(--red)}
+.qstage{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px 6px}
+.player{display:grid;gap:8px}
+.player-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sim-select{background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:9px;padding:7px 9px;font:600 13.5px var(--mono)}
+.pchips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.pchip{font:700 12px var(--mono);padding:4px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--muted);background:var(--surface);transition:all .2s ease}
+.pchip.on{color:var(--gold);border-color:var(--gold);background:var(--gold-s)}
+.pchip.done{color:var(--teal);border-color:#3a6a5e;background:var(--teal-s)}
+.pbar{height:5px;border-radius:99px;background:#202b25;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .4s ease}
+.valla,.sim-verdict{transition:opacity .35s ease,filter .35s ease}
+.valla.pend,.sim-verdict.pend{opacity:.25;filter:saturate(.15)}
+.valla.pop,.sim-verdict.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:none}}
+.sim-edit{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.sim-edit summary{cursor:pointer;padding:8px 0;font:600 13px var(--mono);color:var(--muted)}
+.sim-edit[open]{padding-bottom:10px}
+.sim-edit[open] .sim-ed{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.cord.shuf{transition:none}.btn.play.pulse,.ghost{animation:none}}
+/* Carrera de vallas */
+[hidden]{display:none!important}
+.race{display:flex;flex-direction:column;gap:14px}
+.race-grid{display:grid;grid-template-columns:minmax(330px,1.45fr) repeat(3,minmax(0,1fr));gap:8px 10px;align-items:stretch}
+.rg-h{font:700 12.5px var(--mono);color:var(--muted);padding:2px 4px 4px;letter-spacing:.04em;transition:color .2s}
+.rg-h b{display:block;color:var(--ink);font:700 17px/1.3 var(--sans);letter-spacing:0;margin-top:2px}
+.rg-h.on,.rg-h.on b{color:var(--gold)}
+.lane-q{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px 8px 8px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:border-color .15s}
+.lane-q:hover{border-color:var(--teal)}
+.lane-q svg{width:170px;height:auto;flex:none;background:var(--paper);border-radius:8px;border:1px solid var(--line)}
+.lane-name{display:block;font:700 18px/1.25 var(--mono);color:var(--gold)}
+.lane-sub{display:block;font:500 13.5px/1.35 var(--sans);color:var(--muted)}
+.lane-go{margin-left:auto;color:var(--teal);font:600 13px var(--mono);white-space:nowrap}
+.cell{display:flex;align-items:center;gap:12px;border-radius:12px;border:1px solid var(--line);background:var(--well);padding:10px 14px;min-height:76px;transition:background .3s ease,border-color .3s ease}
+.cell .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--mono);flex:none;border:1.5px dashed var(--line2);color:var(--muted)}
+.cell .ct{font:600 13px/1.35 var(--mono);color:var(--muted)}
+.cell .ct b{display:block;font:700 15.5px/1.3 var(--sans);color:var(--ink-soft)}
+.cell.run{border-color:#786435;animation:cellrun .8s ease-in-out infinite alternate}
+@keyframes cellrun{from{background:var(--well)}to{background:var(--gold-s)}}
+.cell.pass{background:var(--teal-s);border-color:#3a6a5e}
+.cell.pass .ic{border:1.5px solid var(--teal);color:var(--teal);background:#0f2622}
+.cell.pass .ct b{color:var(--teal)}
+.cell.fail{background:var(--red-s);border-color:#643639}
+.cell.fail .ic{border:1.5px solid var(--red);color:var(--red)}
+.cell.fail .ct b{color:var(--red)}
+.cell.part{background:var(--gold-s);border-color:#786435}
+.cell.part .ic{border:1.5px solid var(--gold);color:var(--gold)}
+.cell.part .ct b{color:var(--gold)}
+.cell.pop{animation:pop .45s ease}
+.rg-count{font:600 14px var(--mono);color:var(--muted);padding:2px 6px;min-height:28px}
+.rg-count b{color:var(--gold);font-size:20px}
+.race-end{min-height:64px;margin:0;font:italic 500 clamp(20px,1.9vw,25px)/1.38 var(--serif);color:var(--gold);max-width:70ch;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.race-end.on{opacity:1;transform:none}
+.race-end b{font:700 1em/1.3 var(--sans);font-style:normal;color:var(--ink)}
+@media(max-width:1360px),(max-height:780px){.lane-q{gap:10px}.lane-q svg{width:124px}.cell{min-height:62px;padding:8px 12px}.race{gap:10px}}
+@media(max-width:980px){.race-grid{grid-template-columns:1fr 1fr}.rg-h:first-child{display:none}}
 /* Bottom Navigation */
 nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 5vw;background:#0a0e0c;border-top:1px solid var(--line);font-size:14px;color:var(--muted);z-index:10}
 nav button{background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:600 14px var(--sans)}
@@ -212,6 +290,8 @@ svg text{user-select:none}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="qDefs"></defs></svg>
+<div id="qtip" role="tooltip"></div>
 <div class="deck">
 
 <!-- 1 · PORTADA -->
@@ -230,8 +310,12 @@ svg text{user-select:none}
 <section>
   <div class="wrap">
     <h2>La plantilla de Huánuco 1549 y qué buscamos en el corpus</h2>
-    <div class="stage" style="padding:18px 22px">
+    <div class="stage" style="padding:16px 22px 12px;display:grid;gap:8px">
       <svg id="tplSvg" viewBox="0 0 1160 300" width="100%"></svg>
+      <div class="player-row">
+        <button class="btn play" id="tplPlay" data-play></button>
+        <div class="qcalc" id="tplCap" style="flex:1;font-family:var(--sans);font-size:16px"><span>Pasa el mouse por un bloque o una cuerda: cada nudo es un dígito (centenas arriba, unidades abajo).</span></div>
+      </div>
     </div>
     <div class="row" style="align-items:center">
       <p class="cap" style="flex:1.6">Convertimos <b>QU10001</b> en cuatro reglas simples, sin depender de nombres de colores ni montos fijos: dos mitades parecidas, proporciones internas, dos colores que se alternan y cortes limpios entre grupos. Cada quipu se lee en los dos sentidos (<span class="mono">L→R</span> y <span class="mono">R→L</span>), también al barajarlo.</p>
@@ -277,14 +361,15 @@ svg text{user-select:none}
       <div class="stage" style="display:grid;gap:12px">
         <div style="display:grid;gap:6px">
           <div class="mono" style="font-size:13.5px;color:var(--muted)">PLANTILLA</div>
-          <svg id="shTpl" viewBox="0 0 670 48" width="100%"></svg>
+          <svg id="shTpl" viewBox="0 0 670 57" width="100%"></svg>
           <div class="mono" style="font-size:13.5px;color:var(--teal)">ORIGINAL · <span id="shRealScore"></span></div>
-          <svg id="shReal" viewBox="0 0 670 48" width="100%"></svg>
+          <svg id="shReal" viewBox="0 0 670 57" width="100%"></svg>
           <div class="mono" style="font-size:13.5px;color:var(--accent)">BARAJADO · <span id="shMixScore">...</span></div>
-          <svg id="shMix" viewBox="0 0 670 48" width="100%"></svg>
+          <svg id="shMix" viewBox="0 0 670 57" width="100%"></svg>
         </div>
         <div class="btns">
-          <button class="btn" id="shOne">Barajar 1 vez</button>
+          <button class="btn play" id="shPlay" data-play></button>
+          <button class="btn alt" id="shOne">Barajar 1 vez</button>
           <button class="btn gold" id="shMany">Barajar 1,000 veces</button>
           <button class="btn alt" id="shReset">Reiniciar</button>
         </div>
@@ -338,6 +423,7 @@ svg text{user-select:none}
       <div class="mono" style="font-size:14px;color:var(--ink-soft)">QU0168 · AS156 (Pachacamac · puesto #46/171 en parecido) · cada cabecera suma sus 7 cuerdas</div>
       <svg id="colSvg" viewBox="0 0 1120 225" width="100%"></svg>
       <div class="btns">
+        <button class="btn play" id="cPlay" data-play></button>
         <button class="btn warn" id="cZero">Poner 0 en la rota</button>
         <button class="btn gold" id="cNull">Dejarla vacía (NULL)</button>
         <button class="btn" id="cFill">¿Cuánto faltaba?</button>
@@ -376,8 +462,9 @@ svg text{user-select:none}
         </div>
         <div class="grid438" id="g438"></div>
         <div class="btns">
+          <button class="btn play" id="gPlay" data-play></button>
           <button class="btn gold" id="gDraw">Marcar 6 al azar</button>
-          <button class="btn" id="gMany">Probar 20,000 veces</button>
+          <button class="btn alt" id="gMany">Probar 20,000 veces</button>
           <button class="btn alt" id="gReset">Reiniciar</button>
         </div>
         <div class="result" id="gMsg"></div>
@@ -475,11 +562,26 @@ svg text{user-select:none}
   </div>
 </section>
 
-<!-- 9 · SIMULADOR EN VIVO -->
+<!-- 9 · SIMULADOR EN VIVO: carrera de vallas + detalle por quipu -->
 <section>
-  <div class="wrap" style="gap:14px">
-    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap">
-      <h2 style="max-width:none;font-size:clamp(28px,3.2vw,44px)">Pruébalo en vivo: ¿qué vallas pasa un quipu?</h2>
+  <div class="wrap" style="gap:12px">
+    <div id="raceView" class="race">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <h2 style="max-width:none;font-size:clamp(30px,3.4vw,48px)">¿Qué quipus pasan cada valla?</h2>
+        <span class="mono" style="font-size:13.5px;color:var(--teal)">100 % local en tu navegador · mismas reglas que el motor Python</span>
+      </div>
+      <div class="race-grid" id="raceGrid"></div>
+      <div class="player-row">
+        <button class="btn play pulse" id="racePlay" data-play></button>
+        <span class="sim-note" style="font-size:14.5px">Cada quipu corre las tres vallas. Clic en un quipu para ver el detalle cuerda por cuerda.</span>
+        <a class="btn alt" href="carrera-de-vallas.mp4" target="_blank" rel="noopener" style="margin-left:auto;text-decoration:none">Video narrado · 42 s</a>
+      </div>
+      <p class="race-end" id="raceEnd" aria-live="polite"></p>
+    </div>
+
+    <div id="detailView" class="race" hidden>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:14px"><button class="btn alt" id="raceBack">← Carrera</button><h2 style="max-width:none;font-size:clamp(26px,2.8vw,40px)">Detalle: ¿qué vallas pasa este quipu?</h2></div>
       <span class="mono" style="font-size:13.5px;color:var(--teal)" id="simMeta">100 % local en tu navegador · sin datos privados</span>
     </div>
 
@@ -501,21 +603,34 @@ svg text{user-select:none}
           <span class="mono" style="font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="simTitle">QU10001 · 26 cuerdas · 4 grupos</span>
           <span class="mono" style="font-size:12.5px;color:var(--gold);white-space:nowrap;flex:none" id="simNullInfo">0 vacías</span>
         </div>
-        <svg id="simStrip" viewBox="0 0 540 94" width="100%" style="background:var(--paper);border:1px solid var(--line);border-radius:10px"></svg>
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="mono" style="font-size:12.5px;color:var(--muted)">CUERDAS (grupo, color, valor; vacío = NULL)</span>
-          <span class="mono" style="font-size:12px;color:var(--muted)">editable</span>
+        <div class="qstage"><svg id="simStrip" viewBox="0 0 540 204" width="100%" aria-label="Quipu cargado; clic en una cuerda para romperla"></svg></div>
+        <div class="qcalc" id="simCalc" aria-live="polite"></div>
+        <svg id="simHist" viewBox="0 0 540 70" width="100%" aria-hidden="true"></svg>
+        <div class="player">
+          <div class="player-row">
+            <button class="btn play pulse" id="simPlay" data-play></button>
+            <select id="simSpeed" class="sim-select" aria-label="Velocidad de la simulación">
+              <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
+            </select>
+            <button class="btn alt" id="simSkip" style="padding:7px 12px;font-size:14px">Saltar al resultado</button>
+            <div class="pchips"><span class="pchip" id="pc0">1 · Orden</span><span class="pchip" id="pc1">2 · Parecido</span><span class="pchip" id="pc2">3 · Cuentas</span><span class="pchip" id="pc3">Veredicto</span></div>
+          </div>
+          <div class="pbar"><i id="simProg"></i></div>
         </div>
-        <textarea class="sim-ed" id="simEd" spellcheck="false" aria-label="Lista de cuerdas del quipu"></textarea>
         <div class="btns">
-          <button class="btn" id="simRun">Evaluar quipu</button>
+          <button class="btn alt" id="simShuf" title="Mezcla las cuerdas (mismos colores y valores, otro orden) y vuelve a evaluar">Barajar este quipu</button>
           <button class="btn warn" id="simZeroBtn" title="Cambia cuerdas vacías por 0 para ver cómo rompe cuentas reales">Poner 0 en vacías</button>
-          <button class="btn alt" id="simNullBtn">Dejar vacías (NULL)</button>
+          <button class="btn alt" id="simNullBtn">Restaurar original</button>
         </div>
-        <div class="sim-note">También acepta el <span class="mono">quipus_hackathon.csv</span> oficial desde tu computadora: el archivo se lee solo en tu navegador y nunca se sube a ningún servidor.</div>
+        <details class="sim-edit">
+          <summary>Editar cuerdas como texto (grupo, color, valor; vacío = NULL)</summary>
+          <textarea class="sim-ed" id="simEd" spellcheck="false" aria-label="Lista de cuerdas del quipu"></textarea>
+          <button class="btn" id="simRun">Evaluar quipu</button>
+        </details>
+        <div class="sim-note">Clic en una cuerda para romperla (NULL) o restaurarla. También acepta el <span class="mono">quipus_hackathon.csv</span> oficial: se lee solo en tu navegador y nunca se sube a ningún servidor.</div>
       </div>
 
-      <div class="sim-panel" style="justify-content:space-between">
+      <div class="sim-panel">
         <div class="sim-verdict" id="simVerdict">Cargando evaluación...</div>
 
         <div class="vallas">
@@ -536,12 +651,12 @@ svg text{user-select:none}
           </div>
         </div>
 
-        <div class="sim-note" id="simTime">Corre en vivo con las mismas reglas matemáticas del motor Python (300 barajados por control, orden exacto si hay ≤ 6 bloques).</div>
+        <div class="sim-note" id="simTime" style="margin-top:auto">Corre en vivo con las mismas reglas matemáticas del motor Python (300 barajados por control, orden exacto si hay ≤ 6 bloques).</div>
       </div>
+    </div>
     </div>
   </div>
 </section>
-
 </div>
 
 <nav aria-label="Navegación de láminas">
@@ -550,7 +665,7 @@ svg text{user-select:none}
     Anterior
   </button>
   <div class="dots" id="dots" role="tablist" aria-label="Láminas"></div>
-  <span class="hint"><a href="https://github.com/lout33/quipu-equipo7">Equipo7 · repo</a> · <span id="pg" class="mono"></span> · H oculta barra</span>
+  <span class="hint"><a href="https://github.com/lout33/quipu-equipo7">Equipo7 · repo</a> · <span id="pg" class="mono"></span> · H oculta barra · P reproduce</span>
   <button id="next" aria-label="Lámina siguiente">
     Siguiente
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>
@@ -582,58 +697,213 @@ addEventListener('keydown',e=>{
  if(['BUTTON','SUMMARY'].includes(e.target.tagName)&&e.key===' ')return;
  if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&e.target===document.body)){e.preventDefault();go(cur+1)}
  else if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);
+ else if(e.key==='p'||e.key==='P'){const b=[...slides[cur].querySelectorAll('[data-play]')].find(x=>x.offsetParent!==null);if(b)b.click()}
  else if(e.key==='h'||e.key==='H'){const n=document.querySelector('nav');n.style.display=n.style.display==='none'?'flex':'none'}
 });
 
+/* ---------- renderer de quipus (compartido) ---------- */
+const IC_PLAY='<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg>';
+const IC_PAUSE='<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor"/></svg>';
+const IC_REPLAY='<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 7a4.5 4.5 0 1 0 1.4-3.3"/><path d="M2.5 1.5v3h3"/></svg>';
+const FIBER={W:'#ece0c4',AB:'#a86e46',KB:'#633520',B:'#825638',BB:'#4d2e1b',BL:'#6f98bc',GG:'#7a8c72',MB:'#7c4d30',LC:'#4e5a61',YG:'#8b9659',LB:'#6b4426',R:'#a8473c'};
+function shade(hex,f){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(f<0?v*(1+f):v+(255-v)*f));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
+const fiberParts=c=>c?String(c).split(/[:|/\-*]+/).filter(Boolean):[];
+function fiberBase(code){
+ if(!code)return'#4c5b53';
+ if(FIBER[code])return FIBER[code];
+ for(const p of fiberParts(code))if(FIBER[p])return FIBER[p];
+ return'#8c8678';
+}
+(function(){
+ const d=$('qDefs');
+ const cyl=S('linearGradient',{id:'qCyl',x1:0,y1:0,x2:1,y2:0},d);
+ [[0,.5],[.3,.03],[.62,0],[1,.55]].forEach(([o,a])=>S('stop',{offset:o,'stop-color':'#000','stop-opacity':a},cyl));
+ const rope=S('pattern',{id:'qRope',width:9,height:9,patternUnits:'userSpaceOnUse',patternTransform:'rotate(-38)'},d);
+ S('rect',{width:9,height:9,fill:'#d6c7a3'},rope);
+ S('rect',{width:3.5,height:9,fill:'#b19f76'},rope);
+ const tw=S('pattern',{id:'qTwist',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(30)'},d);
+ S('line',{x1:0,y1:0,x2:0,y2:6,stroke:'#000','stroke-opacity':.17,'stroke-width':1.5},tw);
+})();
+const _fills={};
+function fiberFill(code){
+ const parts=fiberParts(code).filter(p=>FIBER[p]);
+ if(parts.length<2)return fiberBase(code);
+ const id='qs-'+parts.join('-');
+ if(!_fills[id]){
+  const k=parts.length,sw=4;
+  const p=S('pattern',{id,width:sw*k,height:sw*k,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},$('qDefs'));
+  parts.forEach((c,i)=>S('rect',{x:i*sw,y:0,width:sw,height:sw*k,fill:FIBER[c]},p));
+  _fills[id]=true;
+ }
+ return`url(#${id})`;
+}
+/* Una cuerda colgante: hilo torcido con sombra cilíndrica y nudos decimales incas
+   (centenas arriba, decenas al medio, unidades abajo como nudo largo). */
+function drawCord(parent,o){
+ const {x,top,w=18,code=null,val}=o;
+ const g=S('g',{class:'cord'},parent);
+ if(o.tip)g.setAttribute('data-tip',o.tip);
+ const fill=fiberFill(code),base=fiberBase(code),rx=Math.min(w/2.4,7);
+ const layer=(h,f)=>S('rect',{x,y:top,width:w,height:h,rx,fill:f},g);
+ if(val===null||val===undefined){
+  const sh=o.stub||34;
+  layer(sh,fill);layer(sh,'url(#qTwist)');layer(sh,'url(#qCyl)');
+  for(let j=0;j<5;j++)S('line',{x1:x+2+j*(w-4)/4,y1:top+sh-3,x2:x+1+j*(w-2)/4+(j%2?2:-2),y2:top+sh+9+(j%3)*3,stroke:base,'stroke-width':Math.max(1.2,w/9),'stroke-linecap':'round'},g);
+  return g;
+ }
+ const H=Math.floor(val/100),Tn=Math.floor(val/10)%10,U=val%10;
+ const rk=Math.min(w*0.44,7.5),sp=Math.max(6.5,rk*1.5),kf=shade(base,-0.22);
+ const uLen=U?2*(3+U*1.6)+6:0;
+ const need=28+(H+Tn)*sp+(H&&Tn?sp*.6:0)+uLen;
+ const h=Math.max(o.h||0,need);
+ layer(h,fill);layer(h,'url(#qTwist)');layer(h,'url(#qCyl)');
+ const cx=x+w/2;
+ const knot=y=>{
+  S('ellipse',{cx,cy:y+1,rx:rk,ry:rk*.62,fill:'#000',opacity:.35},g);
+  S('ellipse',{cx,cy:y,rx:rk,ry:rk*.62,fill:kf,stroke:'rgba(0,0,0,.55)','stroke-width':.8},g);
+  S('path',{d:`M ${cx-rk*.7} ${y-rk*.1} Q ${cx} ${y-rk*.75} ${cx+rk*.7} ${y-rk*.1}`,fill:'none',stroke:'#fff','stroke-opacity':.38,'stroke-width':Math.max(1,rk*.22),'stroke-linecap':'round'},g);
+ };
+ let y=top+12+rk*.6;
+ for(let k=0;k<H;k++){knot(y);y+=sp}
+ if(H&&Tn)y+=sp*.6;
+ for(let k=0;k<Tn;k++){knot(y);y+=sp}
+ if(U===1){
+  const cy=top+h-10-rk;
+  S('ellipse',{cx,cy:cy-rk*.5,rx:rk*.8,ry:rk*.55,fill:kf,stroke:'rgba(0,0,0,.55)','stroke-width':.8},g);
+  S('ellipse',{cx,cy:cy+rk*.5,rx:rk*.8,ry:rk*.55,fill:kf,stroke:'rgba(0,0,0,.55)','stroke-width':.8},g);
+ } else if(U>=2){
+  const ry=3+U*1.6,cy=top+h-8-ry;
+  S('rect',{x:cx-rk*.9,y:cy-ry,width:rk*1.8,height:ry*2,rx:rk*.8,fill:kf,stroke:'rgba(0,0,0,.55)','stroke-width':.8},g);
+  for(let j=1;j<U;j++){const yy=cy-ry+j*(2*ry/U);S('line',{x1:cx-rk*.85,y1:yy+1.2,x2:cx+rk*.85,y2:yy-1.2,stroke:'rgba(0,0,0,.5)','stroke-width':1},g)}
+  S('rect',{x:cx-rk*.6,y:cy-ry+1.5,width:rk*.35,height:ry*2-3,rx:rk*.2,fill:'#fff',opacity:.22},g);
+ }
+ return g;
+}
+/* Quipu completo para el simulador: cuerda principal + colgantes agrupadas */
+function layoutQuipu(svg,rows,o={}){
+ svg.innerHTML='';
+ const W=540,n=rows.length,groups=[];
+ rows.forEach((r,i)=>{const L=groups[groups.length-1];if(L&&L.g===r.g)L.e=i+1;else groups.push({g:r.g,s:i,e:i+1})});
+ const ng=groups.length,gapW=Math.min(14,Math.max(3,Math.floor(120/Math.max(1,ng))));
+ const step=(W-36-(ng-1)*gapW)/Math.max(1,n),w=Math.max(3.5,Math.min(17,step*.68));
+ const top=40,maxV=Math.max(10,...rows.map(r=>r.v||0));
+ S('rect',{x:6,y:top-12,width:W-12,height:12,rx:6,fill:'url(#qRope)'},svg);
+ S('rect',{x:6,y:top-12,width:W-12,height:12,rx:6,fill:'none',stroke:'rgba(0,0,0,.35)'},svg);
+ const cords=[],xs=[];let x=18;
+ groups.forEach(gr=>{
+  const gx0=x;
+  for(let i=gr.s;i<gr.e;i++){
+   const r=rows[i],cx=x+(step-w)/2;xs.push(cx);
+   const h=r.v==null?34:44+Math.log10(r.v+1)/Math.log10(maxV+1)*108;
+   const tip=o.mini?null:`Cuerda ${i+1} · grupo ${r.g} · color ${r.c||'—'} · `+(r.v==null?'NULL (rota o sin nudos) · clic para restaurar':`valor ${r.v} · clic para romperla`);
+   cords.push(drawCord(svg,{x:cx,top,w,h,code:r.c,val:r.v==null?null:r.v,stub:30,tip}));
+   x+=step;
+  }
+  if(!o.mini&&ng<=14&&String(gr.g).length<=4)T('G'+gr.g,{x:(gx0+x)/2,y:18,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#7c8e83','font-family':'ui-monospace,Menlo'},svg);
+  x+=gapW;
+ });
+ return{cords,xs,groups,w};
+}
+/* Histograma de puntajes al azar con la marca del quipu real */
+function drawNullHist(svg,scores,obs,upto,label){
+ svg.innerHTML='';
+ if(!scores||!scores.length)return;
+ const W=540,nb=36,base=50;
+ let lo=obs,hi=obs;for(const s of scores){if(s<lo)lo=s;if(s>hi)hi=s}
+ lo-=.015;hi+=.015;const span=(hi-lo)||1;
+ const cnt=new Array(nb).fill(0),full=new Array(nb).fill(0);
+ const bin=s=>Math.max(0,Math.min(nb-1,Math.floor((s-lo)/span*nb)));
+ scores.forEach((s,i)=>{const b=bin(s);full[b]++;if(i<upto)cnt[b]++});
+ const mx=Math.max(1,...full),bw=(W-20)/nb;
+ S('line',{x1:10,y1:base,x2:W-10,y2:base,stroke:'#44574d','stroke-width':1},svg);
+ cnt.forEach((c,b)=>{
+  if(!c)return;
+  const hh=Math.max(1.5,c/mx*38),center=lo+(b+.5)/nb*span;
+  S('rect',{x:10+b*bw+1,y:base-hh,width:bw-2,height:hh,rx:2,fill:center>=obs?'#f0908e':'#5d7468'},svg);
+ });
+ const ox=10+(obs-lo)/span*(W-20),right=ox>W*.62;
+ S('line',{x1:ox,y1:6,x2:ox,y2:base,stroke:'#7ad0be','stroke-width':2,'stroke-dasharray':'4 3'},svg);
+ T('este quipu',{x:ox+(right?-6:6),y:13,'text-anchor':right?'end':'start','font-size':11.5,'font-weight':700,fill:'#7ad0be','font-family':'ui-monospace,Menlo'},svg);
+ T(`${label} · ${upto} / ${scores.length} barajados`,{x:10,y:66,'font-size':11.5,fill:'#9fb0a5','font-family':'ui-monospace,Menlo'},svg);
+}
+/* Tooltip compartido para cualquier cuerda con data-tip */
+(function(){
+ const tip=$('qtip');
+ document.addEventListener('mousemove',e=>{
+  const c=e.target&&e.target.closest?e.target.closest('.cord[data-tip]'):null;
+  if(!c){tip.classList.remove('on');return}
+  tip.textContent=c.getAttribute('data-tip');tip.classList.add('on');
+  const x=Math.min(innerWidth-tip.offsetWidth-10,e.clientX+14),y=Math.min(innerHeight-tip.offsetHeight-10,e.clientY+16);
+  tip.style.left=x+'px';tip.style.top=y+'px';
+ });
+})();
 /* ---------- 2 · plantilla Huánuco (1160x300, colores reales de QU10001) ---------- */
 (function(){
  const svg=$('tplSvg');
- const defs=S('defs',{},svg);
- const pat=S('pattern',{id:'wkbStripe',width:'8',height:'8',patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
- S('rect',{width:'8',height:'8',fill:'#ece0c4'},pat);
- S('rect',{width:'4',height:'8',fill:'#633520'},pat);
- const cmap={W:'#ece0c4',AB:'#a86e46',KB:'#633520','W:KB':'url(#wkbStripe)',BL:'#6f98bc',GG:'#7a8c72'};
  const blocks=[
-  {cords:[['W',400],['W:KB',400],['KB',150],['KB',150],['W',200],['W',200]],lab:'Bloque estatal',sub:'6 cuerdas · 1,500',col:'#7ad0be',dx:0},
-  {cords:[['AB',120],['AB',60],['AB',120],['AB',60],['W',400],['W',40],['AB',240],['W',40],['W',40],['W',40],['W',60],['AB',40],['W',40],['W',40],['W',40]],lab:'Bloque local (6 rachas A-B)',sub:'15 cuerdas · 1,380',col:'#dfb96a',dx:0},
-  {cords:[['BL',68],['GG',40],['GG',40]],lab:'Margen',sub:'3c · +148',col:'#6f98bc',dx:-10},
-  {cords:[['W',500],['W:KB',500]],lab:'Cola espejo',sub:'500 + 500',col:'#7ad0be',dx:10}
+  {cords:[['W',400],['W:KB',400],['KB',150],['KB',150],['W',200],['W',200]],lab:'Bloque estatal',sub:'6 cuerdas · 1,500',col:'#7ad0be',dx:0,
+   say:'<span><b>Mitad estatal.</b> Seis cuerdas que suman 1,500; con la cola de 500 llegan a 2,000.</span>'},
+  {cords:[['AB',120],['AB',60],['AB',120],['AB',60],['W',400],['W',40],['AB',240],['W',40],['W',40],['W',40],['W',60],['AB',40],['W',40],['W',40],['W',40]],lab:'Bloque local (6 rachas A-B)',sub:'15 cuerdas · 1,380',col:'#dfb96a',dx:0,
+   say:'<span><b>Mitad local.</b> Seis rachas que alternan dos colores (A-B). Suman 1,380 y, con la cola, 1,880: casi 50 / 50 con la mitad estatal.</span>'},
+  {cords:[['BL',68],['GG',40],['GG',40]],lab:'Margen',sub:'3c · +148',col:'#6f98bc',dx:-10,
+   say:'<span><b>Margen.</b> Tres cuerdas pequeñas (+148) con colores propios, fuera del balance principal.</span>'},
+  {cords:[['W',500],['W:KB',500]],lab:'Cola espejo',sub:'500 + 500',col:'#7ad0be',dx:10,
+   say:'<span><b>Cola espejo.</b> Repite el par inicial (W, W:KB) y cierra el quipu como empezó.</span>'}
  ];
- // Arc connecting start (cords 1-2: W, W:KB) to mirror tail (cords 25-26: W, W:KB)
- S('path',{d:'M 69 42 Q 580 -8 1089 42',fill:'none',stroke:'#7ad0be','stroke-width':2,'stroke-dasharray':'6 5',opacity:'0.8'},svg);
- S('rect',{x:405,y:5,width:350,height:26,rx:13,fill:'#16302b',stroke:'#3a6a5e'},svg);
- T('cola repite el par inicial (W, W:KB)',{x:580,y:23,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'#7ad0be'},svg);
- // Main horizontal cord
- S('rect',{x:28,y:44,width:1104,height:12,rx:6,fill:'#d6c7a3'},svg);
+ const arc=S('g',{class:'blk'},svg);
+ S('path',{d:'M 69 42 Q 580 -8 1089 42',fill:'none',stroke:'#7ad0be','stroke-width':2,'stroke-dasharray':'6 5',opacity:'0.8'},arc);
+ S('rect',{x:405,y:5,width:350,height:26,rx:13,fill:'#16302b',stroke:'#3a6a5e'},arc);
+ T('cola repite el par inicial (W, W:KB)',{x:580,y:23,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'#7ad0be'},arc);
+ S('rect',{x:28,y:44,width:1104,height:12,rx:6,fill:'url(#qRope)'},svg);
+ S('rect',{x:28,y:44,width:1104,height:12,rx:6,fill:'none',stroke:'rgba(0,0,0,.35)'},svg);
 
- let x=44;const step=38,gap=36;
+ const groups=[];
+ let x=44,num=0;const step=38,gap=36;
  blocks.forEach(b=>{
+  const bg=S('g',{class:'blk'},svg);
   const x0=x;
   b.cords.forEach(([code,val])=>{
+   num++;
    const h=74+Math.round(Math.log10(val/30)*44);
-   const attrs={x:x,y:56,width:12,height:h,rx:4,fill:cmap[code]};
-   if(code==='KB'||code==='W:KB'){attrs.stroke='#945d42';attrs['stroke-width']='0.9';}
-   S('rect',attrs,svg);
-   const nk=val>=400?3:val>=120?2:1;
-   for(let k=0;k<nk;k++){
-    S('circle',{cx:x+6,cy:76+k*17,r:4.4,fill:'#0a0f0c',opacity:'0.45'},svg);
-   }
+   drawCord(bg,{x:x-3,top:55,w:18,h,code,val,tip:`${b.lab} · cuerda ${num} · color ${code} · valor ${val}`});
    x+=step;
   });
   const w=x-step-x0+12;
-  S('rect',{x:x0-6,y:242,width:w+12,height:6,rx:3,fill:b.col},svg);
-  T(b.lab,{x:x0+w/2+b.dx,y:270,'text-anchor':'middle','font-size':17,'font-weight':700,fill:'#f1ede4'},svg);
-  T(b.sub,{x:x0+w/2+b.dx,y:292,'text-anchor':'middle','font-size':14,fill:'#9fb0a5','font-family':'ui-monospace,Menlo'},svg);
+  S('rect',{x:x0-6,y:242,width:w+12,height:6,rx:3,fill:b.col},bg);
+  T(b.lab,{x:x0+w/2+b.dx,y:270,'text-anchor':'middle','font-size':17,'font-weight':700,fill:'#f1ede4'},bg);
+  T(b.sub,{x:x0+w/2+b.dx,y:292,'text-anchor':'middle','font-size':14,fill:'#9fb0a5','font-family':'ui-monospace,Menlo'},bg);
+  groups.push({g:bg,say:b.say});
   x+=gap;
  });
- // Balance bar (Estatal 2,000 vs Local 1,880)
- S('rect',{x:185,y:198,width:790,height:32,rx:16,fill:'#18201c',stroke:'#44574d'},svg);
- S('rect',{x:191,y:203,width:392,height:22,rx:11,fill:'#16302b'},svg);
- S('rect',{x:587,y:203,width:382,height:22,rx:11,fill:'#2f2818'},svg);
- T('Estatal 2,000 (1,500 + 500)',{x:387,y:219,'text-anchor':'middle','font-size':14.5,'font-weight':700,fill:'#7ad0be','font-family':'ui-monospace,Menlo'},svg);
- T('Local 1,880 (1,380 + 500) · ~50 / 50',{x:778,y:219,'text-anchor':'middle','font-size':14.5,'font-weight':700,fill:'#dfb96a','font-family':'ui-monospace,Menlo'},svg);
-})();
+ const bal=S('g',{class:'blk'},svg);
+ S('rect',{x:185,y:198,width:790,height:32,rx:16,fill:'#18201c',stroke:'#44574d'},bal);
+ S('rect',{x:191,y:203,width:392,height:22,rx:11,fill:'#16302b'},bal);
+ S('rect',{x:587,y:203,width:382,height:22,rx:11,fill:'#2f2818'},bal);
+ T('Estatal 2,000 (1,500 + 500)',{x:387,y:219,'text-anchor':'middle','font-size':14.5,'font-weight':700,fill:'#7ad0be','font-family':'ui-monospace,Menlo'},bal);
+ T('Local 1,880 (1,380 + 500) · ~50 / 50',{x:778,y:219,'text-anchor':'middle','font-size':14.5,'font-weight':700,fill:'#dfb96a','font-family':'ui-monospace,Menlo'},bal);
 
+ const cap=$('tplCap'),def=cap.innerHTML,btn=$('tplPlay');
+ let touring=null;
+ function focus(i){
+  groups.forEach((o,k)=>o.g.style.opacity=(i<0||k===i)?1:.18);
+  arc.style.opacity=(i<0||i===0||i===3)?1:.18;
+  bal.style.opacity=(i<0||i===0||i===1)?1:.18;
+  cap.innerHTML=i<0?def:groups[i].say;
+ }
+ groups.forEach((o,k)=>{
+  o.g.addEventListener('mouseenter',()=>{if(!touring)focus(k)});
+  o.g.addEventListener('mouseleave',()=>{if(!touring)focus(-1)});
+ });
+ function stop(){clearTimeout(touring);touring=null;btn.innerHTML=IC_PLAY+' Recorrer la plantilla';focus(-1)}
+ btn.onclick=()=>{
+  if(touring){stop();return}
+  btn.innerHTML=IC_PAUSE+' Detener';
+  let i=0;focus(0);
+  const nextStep=()=>{i++;if(i>=groups.length){stop();return}focus(i);touring=setTimeout(nextStep,3400)};
+  touring=setTimeout(nextStep,3400);
+ };
+ stop();
+})();
 /* ---------- 3 · embudo visual (1160x285) ---------- */
 (function(){
  const svg=$('funnelSvg');
@@ -698,12 +968,14 @@ const REAL=TPL.slice();[REAL[4],REAL[6]]=[REAL[6],REAL[4]];
 const colr={C:'#ece0c4',B:'#9c6844'};
 function drawBars(id,arr,ref){
  const svg=$(id);svg.innerHTML='';
+ S('rect',{x:2,y:2,width:666,height:9,rx:4.5,fill:'url(#qRope)'},svg);
  arr.forEach((c,i)=>{
   const ok=ref&&ref[i]===c;
   const x=8+i*41;
-  S('rect',{x,y:4,width:33,height:38,rx:7,fill:colr[c],stroke:ref?(ok?'#7ad0be':'#f0908e'):'none','stroke-width':3.5},svg);
-  if(ref&&!ok){
-   S('path',{d:`M ${x+11} 17 L ${x+22} 28 M ${x+22} 17 L ${x+11} 28`,stroke:'#381c1e','stroke-width':2.8,'stroke-linecap':'round'},svg);
+  drawCord(svg,{x:x+3,top:10,w:27,h:43,code:c==='C'?'W':'AB',val:0,tip:`Posición ${i+1} · cuerda ${c==='C'?'clara':'café'}`+(ref?(ok?' · coincide con la plantilla':' · no coincide'):'')});
+  if(ref){
+   S('rect',{x:x+1,y:9,width:31,height:46,rx:9,fill:'none',stroke:ok?'#7ad0be':'#f0908e','stroke-width':2.6},svg);
+   if(!ok)S('path',{d:`M ${x+11} 25 L ${x+22} 36 M ${x+22} 25 L ${x+11} 36`,stroke:'#0a0f0c','stroke-width':3,'stroke-linecap':'round',opacity:.75},svg);
   }
  });
 }
@@ -723,7 +995,7 @@ function drawHist(){
 }
 function shMsg(){
  const real=score(REAL),m=$('shMsg');
- if(nSh<=1){m.className='result';m.textContent=`El original logra ${real}/16. Al barajarlo cae a 6/16. Pulsa “Barajar 1,000 veces” para ver la distribución nula.`;return}
+ if(nSh<=1){m.className='result';m.textContent=`El original logra ${real}/16. Al barajarlo cae a 6/16. Pulsa “Reproducir” para verlo barajar en vivo.`;return}
  const ge=hist.slice(real).reduce((a,b)=>a+b,0);
  m.className='result '+(ge/nSh<0.05?'good':'mid');
  m.textContent=`${nSh.toLocaleString('es')} barajados: solo ${ge} llegaron a ${real}/16 o más (${(100*ge/nSh).toFixed(1)}%). Descarta azar puro, pero no alcanza para confirmar Huánuco.`;
@@ -735,9 +1007,24 @@ function resetSh(){
  const ds=score(demo);hist[ds]=1;nSh=1;drawBars('shMix',demo,TPL);$('shMixScore').textContent=ds+' / 16 coinciden (ejemplo)';
  drawHist();shMsg();
 }
-$('shOne').onclick=()=>{const m=shuffle(REAL);const s=score(m);hist[s]++;nSh++;drawBars('shMix',m,TPL);$('shMixScore').textContent=s+' / 16 coinciden';drawHist();shMsg()};
-$('shMany').onclick=()=>{let m;for(let i=0;i<1000;i++){m=shuffle(REAL);hist[score(m)]++;nSh++}drawBars('shMix',m,TPL);$('shMixScore').textContent=score(m)+' / 16 (último)';drawHist();shMsg()};
-$('shReset').onclick=resetSh;resetSh();
+let shTimer=null;
+function stopSh(label){if(shTimer){clearTimeout(shTimer);shTimer=null}$('shPlay').innerHTML=label||(IC_PLAY+' Reproducir')}
+$('shOne').onclick=()=>{stopSh();const m=shuffle(REAL);const s=score(m);hist[s]++;nSh++;drawBars('shMix',m,TPL);$('shMixScore').textContent=s+' / 16 coinciden';drawHist();shMsg()};
+$('shMany').onclick=()=>{stopSh();let m;for(let i=0;i<1000;i++){m=shuffle(REAL);hist[score(m)]++;nSh++}drawBars('shMix',m,TPL);$('shMixScore').textContent=score(m)+' / 16 (último)';drawHist();shMsg()};
+$('shReset').onclick=()=>{stopSh();resetSh()};resetSh();stopSh();
+$('shPlay').onclick=()=>{
+ if(shTimer){stopSh(IC_PLAY+' Continuar');return}
+ if(nSh>=1000)resetSh();
+ $('shPlay').innerHTML=IC_PAUSE+' Pausar';
+ const step=()=>{
+  const batch=nSh<25?1:nSh<150?6:30;let m;
+  for(let i=0;i<batch&&nSh<1000;i++){m=shuffle(REAL);hist[score(m)]++;nSh++}
+  drawBars('shMix',m,TPL);$('shMixScore').textContent=score(m)+' / 16 coinciden';drawHist();shMsg();
+  if(nSh>=1000){shTimer=null;$('shPlay').innerHTML=IC_REPLAY+' Repetir';return}
+  shTimer=setTimeout(step,nSh<25?380:nSh<150?130:60);
+ };
+ step();
+};
 
 /* ---------- 5 · top 5 ---------- */
 (function(){
@@ -764,40 +1051,34 @@ $('shReset').onclick=resetSh;resetSh();
 })();
 
 /* ---------- 6 · QU0168 colgando como quipu real (1120x225) ---------- */
-const colVals=[50,40,null,60,50,50,50];let colState='init';
+const colVals=[50,40,null,60,50,50,50];let colState='init',colTimer=null;
 function drawCol(){
  const svg=$('colSvg');svg.innerHTML='';
  const topY=34;
- // Top main cord
- S('rect',{x:22,y:topY-10,width:798,height:11,rx:5.5,fill:'#d6c7a3'},svg);
+ S('rect',{x:22,y:topY-10,width:798,height:11,rx:5.5,fill:'url(#qRope)'},svg);
+ S('rect',{x:22,y:topY-10,width:798,height:11,rx:5.5,fill:'none',stroke:'rgba(0,0,0,.35)'},svg);
 
- // Header cord hanging down (350), separated from its value label
- S('rect',{x:48,y:topY+1,width:34,height:142,rx:8,fill:'#ece0c4'},svg);
+ const hd=drawCord(svg,{x:48,top:topY+1,w:34,h:142,code:'W',val:350,tip:'Cabecera · valor 350 (3 nudos de centena + 5 de decena)'});
+ if(colState==='fill')hd.classList.add('ok');
+ if(colState==='zero')hd.classList.add('bad');
  T('CABECERA',{x:65,y:16,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#dfb96a','font-family':'ui-monospace,Menlo'},svg);
  T('350',{x:65,y:206,'text-anchor':'middle','font-size':24,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
-
- // Equals sign
  T('=',{x:126,y:112,'text-anchor':'middle','font-size':36,'font-weight':700,fill:'#9fb0a5'},svg);
 
- // 7 hanging cords
  colVals.forEach((v,i)=>{
   const x=166+i*92;
   if(i>0)T('+',{x:x-26,y:108,'text-anchor':'middle','font-size':24,fill:'#5e7066','font-family':'ui-monospace,Menlo'},svg);
   if(v!==null){
    const h=60+v*1.25;
-   S('rect',{x,y:topY+1,width:30,height:h,rx:7,fill:'#9c6844'},svg);
-   const knots=Math.round(v/10);
-   for(let k=0;k<Math.min(knots,6);k++){
-    S('circle',{cx:x+15,cy:topY+20+k*11.5,r:3.2,fill:'#0a0f0c',opacity:'0.4'},svg);
-   }
+   drawCord(svg,{x,top:topY+1,w:30,h,code:'AB',val:v,tip:`Cuerda ${i+1} · valor ${v} (${v/10} nudos de decena)`});
    T(v,{x:x+15,y:topY+h+27,'text-anchor':'middle','font-size':21,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
   } else {
    const sh=34;
-   S('rect',{x,y:topY+1,width:30,height:sh,rx:6,fill:'#b08556'},svg);
-   for(let j=0;j<5;j++)S('line',{x1:x+4+j*5.5,y1:topY+1+sh,x2:x+2+j*6,y2:topY+1+sh+11+(j%2)*4,stroke:'#b08556','stroke-width':2.2,'stroke-linecap':'round'},svg);
+   const br=drawCord(svg,{x,top:topY+1,w:30,code:'AB',val:null,stub:sh,tip:'Cabo roto de 5.5 cm: el valor original se perdió'});
+   if(colState==='zero')br.classList.add('bad');
    if(colState==='fill'){
     const fh=60+50*1.25;
-    S('rect',{x,y:topY+1+sh+13,width:30,height:fh-sh-13,rx:7,fill:'rgba(122,208,190,.20)',stroke:'#7ad0be','stroke-width':2.8,'stroke-dasharray':'6 5'},svg);
+    S('rect',{class:'ghost',x,y:topY+1+sh+13,width:30,height:fh-sh-13,rx:7,fill:'rgba(122,208,190,.20)',stroke:'#7ad0be','stroke-width':2.8,'stroke-dasharray':'6 5'},svg);
     T('+50',{x:x+15,y:topY+fh+27,'text-anchor':'middle','font-size':22,'font-weight':700,fill:'#7ad0be','font-family':'ui-monospace,Menlo'},svg);
    } else {
     const lbl=colState==='zero'?'0':colState==='null'?'NULL':'?';
@@ -808,7 +1089,6 @@ function drawCol(){
   }
  });
 
- // Live right summary panel
  const bx=848;
  const cfg={
   init:['#18201c','#44574d','300 + ?','cuerda rota','#dfb96a'],
@@ -827,12 +1107,21 @@ function drawCol(){
  if(colState==='null'){m.className='result mid';m.textContent='Si la dejas vacía (NULL), no cuenta ni a favor ni en contra. Por eso solo evaluamos las 6 columnas completas (6 de 6 exactas).';}
  if(colState==='fill'){m.className='result good';m.textContent='Faltaban 50 aquí (y 104 en la otra columna rota). Al sumar esos 154 vuelve a dar 2,000 / 2,000, igual que publicó Ascher (1978).';}
 }
-$('cZero').onclick=()=>{colState='zero';drawCol()};
-$('cNull').onclick=()=>{colState='null';drawCol()};
-$('cFill').onclick=()=>{colState='fill';drawCol()};
-$('cReset').onclick=()=>{colState='init';drawCol()};
-drawCol();
-
+function stopCol(label){if(colTimer){clearTimeout(colTimer);colTimer=null}$('cPlay').innerHTML=label||(IC_PLAY+' Reproducir')}
+const setCol=s=>{stopCol();colState=s;drawCol()};
+$('cZero').onclick=()=>setCol('zero');
+$('cNull').onclick=()=>setCol('null');
+$('cFill').onclick=()=>setCol('fill');
+$('cReset').onclick=()=>setCol('init');
+$('cPlay').onclick=()=>{
+ if(colTimer){stopCol();return}
+ const seq=['init','zero','null','fill'];let k=0;
+ $('cPlay').innerHTML=IC_PAUSE+' Detener';
+ colState=seq[0];drawCol();
+ const nextStep=()=>{k++;if(k>=seq.length){stopCol(IC_REPLAY+' Repetir');return}colState=seq[k];drawCol();colTimer=setTimeout(nextStep,3000)};
+ colTimer=setTimeout(nextStep,2400);
+};
+stopCol();drawCol();
 /* ---------- 7 · Inkawasi ---------- */
 (function(){
  const N=438,box=$('g438'),r=rng(11);
@@ -846,17 +1135,19 @@ drawCol();
   box.appendChild(e);cells.push(e);
  }
  const clear=()=>cells.forEach(c=>c.classList.remove('d'));
- const resetMsg='Regla general sin ver procedencia: la primera cuerda del grupo vale la suma del resto. ¿Caerían las 6 en Inkawasi por azar?';
+ let gTimer=null,gTrials=0,gHits=0;
+ function stopG(label){if(gTimer){clearTimeout(gTimer);gTimer=null}$('gPlay').innerHTML=label||(IC_PLAY+' Reproducir')}
+ stopG(); const resetMsg='Regla general sin ver procedencia: la primera cuerda del grupo vale la suma del resto. ¿Caerían las 6 en Inkawasi por azar?';
  $('gMsg').textContent=resetMsg;
  $('gDraw').onclick=()=>{
-  clear();const pick=new Set();while(pick.size<6)pick.add(Math.floor(Math.random()*N));
+  stopG();clear();const pick=new Set();while(pick.size<6)pick.add(Math.floor(Math.random()*N));
   pick.forEach(i=>cells[i].classList.add('d'));
   const inG=[...pick].filter(i=>gold.has(i)).length;
   $('gMsg').className='result mid';
   $('gMsg').textContent=`Sorteo al azar: ${inG} de 6 cayeron en Inkawasi. Nuestro detector a ciegas acertó 6 de 6.`;
  };
  $('gMany').onclick=()=>{
-  clear();let hit=0,tot=20000;
+  stopG();clear();let hit=0,tot=20000;
   for(let t=0;t<tot;t++){
    const p=new Set();while(p.size<6)p.add(Math.floor(Math.random()*N));
    let all=true;for(const i of p)if(!gold.has(i)){all=false;break}
@@ -865,8 +1156,33 @@ drawCol();
   $('gMsg').className='result good';
   $('gMsg').textContent=`En ${tot.toLocaleString('es')} sorteos al azar, ${hit} veces cayeron los 6 en Inkawasi (probabilidad exacta: 1 en 41 millones).`;
  };
- $('gReset').onclick=()=>{clear();$('gMsg').className='result';$('gMsg').textContent=resetMsg;};
-})();
+ $('gReset').onclick=()=>{stopG();clear();gTrials=0;gHits=0;$('gMsg').className='result';$('gMsg').textContent=resetMsg;};
+ $('gPlay').onclick=()=>{
+  if(gTimer){stopG(IC_PLAY+' Continuar');return}
+  if(gTrials>=20000||!gTrials){gTrials=0;gHits=0;clear();}
+  $('gPlay').innerHTML=IC_PAUSE+' Pausar';
+  const step=()=>{
+   const batch=gTrials<10?1:gTrials<50?5:gTrials<400?40:400;let last=null;
+   for(let b=0;b<batch&&gTrials<20000;b++){
+    const p=new Set();while(p.size<6)p.add(Math.floor(Math.random()*N));
+    let all=true;for(const i of p)if(!gold.has(i)){all=false;break}
+    if(all)gHits++;gTrials++;last=p;
+   }
+   clear();
+   if(last)last.forEach(i=>cells[i].classList.add('d'));
+   const inG=last?[...last].filter(i=>gold.has(i)).length:0;
+   $('gMsg').className='result mid';
+   $('gMsg').innerHTML=`Sorteos al azar: <b class="mono">${gTrials.toLocaleString('es')}</b> · con los 6 en Inkawasi: <b class="mono red">${gHits}</b> · último: ${inG} de 6. El detector a ciegas: <b class="gold">6 de 6</b>.`;
+   if(gTrials>=20000){
+    stopG(IC_REPLAY+' Repetir');
+    $('gMsg').className='result good';
+    $('gMsg').textContent=`En 20,000 sorteos al azar, ${gHits} veces cayeron los 6 en Inkawasi (probabilidad exacta: 1 en 41 millones). El detector lo logró a la primera.`;
+    return;
+   }
+   gTimer=setTimeout(step,gTrials<10?550:gTrials<50?220:90);
+  };
+  step();
+ };})();
 
 /* ---------- 9 · simulador en vivo (port exacto del motor v4 + cuentas exactas) ---------- */
 (function(){
@@ -1157,7 +1473,7 @@ drawCol();
    }
    if(testable===0)return;
    const metric=[exact,exact/testable,testable,total,-snum,-u];
-   if(!best||better(metric,best.metric))best={metric,exact,testable,total,snum,u,broken};
+   if(!best||better(metric,best.metric))best={metric,exact,testable,total,snum,u,broken,sections};
   }
   function parseSec(si,snum,u,g,secs){
    if(stopped)return;
@@ -1184,6 +1500,7 @@ drawCol();
  function scanColHeaders(vals,gs){
   const f=scanColHeadersOne(vals,gs);
   const r=scanColHeadersOne(vals.slice().reverse(),gs.slice().reverse());
+  if(r)r.rev=true;
   if(!f)return r;if(!r)return f;
   return(r.exact>f.exact||(r.exact===f.exact&&r.exact/r.testable>f.exact/f.testable))?r:f;
  }
@@ -1213,40 +1530,12 @@ drawCol();
  }
 
  /* Dibujo en vivo del quipu cargado */
- const COLOR_MAP={W:'#ece0c4',AB:'#a86e46',KB:'#633520',B:'#825638',BB:'#4d2e1b',BL:'#6f98bc',GG:'#7a8c72',MB:'#7c4d30',LC:'#4e5a61',YG:'#8b9659',LB:'#6b4426',R:'#a8473c'};
- function colorHex(code){
-  if(!code)return'#4c5b53';
-  if(COLOR_MAP[code])return COLOR_MAP[code];
-  const parts=baseComps(code);
-  for(const p of parts)if(COLOR_MAP[p])return COLOR_MAP[p];
-  return'#8c8678';
+ let lastRun={n1:[],n2:[],obs:0,v3:{type:'none'},vals:[],cols:[],gs:[],cords:[],xs:[],groups:[]};
+ function drawSim(rows){
+  const L=layoutQuipu($('simStrip'),rows.map(r=>({g:r[0],c:r[1],v:r[2]})));
+  lastRun.cords=L.cords;lastRun.xs=L.xs;lastRun.groups=L.groups;
+  L.cords.forEach((g,i)=>g.addEventListener('click',()=>toggleCord(i)));
  }
- function drawStrip(vals,cols,gs){
-  const svg=$('simStrip');svg.innerHTML='';
-  const n=vals.length,ng=gs.length;if(!n)return;
-  S('rect',{x:10,y:12,width:520,height:6,rx:3,fill:'#d6c7a3'},svg);
-  const gapW=Math.min(10,Math.max(3,Math.floor(110/Math.max(1,ng))));
-  const totalGaps=(ng-1)*gapW,avail=512-totalGaps;
-  const step=avail/n,cw=Math.max(2.5,Math.min(10,step*0.68));
-  const maxV=Math.max(10,...vals.filter(v=>v!==null&&v>0));
-  let x=14,idx=0;
-  for(let gi=0;gi<ng;gi++){
-   for(let k=0;k<gs[gi];k++){
-    const v=vals[idx],c=cols[idx];
-    const cx=x+(step-cw)/2;
-    if(v===null){
-     S('rect',{x:cx,y:18,width:cw,height:16,rx:1.5,fill:colorHex(c),opacity:'0.55'},svg);
-     S('line',{x1:cx,y1:37,x2:cx+cw,y2:41,stroke:'#f0908e','stroke-width':'1.4'},svg);
-    } else {
-     const h=24+Math.round(Math.log10(Math.max(1,v)+1)/Math.log10(maxV+1)*46);
-     S('rect',{x:cx,y:18,width:cw,height:h,rx:Math.min(3,cw/2),fill:colorHex(c)},svg);
-    }
-    x+=step;idx++;
-   }
-   x+=gapW;
-  }
- }
-
  /* Parser de texto (grupo,color,valor) y CSV oficial */
  function splitCsvLine(line){
   const out=[];let cur='',inQ=false;
@@ -1298,52 +1587,44 @@ drawCol();
  let loadedSheets=null;
  let baseRowsWithNulls=null;
 
- function evaluate(){
-  const t0=performance.now();
-  const rows=parseEditor($('simEd').value);
-  if(rows.length<6){
-   $('simVerdict').className='sim-verdict bad';
-   $('simVerdict').textContent='Necesitamos al menos 6 cuerdas (formato: grupo, color, valor) para evaluar el quipu.';
-   return;
-  }
+ /* Cálculo puro (sin tocar la página): lo usan el detalle y la carrera */
+ function analyze(rows){
+  const R={},run={n1:[],n2:[],obs:0,v3:{type:'none'},horiz:false};
+  const put=(id,cls,tag,txt)=>{R[id]={cls,tag,txt}};
   const {vals,cols,gs,gaps}=buildArrays(rows);
+  Object.assign(run,{vals,cols,gs});
   const n=vals.length,ng=gs.length;
   const nVal=vals.filter(v=>v!==null&&v>0).length;
   const nNull=vals.filter(v=>v===null).length;
-  const nCol=cols.filter(c=>c!==null).length;
-  const valCov=nVal/n,colCov=nCol/n;
-
-  $('simTitle').textContent=`${curName} · ${n} cuerdas · ${ng} grupos`;
-  $('simNullInfo').textContent=nNull>0?`${nNull} vacías (NULL)`:'0 vacías';
-  drawStrip(vals,cols,gs);
-
+  const valCov=nVal/n;
+  Object.assign(R,{n,ng,nNull,run});
   const rnd=rng(20261129);
   const NPERM=300;
   const horizOnly=(nVal<10||valCov<0.70);
 
   let pass1=false,pass2='no';
   if(horizOnly){
-   const obs=scoreHorizBidir(cols,gs,gaps);
+   const obs=scoreHorizBidir(cols,gs,gaps);run.obs=obs.total;run.horiz=true;
    let geq=0;
-   for(let t=0;t<NPERM;t++){const sc=cols.slice();shufInPlace(sc,rnd);if(scoreHorizBidir(sc,gs,gaps).total>=obs.total-1e-12)geq++;}
-   const p1=(geq+1)/(NPERM+1);pass1=p1<=0.05;
-   setValla('v1',pass1?'pass':'fail',pass1?'PASA (SOLO COLOR)':'NO PASA',
+   for(let t=0;t<NPERM;t++){const sc=cols.slice();shufInPlace(sc,rnd);const tt=scoreHorizBidir(sc,gs,gaps).total;run.n1.push(tt);if(tt>=obs.total-1e-12)geq++;}
+   const p1=(geq+1)/(NPERM+1);pass1=p1<=0.05;R.p1=p1;
+   put('v1',pass1?'pass':'fail',pass1?'PASA (SOLO COLOR)':'NO PASA',
     `Modo solo color y posición (sin inventar ceros, cobertura numérica ${Math.round(valCov*100)}%). Puntaje <span class="mono">H = ${obs.total.toFixed(3)}</span> (${obs.dir}), barajado global <span class="mono">p = ${p1.toFixed(3)}</span>.`);
-   $('simBars').innerHTML=[['H1 zonas',obs.h1],['H2 color',obs.h2],['H3 bordes',obs.h3],['Nudos',valCov]].map(([k,v])=>`<div class="abar"><div class="abar-top"><span>${k}</span><span>${v.toFixed(2)}</span></div><div class="abar-tr"><i style="width:${Math.round(v*100)}%"></i></div></div>`).join('');
-   setValla('v2','part','SOLO COLOR','Tiene menos de 70 % de cuerdas con nudos, así que no entra en la comparación numérica de Huánuco. Se evalúa solo por orden visual.');
+   R.bars=[['H1 zonas',obs.h1],['H2 color',obs.h2],['H3 bordes',obs.h3],['Nudos',valCov]].map(([k,v])=>`<div class="abar"><div class="abar-top"><span>${k}</span><span>${v.toFixed(2)}</span></div><div class="abar-tr"><i style="width:${Math.round(v*100)}%"></i></div></div>`).join('');
+   put('v2','part','SOLO COLOR','Tiene menos de 70 % de cuerdas con nudos, así que no entra en la comparación numérica de Huánuco. Se evalúa solo por orden visual.');
   } else {
-   const obs=scoreBidir(vals,cols,gs,gaps);
+   const obs=scoreBidir(vals,cols,gs,gaps);run.obs=obs.total;
    const pairs=vals.map((v,i)=>[v,cols[i]]);
    let geq1=0;
    for(let t=0;t<NPERM;t++){
     const sh=pairs.slice();shufInPlace(sh,rnd);
     const sv=sh.map(x=>x[0]),sc=sh.map(x=>x[1]);
-    if(scoreBidir(sv,sc,gs,gaps).total>=obs.total-1e-12)geq1++;
+    {const tt=scoreBidir(sv,sc,gs,gaps).total;run.n1.push(tt);if(tt>=obs.total-1e-12)geq1++;}
    }
-   const p1=(geq1+1)/(NPERM+1);pass1=p1<=0.05;
-   setValla('v1',pass1?'pass':'fail',pass1?'PASA':'NO PASA',
+   const p1=(geq1+1)/(NPERM+1);pass1=p1<=0.05;R.p1=p1;
+   put('v1',pass1?'pass':'fail',pass1?'PASA':'NO PASA',
     `Puntaje de parecido <span class="mono">S = ${obs.total.toFixed(3)}</span> (${obs.dir}). Barajado global (${NPERM} veces): <span class="mono">p = ${p1.toFixed(3)}</span>. ${pass1?'Supera el azar simple (hay orden).':'El azar iguala este puntaje.'}`);
-   $('simBars').innerHTML=[['A1 mitades',obs.a1],['A2 razones',obs.a2],['A3 color',obs.a3],['A4 bordes',obs.a4]].map(([k,v])=>`<div class="abar"><div class="abar-top"><span>${k}</span><span>${v.toFixed(2)}</span></div><div class="abar-tr"><i style="width:${Math.round(v*100)}%"></i></div></div>`).join('');
+   R.bars=[['A1 mitades',obs.a1],['A2 razones',obs.a2],['A3 color',obs.a3],['A4 bordes',obs.a4]].map(([k,v])=>`<div class="abar"><div class="abar-top"><span>${k}</span><span>${v.toFixed(2)}</span></div><div class="abar-tr"><i style="width:${Math.round(v*100)}%"></i></div></div>`).join('');
 
    // Null 2 within-group
    const groups=[];let pos=0;for(const sz of gs){groups.push([pos,pos+sz]);pos+=sz;}
@@ -1354,9 +1635,9 @@ drawCol();
      const ch=[];for(let i=a;i<b;i++)ch.push([vals[i],cols[i]]);
      shufInPlace(ch,rnd);for(const x of ch){sv.push(x[0]);sc.push(x[1]);}
     }
-    if(scoreBidir(sv,sc,gs,gaps).total>=obs.total-1e-12)geq2++;
+    {const tt=scoreBidir(sv,sc,gs,gaps).total;run.n2.push(tt);if(tt>=obs.total-1e-12)geq2++;}
    }
-   const p2=(geq2+1)/(NPERM+1);
+   const p2=(geq2+1)/(NPERM+1);R.p2=p2;
 
    // Null 3 block-order (exact if g<=6; con g<=4 y lectura doble L->R/R->L no tiene potencia para p<0.05)
    const blocks=[];pos=0;
@@ -1376,11 +1657,11 @@ drawCol();
    const ok2=p2<=0.05,ok3=(!n3Underpowered&&p3<=0.05);
    if(n3Underpowered){
     pass2=ok2?'all':'no';
-    setValla('v2',ok2?'pass':'fail',ok2?'PASA (N2)':'NO PASA',
+    put('v2',ok2?'pass':'fail',ok2?'PASA (N2)':'NO PASA',
      `Dentro del grupo (N2): <span class="mono">p = ${p2.toFixed(3)}</span> ${ok2?'(pasa)':'(no pasa)'}. Orden de bloques (N3): <span class="mono">p = ${p3.toFixed(3)}</span>${n3Note}.`);
    } else {
     pass2=(ok2&&ok3)?'all':(ok2||ok3)?'part':'no';
-    setValla('v2',pass2==='all'?'pass':pass2==='part'?'part':'fail',
+    put('v2',pass2==='all'?'pass':pass2==='part'?'part':'fail',
      pass2==='all'?'PASA 2 DE 2':pass2==='part'?'PASA 1 DE 2':'PASA 0 DE 2',
      `Dentro del grupo (N2): <span class="mono">p = ${p2.toFixed(3)}</span> ${ok2?'(pasa)':'(no pasa)'}. Orden de bloques (N3): <span class="mono">p = ${p3.toFixed(3)}</span>${n3Note}.`);
    }
@@ -1393,7 +1674,7 @@ drawCol();
   const leadPass=leadHit.exact>=3;
   let pass3=false;
   if(colPass){
-   pass3=true;
+   pass3=true;run.v3={type:'col',hit:colHit};
    // Full-search null check (100 perms in browser)
    const vPos=[];for(let i=0;i<n;i++)if(vals[i]!==null)vPos.push(i);
    const pool=vPos.map(i=>vals[i]);let mx=0;
@@ -1403,10 +1684,10 @@ drawCol();
     const h=scanColHeaders(w,gs);if(h&&h.exact>mx)mx=h.exact;
    }
    const brTxt=colHit.broken.length?` · ${colHit.broken.length} columna(s) con cuerda rota (faltan ${colHit.broken.map(b=>b.res).join(' y ')})`:'';
-   setValla('v3','pass',`PASA · ${colHit.exact}/${colHit.testable} COLUMNAS`,
+   put('v3','pass',`PASA · ${colHit.exact}/${colHit.testable} COLUMNAS`,
     `Cabeceras que suman su columna: <b>${colHit.exact} de ${colHit.testable} completas exactas</b>${brTxt}. Al repetir toda la búsqueda en 100 barajados, el azar llegó máximo a <span class="mono">${mx}</span>.`);
   } else if(leadPass){
-   pass3=true;
+   pass3=true;run.v3={type:'lead',hit:leadHit};
    const vPos=[];for(let i=0;i<n;i++)if(vals[i]!==null)vPos.push(i);
    const pool=vPos.map(i=>vals[i]);let mx=0;
    for(let t=0;t<250;t++){
@@ -1415,19 +1696,18 @@ drawCol();
     const h=scanLeader(w,gs);if(h.exact>mx)mx=h.exact;
    }
    const fixTxt=leadHit.addend!==null?` (sumando más repetido: <span class="mono">${leadHit.addend}</span> en ${leadHit.addendN} grupos)`:'';
-   setValla('v3','pass',`PASA · ${leadHit.exact}/${leadHit.testable} GRUPOS`,
+   put('v3','pass',`PASA · ${leadHit.exact}/${leadHit.testable} GRUPOS`,
     `Regla de almacén (${leadHit.mode==='leader'?'primera':'última'} cuerda = suma del resto): <b>${leadHit.exact} de ${leadHit.testable} grupos exactos</b>${fixTxt}. Máximo al azar en 250 barajados: <span class="mono">${mx}</span>.`);
   } else {
    const colInfo=colHit&&colHit.exact>0?` (${colHit.exact}/${colHit.testable} por columna)`:'';
    const ldInfo=leadHit.exact>0?` (${leadHit.exact}/${leadHit.testable} por grupo)`:'';
    const nZero=vals.filter(v=>v===0).length;
    const zHint=nZero>0?` Atención: hay ${nZero} cuerda(s) con valor 0; convertir vacías en 0 rompe marcadores y sumas reales.`:'';
-   setValla('v3','fail','NO PASA',
+   put('v3','fail','NO PASA',
     `Sin patrón de sumas exactas detectado${colInfo}${ldInfo}.${zHint} Estos dos detectores buscan cabeceras por columna y primera o última cuerda igual a la suma del grupo.`);
   }
 
-  // Veredicto resumen
-  const vBox=$('simVerdict');
+  const vBox={};
   if(pass3&&pass2!=='no'){
    vBox.className='sim-verdict good';
    vBox.innerHTML='<b>Pasa parecido duro y cuentas exactas.</b> Este sería el perfil de un pariente verificable: orden real y aritmética que cuadra cuerda por cuerda.';
@@ -1447,12 +1727,35 @@ drawCol();
    vBox.className='sim-verdict bad';
    vBox.innerHTML='<b>No pasa ninguna de las tres vallas.</b> Con estas reglas no se distingue del azar ni muestra sumas exactas internas.';
   }
+  Object.assign(R,{verdict:vBox,pass1,pass2,pass3});
+  return R;
+ }
+
+ function evaluate(keep){
+  if(!keep)stopPlay();
+  const t0=performance.now();
+  const rows=parseEditor($('simEd').value);
+  if(rows.length<6){
+   $('simVerdict').className='sim-verdict bad';
+   $('simVerdict').textContent='Necesitamos al menos 6 cuerdas (formato: grupo, color, valor) para evaluar el quipu.';
+   return;
+  }
+  const R=analyze(rows);
+  lastRun={...R.run,cords:[],xs:[],groups:[]};
+  $('simTitle').textContent=`${curName} · ${R.n} cuerdas · ${R.ng} grupos`;
+  $('simNullInfo').textContent=R.nNull>0?`${R.nNull} vacías (NULL)`:'0 vacías';
+  drawSim(rows);
+  ['v1','v2','v3'].forEach(k=>setValla(k,R[k].cls,R[k].tag,R[k].txt));
+  $('simBars').innerHTML=R.bars;
+  $('simVerdict').className=R.verdict.className;$('simVerdict').innerHTML=R.verdict.innerHTML;
   const ms=Math.max(1,Math.round(performance.now()-t0));
+  drawNullHist($('simHist'),lastRun.n1,lastRun.obs,lastRun.n1.length,lastRun.horiz?'Valla 1 · barajado de colores':'Valla 1 · barajado global');
   $('simTime').textContent=`Calculado en vivo en ${ms} ms con las mismas reglas del código Python (300 barajados por control; orden exacto si hay ≤ 6 bloques).`;
  }
 
  function loadPreset(key){
   const pr=PRESETS[key];if(!pr)return;
+  Object.keys(cutMem).forEach(k=>delete cutMem[k]);
   curName=pr.name;
   baseRowsWithNulls=pr.rows.map(r=>r.slice());
   $('simEd').value=rowsToText(pr.rows);
@@ -1545,8 +1848,303 @@ drawCol();
   $('simEd').value=rowsToText(baseRowsWithNulls);evaluate();
  };
 
+ /* ---- reproductor: muestra la simulación paso a paso con los resultados reales ---- */
+ const ST={runId:0,playing:false,paused:false,speed:1};
+ const cutMem={};
+ const CALC_IDLE='Pulsa «Reproducir» para ver la simulación paso a paso, o haz clic en una cuerda para romperla.';
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ async function tick(ms,id){
+  let left=ms;
+  while(left>0){
+   if(id!==ST.runId)throw'abort';
+   if(ST.paused){await sleep(80);continue}
+   const s=Math.min(40,left);await sleep(s);left-=s*ST.speed;
+  }
+  if(id!==ST.runId)throw'abort';
+ }
+ const CARDS=['v1Box','v2Box','v3Box','simVerdict'];
+ function setPlayUI(state){
+  const b=$('simPlay');
+  b.innerHTML=state==='play'?IC_PAUSE+' Pausar':state==='pause'?IC_PLAY+' Continuar':state==='done'?IC_REPLAY+' Repetir simulación':IC_PLAY+' Reproducir simulación';
+  $('simSkip').style.display=(state==='play'||state==='pause')?'':'none';
+ }
+ function setStage(s){
+  for(let k=0;k<4;k++){const c=$('pc'+k);c.className='pchip'+(s>=5||k<s-1?' done':k===s-1?' on':'')}
+  $('simProg').style.width=(s>=5?100:(s+.5)/5*100)+'%';
+ }
+ function reveal(id){const el=$(id);el.classList.remove('pend');el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),500)}
+ function resetCords(){(lastRun.cords||[]).forEach(c=>{c.classList.remove('hot','dim','head','part','ok','bad','shuf');c.style.transform=''})}
+ function stopPlay(){
+  ST.runId++;ST.playing=false;ST.paused=false;
+  CARDS.forEach(x=>$(x).classList.remove('pend','pop'));
+  resetCords();
+  $('simHist').style.opacity='';
+  $('simCalc').textContent=CALC_IDLE;
+  for(let k=0;k<4;k++)$('pc'+k).className='pchip';
+  $('simProg').style.width='0';
+  setPlayUI('idle');
+ }
+ function shuffleVisual(within,R=lastRun){
+  const n=R.cords.length,perm=[...Array(n).keys()];
+  if(within){for(const gr of R.groups){const idx=perm.slice(gr.s,gr.e);shufInPlace(idx,Math.random);for(let k=gr.s;k<gr.e;k++)perm[k]=idx[k-gr.s]}}
+  else shufInPlace(perm,Math.random);
+  R.cords.forEach((c,i)=>{c.style.transform=`translateX(${R.xs[perm[i]]-R.xs[i]}px)`});
+ }
+ const resetPositions=(R=lastRun)=>R.cords.forEach(c=>c.style.transform='');
+ function colDetail(hit,vals){
+  const n=vals.length,V=hit.rev?vals.slice().reverse():vals,m=i=>hit.rev?n-1-i:i,out=[];
+  hit.sections.forEach((sec,si)=>{
+   const hs=si*hit.u;
+   for(let j=0;j<hit.u;j++){
+    const hv=V[hs+j];if(hv===null)continue;
+    const parts=sec.units.map(st=>st+j);
+    let sm=0,miss=0;for(const i of parts){if(V[i]===null)miss++;else sm+=V[i]}
+    out.push({head:m(hs+j),parts:parts.map(m),hv,sm,miss,ok:miss===0&&hv===sm});
+   }
+  });
+  return out;
+ }
+ function leaderDetail(vals,gs,mode){
+  const out=[];let pos=0;
+  for(const sz of gs){
+   const idx=[...Array(sz).keys()].map(k=>pos+k);pos+=sz;
+   if(sz<3||idx.some(i=>vals[i]===null))continue;
+   const hi=mode==='leader'?idx[0]:idx[sz-1];
+   if(vals[hi]<10)continue;
+   const parts=idx.filter(i=>i!==hi),sm=parts.reduce((a,i)=>a+vals[i],0);
+   out.push({head:hi,parts,hv:vals[hi],sm,miss:0,ok:vals[hi]===sm});
+  }
+  return out;
+ }
+ async function scanStage(id){
+  const cs=lastRun.cords,per=Math.max(22,1500/Math.max(1,cs.length));
+  $('simCalc').textContent='Leyendo el quipu cuerda por cuerda: grupo, color y nudos…';
+  for(const c of cs){c.classList.add('hot');await tick(per,id);c.classList.remove('hot')}
+ }
+ async function histStage(id,scores,obs,label,within){
+  const H=$('simHist'),N=scores.length,frames=10;
+  drawNullHist(H,scores,obs,0,label);
+  for(let f=0;f<frames;f++){
+   shuffleVisual(within);
+   const upto=Math.round((f+1)/frames*N);
+   drawNullHist(H,scores,obs,upto,label);
+   $('simCalc').innerHTML=`${label}: <b>${upto}</b> de ${N} barajados…`;
+   await tick(520,id);
+  }
+  resetPositions();
+  const geq=scores.filter(s=>s>=obs-1e-12).length,p=(geq+1)/(N+1);
+  $('simCalc').innerHTML=`<span>${label}: ${geq} de ${N} barajados igualan o superan al quipu real → <b class="${p<=0.05?'teal':'red'}">p = ${p.toFixed(3)}</b></span>`;
+  await tick(1200,id);
+ }
+ async function sumsStage(id){
+  const R=lastRun,cs=R.cords,V=R.vals;
+  let steps,title;
+  if(R.v3.type==='col'){steps=colDetail(R.v3.hit,V);title='cabecera = suma de su columna'}
+  else{const mode=R.v3.type==='lead'?R.v3.hit.mode:'leader';steps=leaderDetail(V,R.gs,mode);title=mode==='leader'?'primera cuerda = suma del grupo':'última cuerda = suma del grupo'}
+  if(!steps.length){$('simCalc').textContent='Valla 3 · no hay grupos completos con una cabecera que sumar.';await tick(1500,id);return}
+  let okN=0,testN=0,brokeN=0;
+  for(let k=0;k<steps.length;k++){
+   const s=steps[k],fast=k>=8;
+   cs.forEach(c=>c.classList.add('dim'));
+   [s.head,...s.parts].forEach(i=>cs[i].classList.remove('dim'));
+   cs[s.head].classList.add('head');s.parts.forEach(i=>cs[i].classList.add('part'));
+   const parts=s.parts.map(i=>V[i]===null?'<b class="red">?</b>':V[i]).join(' + ');
+   const head=`<span>Valla 3 · ${title} · ${k+1}/${steps.length}<br><b class="gold">${s.hv}</b> = ${parts}`;
+   $('simCalc').innerHTML=head+'</span>';
+   await tick(fast?60:600,id);
+   let res;
+   if(s.miss){brokeN++;res=` <b class="red">→ cuerda rota, no se puede probar</b>`;s.parts.forEach(i=>{if(V[i]===null)cs[i].classList.add('bad')})}
+   else{testN++;if(s.ok){okN++;res=` = ${s.sm} <b class="teal">✓ exacto</b>`;cs[s.head].classList.add('ok')}else{res=` = ${s.sm} <b class="red">≠ ${s.hv} ✗</b>`;cs[s.head].classList.add('bad')}}
+   $('simCalc').innerHTML=head+res+'</span>';
+   await tick(fast?110:650,id);
+   cs.forEach(c=>c.classList.remove('head','part','ok','bad'));
+  }
+  cs.forEach(c=>c.classList.remove('dim'));
+  $('simCalc').innerHTML=`<span>Valla 3 · cuadran <b class="${okN>=3?'teal':'red'}">${okN} de ${testN}</b> sumas completas${brokeN?` · ${brokeN} con cuerda rota (se excluyen, no se rellenan con 0)`:''}</span>`;
+  await tick(1300,id);
+ }
+ async function play(){
+  const id=++ST.runId;
+  evaluate(true);
+  const R=lastRun;
+  if(!R.cords.length||!R.n1.length){setPlayUI('idle');return}
+  ST.playing=true;ST.paused=false;setPlayUI('play');$('simPlay').classList.remove('pulse');
+  CARDS.forEach(x=>{$(x).classList.remove('pop');$(x).classList.add('pend')});
+  R.cords.forEach(c=>c.classList.add('shuf'));
+  $('simHist').innerHTML='';
+  try{
+   setStage(0);await scanStage(id);
+   setStage(1);
+   await histStage(id,R.n1,R.obs,R.horiz?'Valla 1 · barajado de colores':'Valla 1 · barajado global',false);
+   reveal('v1Box');await tick(600,id);
+   setStage(2);
+   if(R.n2.length)await histStage(id,R.n2,R.obs,'Valla 2 · barajado dentro de cada grupo',true);
+   else{$('simCalc').textContent='Valla 2 · menos de 70 % de cuerdas con nudos: no entra en la comparación numérica.';await tick(1500,id)}
+   reveal('v2Box');await tick(600,id);
+   setStage(3);$('simHist').style.opacity=.3;await sumsStage(id);$('simHist').style.opacity='';
+   reveal('v3Box');await tick(600,id);
+   setStage(4);reveal('simVerdict');$('simCalc').textContent='Veredicto: lo que pasa y lo que no.';await tick(900,id);
+   setStage(5);
+  }catch(e){if(e!=='abort')throw e;return}
+  resetCords();ST.playing=false;setPlayUI('done');
+  $('simCalc').textContent='Listo. Rompe una cuerda con un clic, o baraja el quipu y vuelve a reproducir.';
+ }
+ function toggleCord(i){
+  const rows=parseEditor($('simEd').value);if(!rows[i])return;
+  if(rows[i][2]!==null){cutMem[i]=rows[i][2];rows[i][2]=null}
+  else{
+   const rv=cutMem[i]!==undefined?cutMem[i]:(baseRowsWithNulls&&baseRowsWithNulls[i]?baseRowsWithNulls[i][2]:null);
+   if(rv===null){$('simCalc').textContent=`La cuerda ${i+1} ya venía sin nudos: no sabemos su valor y no lo inventamos.`;return}
+   rows[i][2]=rv;
+  }
+  $('simEd').value=rowsToText(rows);evaluate();
+  $('simCalc').textContent=rows[i][2]===null?`Cuerda ${i+1} rota (NULL). Mira qué vallas cambian.`:`Cuerda ${i+1} restaurada (${rows[i][2]}).`;
+ }
+ $('simPlay').onclick=()=>{
+  if(ST.playing){ST.paused=!ST.paused;setPlayUI(ST.paused?'pause':'play');return}
+  play();
+ };
+ $('simSkip').onclick=()=>{stopPlay();evaluate()};
+ $('simSpeed').onchange=e=>{ST.speed=Number(e.target.value)||1};
+ $('simShuf').onclick=()=>{
+  const rows=parseEditor($('simEd').value);
+  const pairs=rows.map(r=>[r[1],r[2]]);shufInPlace(pairs,Math.random);
+  rows.forEach((r,k)=>{r[1]=pairs[k][0];r[2]=pairs[k][1]});
+  if(!/barajado/.test(curName))curName+=' (barajado)';
+  $('simEd').value=rowsToText(rows);evaluate();
+  $('simCalc').textContent='Barajado: mismas cuerdas, otro orden. ¿Siguen pasando las vallas?';
+ };
+ setPlayUI('idle');$('simCalc').textContent=CALC_IDLE;
+ /* ---- carrera: qué quipus pasan cada valla ---- */
+ const LANES=[
+  {key:'qu10001',name:'QU10001',sub:'Huánuco 1549 · modelo público'},
+  {key:'as156',name:'AS156',sub:'Pachacamac · Ascher 1978'},
+  {key:'store',name:'Almacén',sub:'sintético · suma por grupo'},
+  {key:'noise',name:'Al azar',sub:'ruido sintético'}
+ ];
+ const VALLAS=['Orden frente al azar','Parecido bajo pruebas duras','Cuentas exactas'];
+ const race={lanes:[],running:false,activeId:0};
+ function laneResults(R){
+  const v1={cls:R.v1.cls==='pass'?'pass':'fail',title:R.v1.cls==='pass'?'PASA':'NO PASA',sub:`barajado global · p\u00a0=\u00a0${R.p1.toFixed(3)}`};
+  const v2=R.run.horiz?{cls:'part',title:'SOLO COLOR',sub:'pocos nudos para comparar'}
+   :{cls:R.v2.cls,title:R.v2.cls==='pass'?'PASA':R.v2.cls==='part'?'PASA A MEDIAS':'NO PASA',sub:`dentro del grupo · p\u00a0=\u00a0${R.p2.toFixed(3)}`};
+  const h=R.run.v3.hit;
+  const v3=R.run.v3.type==='col'?{cls:'pass',title:'PASA',sub:`${h.exact}/${h.testable} columnas exactas`}
+   :R.run.v3.type==='lead'?{cls:'pass',title:'PASA',sub:`${h.exact}/${h.testable} grupos exactos`}
+   :{cls:'fail',title:'NO PASA',sub:'ninguna suma cuadra'};
+  return[v1,v2,v3];
+ }
+ function setCell(c,cls,title,sub){
+  const ic=cls==='pass'?'✓':cls==='fail'?'✗':cls==='part'?'~':cls==='run'?'…':'·';
+  c.className='cell '+cls;
+  c.innerHTML=`<span class="ic">${ic}</span><span class="ct"><b>${title}</b>${sub}</span>`;
+ }
+ function setRaceUI(state){
+  $('racePlay').innerHTML=state==='play'?IC_PAUSE+' Pausar':state==='pause'?IC_PLAY+' Continuar':state==='done'?IC_REPLAY+' Repetir carrera':IC_PLAY+' Reproducir carrera';
+ }
+ function resetRace(){
+  race.lanes.forEach(l=>{
+   l.cells.forEach(c=>setCell(c,'','por evaluar',''));
+   l.L.cords.forEach(c=>{c.classList.remove('ok','bad');c.style.transform=''});
+  });
+  for(let k=0;k<3;k++){$('rgC'+k).textContent='';$('rgH'+k).classList.remove('on')}
+  $('raceEnd').classList.remove('on');$('raceEnd').innerHTML='';
+  setRaceUI('idle');
+ }
+ function buildRace(){
+  const g=$('raceGrid');g.innerHTML='';
+  const add=(cls,html,id)=>{const e=document.createElement('div');e.className=cls;e.innerHTML=html;if(id)e.id=id;g.appendChild(e);return e};
+  add('rg-h','QUIPU<b>4 quipus públicos o sintéticos</b>');
+  VALLAS.forEach((v,k)=>add('rg-h',`VALLA ${k+1}<b>${v}</b>`,'rgH'+k));
+  LANES.forEach(ln=>{
+   const rows=PRESETS[ln.key].rows;
+   const R=analyze(rows.map(r=>r.slice()));
+   const q=document.createElement('button');q.type='button';q.className='lane-q';
+   q.setAttribute('aria-label',`Ver el detalle de ${ln.name}`);
+   q.innerHTML=`<svg viewBox="0 0 540 204" aria-hidden="true"></svg><span><span class="lane-name">${ln.name}</span><span class="lane-sub">${ln.sub}</span></span><span class="lane-go">detalle →</span>`;
+   q.onclick=()=>openDetail(ln.key);
+   g.appendChild(q);
+   const L=layoutQuipu(q.querySelector('svg'),rows.map(r=>({g:r[0],c:r[1],v:r[2]})),{mini:true});
+   L.cords.forEach(c=>c.classList.add('shuf'));
+   const cells=[0,1,2].map(()=>add('cell',''));
+   race.lanes.push({...ln,R,L,cells,res:laneResults(R)});
+  });
+  add('rg-count','PASAN');
+  for(let k=0;k<3;k++)add('rg-count','','rgC'+k);
+  resetRace();
+ }
+ async function raceCol(k,id){
+  const lanes=race.lanes;
+  lanes.forEach(l=>setCell(l.cells[k],'run','evaluando…',''));
+  $('rgH'+k).classList.add('on');
+  if(k<2){
+   for(let f=0;f<8;f++){
+    lanes.forEach(l=>shuffleVisual(k===1,l.L));
+    $('rgC'+k).textContent=`${Math.round((f+1)/8*300)} barajados…`;
+    await tick(340,id);
+   }
+   lanes.forEach(l=>resetPositions(l.L));
+   await tick(350,id);
+  } else {
+   const det=lanes.map(l=>{const r=l.R.run;return r.v3.type==='col'?colDetail(r.v3.hit,r.vals):leaderDetail(r.vals,r.gs,r.v3.type==='lead'?r.v3.hit.mode:'leader')});
+   const mx=Math.max(1,...det.map(d=>d.length));
+   for(let s=0;s<mx;s++){
+    lanes.forEach((l,i)=>{
+     const st=det[i][s];if(!st)return;const cs=l.L.cords;
+     if(st.miss)st.parts.forEach(j=>{if(l.R.run.vals[j]===null)cs[j].classList.add('bad')});
+     else cs[st.head].classList.add(st.ok?'ok':'bad');
+    });
+    $('rgC'+k).textContent=`sumando cabeceras… ${s+1}`;
+    await tick(Math.max(140,2000/mx),id);
+   }
+   await tick(300,id);
+  }
+  let pass=0;
+  for(const l of lanes){
+   const r=l.res[k];setCell(l.cells[k],r.cls,r.title,r.sub);l.cells[k].classList.add('pop');
+   if(r.cls==='pass')pass++;
+   await tick(300,id);
+  }
+  lanes.forEach(l=>l.L.cords.forEach(c=>c.classList.remove('ok','bad')));
+  $('rgH'+k).classList.remove('on');
+  $('rgC'+k).innerHTML=`<b>${pass}</b> de ${lanes.length}`;
+  await tick(600,id);
+ }
+ function showRaceEnd(){
+  const L=race.lanes,all=L.filter(l=>l.res.every(r=>r.cls==='pass'));
+  const who=k=>L.filter(l=>l.res[k].cls==='pass').map(l=>l.name).join(' y ')||'ninguno';
+  $('raceEnd').innerHTML=all.length
+   ?`<b>Pasan las tres: ${all.map(l=>l.name).join(', ')}.</b>`
+   :`<b>Ninguno pasa las tres.</b> Parecido duro: ${who(1)}. Cuentas exactas: ${who(2)}. En el corpus real pasa lo mismo: ninguna ficha está en los niveles 2 y 3 a la vez.`;
+  $('raceEnd').classList.add('on');
+ }
+ async function racePlay(){
+  stopPlay();
+  const id=++ST.runId;race.activeId=id;race.running=true;
+  resetRace();ST.paused=false;setRaceUI('play');$('racePlay').classList.remove('pulse');
+  try{
+   for(let k=0;k<3;k++)await raceCol(k,id);
+   showRaceEnd();
+  }catch(e){
+   if(e!=='abort')throw e;
+   if(race.activeId===id){race.running=false;resetRace()}
+   return;
+  }
+  race.running=false;setRaceUI('done');
+ }
+ function openDetail(key){
+  $('raceView').hidden=true;$('detailView').hidden=false;
+  loadPreset(key);
+ }
+ $('racePlay').onclick=()=>{
+  if(race.running){ST.paused=!ST.paused;setRaceUI(ST.paused?'pause':'play');return}
+  racePlay();
+ };
+ $('raceBack').onclick=()=>{stopPlay();$('detailView').hidden=true;$('raceView').hidden=false};
  const initP=new URLSearchParams(location.search).get('preset');
  loadPreset(PRESETS[initP]?initP:'qu10001');
+ buildRace();
+ if(PRESETS[initP]){$('raceView').hidden=true;$('detailView').hidden=false}
 })();
 
 go((parseInt(location.hash.slice(1))||1)-1);
