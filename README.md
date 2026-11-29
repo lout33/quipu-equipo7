@@ -77,7 +77,7 @@ Herramientas de IA usadas, y en qué partes:
 
 ## Datos (Bases §8)
 
-Este repositorio no contiene ni redistribuye el SQLite ni los CSV oficiales, ni salidas con cuerdas del corpus (`out/` y los explorador locales están en `.gitignore`). La página en `docs/` usa solo agregados y los valores de `AS156`, publicados por Ascher y Ascher en el *Databook* (1978).
+Este repositorio no contiene ni redistribuye el SQLite ni los CSV oficiales, ni salidas con cuerdas del corpus (`out/` y los exploradores locales están en `.gitignore`). La página en `docs/` usa solo agregados, esquemas ilustrativos y los valores de una columna de `AS156`, publicados por Ascher y Ascher en el *Databook* (1978).
 
 ## Referencias
 

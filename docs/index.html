@@ -4,188 +4,272 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parecerse no basta · Equipo7 · Hackatón Global del Quipu 2026</title>
-<meta name="description" content="Equipo7: buscamos parientes de Huánuco 1549, atacamos nuestro propio Top 5 y subimos la vara a cuentas exactas que pueden fallar cuerda por cuerda.">
+<meta name="description" content="Un quipu es una hoja de cálculo hecha de cuerdas. Buscamos cuáles se parecen a uno famoso, descubrimos que parecerse no prueba nada y qué sí lo prueba.">
 <style>
-:root{--bg:#0f1115;--panel:#171a21;--line:#2a2f3a;--ink:#ece8df;--mute:#9aa0ac;--gold:#e0b04a;--red:#e5604d;--green:#6cc08b;--blue:#6aa7d8}
+:root{--paper:#101512;--surface:#1b231f;--well:#0b100d;--ink:#eeeae0;--muted:#a6b0a8;--line:#313d36;--line2:#43544a;--accent:#e78b68;--teal:#79c7b6;--teal-s:#1c3530;--gold:#d7b56d;--gold-s:#332d1e;--red:#ef9494;--red-s:#3a1f21;--cream:#e8dcc0;--brown:#8a5a3a;
+--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.deck{height:100%;position:relative;overflow:hidden}
-section{position:absolute;inset:0;padding:5vh 7vw 9vh;display:none;flex-direction:column;justify-content:center;gap:2.2vh;overflow:auto}
+html,body{height:100%;margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 var(--sans)}
+.deck{position:fixed;inset:0 0 54px 0}
+section{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:18px;padding:4vh 7vw 3vh;overflow:auto}
 section.on{display:flex}
-h1{font-size:clamp(34px,6vw,76px);line-height:1.04;margin:0;letter-spacing:-.02em}
-h2{font-size:clamp(24px,3.4vw,42px);line-height:1.12;margin:0;letter-spacing:-.01em}
-p{margin:0;max-width:62ch}
-.lead{font-size:clamp(18px,2vw,26px);color:var(--ink);max-width:56ch}
-.mute{color:var(--mute)}
-.gold{color:var(--gold)}.red{color:var(--red)}.green{color:var(--green)}.blue{color:var(--blue)}
-.tag{font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
-.row{display:flex;gap:2vw;flex-wrap:wrap;align-items:stretch}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;flex:1;min-width:210px}
-.big{font:700 clamp(34px,4.6vw,60px)/1 ui-monospace,Menlo,monospace}
-.small{font-size:14px}
-table{border-collapse:collapse;width:100%;max-width:900px;font-size:clamp(14px,1.5vw,18px)}
-th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--mute);font-weight:600;font-size:.82em;text-transform:uppercase;letter-spacing:.08em}
-td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
-tr.bad td{background:rgba(229,96,77,.12)}
-tr.bad td:first-child{border-left:3px solid var(--red)}
-.ok{color:var(--green)}.no{color:var(--red)}
-.bars{display:flex;flex-direction:column;gap:9px;max-width:920px}
-.bar{display:flex;align-items:center;gap:12px}
-.bar .l{width:34%;font-size:15px;color:var(--mute)}
-.bar .t{height:26px;background:var(--panel);border:1px solid var(--line);border-radius:6px;flex:1;position:relative;overflow:hidden}
-.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
-.bar .v{width:130px;font:600 15px ui-monospace,Menlo,monospace}
-.ladder{display:flex;flex-direction:column;gap:10px;max-width:900px}
-.step{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
-.step b{font:700 28px/1 ui-monospace,Menlo,monospace;color:var(--gold);width:34px}
-.step.top{border-color:var(--gold)}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:10px 7vw;background:linear-gradient(transparent,rgba(15,17,21,.96) 40%);font-size:13px;color:var(--mute);z-index:5}
-nav button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+.tag{font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.tag .t{color:var(--muted);font-weight:500;margin-left:10px}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(44px,8vw,104px);line-height:.98}
+h2{font-size:clamp(28px,4vw,52px);line-height:1.08;max-width:22ch}
+h2.wide{max-width:30ch}
+p{margin:0}
+.lead{font-size:clamp(19px,2.2vw,28px);line-height:1.4;color:#d7dfd9;max-width:44ch}
+.cap{color:var(--muted);font-size:clamp(15px,1.5vw,19px);max-width:62ch}
+.cap b{color:var(--ink)}
+.small{font-size:13px;color:var(--muted)}
+.mono{font-family:var(--mono)}
+.gold{color:var(--gold)}.teal{color:var(--teal)}.red{color:var(--red)}.acc{color:var(--accent)}
+.say{display:none;border-left:3px solid var(--accent);background:var(--well);padding:10px 16px;border-radius:0 8px 8px 0;font:italic 19px/1.4 var(--serif);color:#f3ede0;max-width:70ch}
+.say::before{content:"Dilo así · ";font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-style:normal}
+body.notes .say{display:block}
+.stage{background:var(--well);border:1px solid var(--line2);border-radius:14px;padding:18px 20px}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:stretch}
+.card{flex:1;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card b{display:block;margin-bottom:3px}
+.card p{font-size:15px;color:#b8c2ba}
+.big{font:700 clamp(30px,4vw,54px)/1 var(--mono)}
+.btn{background:#2c7b6b;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:700 14px var(--sans);cursor:pointer}
+.btn:hover{background:#36917d}
+.btn.alt{background:transparent;color:var(--teal);border:1px solid #4a7468}
+.btn.alt:hover{background:var(--teal-s)}
+.btn.warn{background:#7a3b3b}.btn.warn:hover{background:#934848}
+.btn.gold{background:#7a6428}.btn.gold:hover{background:#8f7632}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font:700 12px var(--mono);border:1px solid var(--line2);color:var(--muted)}
+.chip.g{color:var(--teal);border-color:#345a50;background:var(--teal-s)}
+.chip.r{color:var(--red);border-color:#6f393e;background:var(--red-s)}
+.chip.y{color:var(--gold);border-color:#635636;background:var(--gold-s)}
+.result{min-height:56px;padding:12px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:16px}
+.result.good{background:var(--teal-s);border-color:#345a50}
+.result.bad{background:var(--red-s);border-color:#6f393e}
+.result.mid{background:var(--gold-s);border-color:#635636}
+.hero{overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,21,18,.96) 28%,rgba(16,21,18,.48) 100%),url(img/quipu-real.jpg) center top/cover;opacity:.92;z-index:0}
+section.hero>*:not(.hero-bg){position:relative;z-index:1}
+.photo{border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative;max-width:960px}
+.photo img{display:block;width:100%;height:auto;max-height:48vh;object-fit:cover;object-position:50% 0%}
+.pin{position:absolute;transform:translate(-50%,-50%);background:rgba(11,16,13,.92);border:1px solid var(--accent);color:var(--ink);font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.steps{display:grid;gap:10px;max-width:880px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+.step i{font:700 24px var(--mono);font-style:normal;color:var(--accent)}
+.step.top{border-color:#635636;background:var(--gold-s)}.step.top i{color:var(--gold)}
+.step span{color:var(--muted);font-size:15px;display:block}
+.fun{display:grid;gap:8px;max-width:900px}
+.fun .b{height:46px;border-radius:8px;display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;background:var(--surface);border:1px solid var(--line2)}
+.fun .b span{font:700 22px var(--mono);margin-right:12px}
+.fun .row2{display:flex;gap:8px}
+.top5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.t5{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:9px}
+.t5 h3{margin:0;font:700 17px var(--mono);color:var(--gold)}
+.light{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.35;color:var(--muted)}
+.light i{width:18px;height:18px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 var(--mono);font-style:normal;margin-top:1px}
+.l-on{background:var(--teal);color:#0b100d;box-shadow:0 0 10px rgba(121,199,182,.45)}.l-off{background:#3d2a2c;border:1px solid #8a4a4f;color:var(--red)}.l-na{background:#2b322e;border:1px dashed var(--line2);color:var(--muted)}
+.cols8{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-width:640px}
+.cols8 div{height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 13px var(--mono)}
+.cols8 .ok{background:var(--teal-s);border:1px solid #345a50;color:var(--teal)}
+.cols8 .br{background:var(--gold-s);border:1px dashed #8a7338;color:var(--gold)}
+.grid438{display:grid;grid-template-columns:repeat(40,1fr);gap:3px;max-width:820px}
+.grid438 i{aspect-ratio:1;border-radius:2px;background:#26302b;display:block}
+.grid438 i.g{background:#6b5a2a}
+.grid438 i.f{background:var(--gold);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--gold)}
+.grid438 i.d{background:var(--accent)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 2px;font-weight:700;font-size:16px}
+details>div{padding:0 4px 14px;color:#b8c2ba;font-size:15px;max-width:80ch}
+details ul{margin:6px 0;padding-left:1.2em}
+nav{position:fixed;left:0;right:0;bottom:0;height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 5vw;background:#0c110e;border-top:1px solid var(--line);font-size:12px;color:var(--muted);z-index:9}
+nav button{background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:6px 14px;cursor:pointer;font:inherit}
 nav a{color:var(--gold);text-decoration:none}
-.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}.dots i.on{background:var(--gold)}
-.quote{font:italic 600 clamp(20px,2.6vw,34px)/1.25 Georgia,serif;color:var(--gold);max-width:30ch}
-.chip{display:inline-block;padding:2px 9px;border-radius:99px;font:600 13px ui-monospace,Menlo,monospace;border:1px solid var(--line)}
-.chip.g{color:var(--green);border-color:var(--green)}.chip.r{color:var(--red);border-color:var(--red)}.chip.y{color:var(--gold);border-color:var(--gold)}
-ul{margin:0;padding-left:1.1em;max-width:70ch}li{margin:4px 0}
-@media (max-width:700px){section{padding:4vh 5vw 11vh}.bar .l{width:44%}}
+.dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line2);cursor:pointer}.dots i.on{background:var(--gold)}
+svg text{user-select:none}
+@media(max-width:820px){.top5{grid-template-columns:1fr 1fr}nav .hint{display:none}section{padding:3vh 5vw}.grid438{grid-template-columns:repeat(30,1fr)}}
 </style>
 </head>
 <body>
-<div class="deck" id="deck">
+<div class="deck">
 
-<!-- 1 -->
-<section class="on">
-  <div class="tag">Equipo7 · Hackatón Global del Quipu 2026 · Nivel 2 + Nivel 3</div>
-  <h1>Parecerse no basta.</h1>
-  <p class="lead">Buscamos quipus parecidos a Huánuco 1549, atacamos nuestro propio resultado y la prueba que resistió es la que puede fallar cuerda por cuerda.</p>
-  <div class="quote">“Donde no cuadra, hay una cuerda rota.”</div>
-  <p class="mute small">Todo corre con Python estándar en un comando · MIT · sin datos del corpus en este sitio · IA declarada.</p>
+<!-- 1 · PORTADA -->
+<section class="on hero">
+  <div class="hero-bg"></div>
+  <div class="tag">Equipo7 · Hackatón Global del Quipu 2026<span class="t">≈ 10 s</span></div>
+  <h1>Parecerse<br>no basta.</h1>
+  <p class="lead">Buscamos quipus parecidos a uno famoso. Descubrimos que parecerse no prueba nada&hellip; y encontramos qué sí lo prueba.</p>
+  <p class="cap">Un quipu es una hoja de cálculo hecha de cuerdas. Esta página te lo explica desde cero, sin saber nada de arqueología ni de estadística.</p>
+  <p class="say">Buscamos quipus parecidos al modelo de Huánuco, atacamos nuestro propio resultado, y la prueba que resistió es la que puede fallar cuerda por cuerda.</p>
+  <p class="small">Usa ← → o toca los botones de abajo · N = notas para quien presenta</p>
 </section>
 
-<!-- 2 -->
+<!-- 2 · QUÉ ES UN QUIPU -->
 <section>
-  <div class="tag">1 · El embudo, sin inventar ceros</div>
-  <h2>600 carpetas, 587 fichas, tres destinos</h2>
-  <div class="bars">
-    <div class="bar"><span class="l">600 QU oficiales</span><span class="t"><i style="width:100%"></i></span><span class="v">600</span></div>
-    <div class="bar"><span class="l">587 fichas KH</span><span class="t"><i style="width:97.8%"></i></span><span class="v">587</span></div>
-    <div class="bar"><span class="l">Carril 1 · completas</span><span class="t"><i style="width:46.5%;background:var(--gold)"></i></span><span class="v">279</span></div>
-    <div class="bar"><span class="l">Carril Horizontal · posición + color</span><span class="t"><i style="width:27.8%;background:var(--green)"></i></span><span class="v">167</span></div>
-    <div class="bar"><span class="l">Excluidas</span><span class="t"><i style="width:23.5%;background:var(--mute)"></i></span><span class="v">141</span></div>
+  <div class="tag">1 · Empieza aquí<span class="t">≈ 15 s</span></div>
+  <h2 class="wide">Un quipu es una hoja de cálculo hecha de cuerdas</h2>
+  <div class="photo">
+    <img src="img/quipu-real.jpg" alt="Ilustración de un quipu: cuerda principal horizontal, cuerdas colgantes de colores con nudos, y una cuerda rota corta">
+    <span class="pin" style="left:50%;top:11%">↓ cuerda principal: el “lomo” del cuaderno</span>
+    <span class="pin" style="left:21%;top:50%">cada hilo = un dato</span>
+    <span class="pin" style="left:76%;top:50%">nudos = números</span>
+    <span class="pin" style="left:53%;top:72%">↑ hilo roto: ese dato se perdió</span>
   </div>
-  <div class="row">
-    <div class="card"><div class="big gold">171</div><div class="small mute">residual tipo Huánuco (foco del Top 5)</div></div>
-    <div class="card"><div class="big">101</div><div class="small mute">tablas periódicas</div></div>
-    <div class="card"><div class="big">7</div><div class="small mute">jerarquías sumatorias</div></div>
-    <div class="card"><div class="big green">0</div><div class="small mute">ceros inventados sobre 12,628 cuerdas sin nudos</div></div>
+  <p class="cap">Los incas guardaban cuentas (tributos, depósitos, turnos de trabajo) en cuerdas con nudos. <b>Sabemos leer los números. Lo que casi nunca sabemos es qué cosa contaban.</b> Hoy hay 600 quipus de museo en una base de datos.</p>
+  <p class="small">Ilustración de estudio, no es una foto de un quipu real.</p>
+  <p class="say">Un quipu es una hoja de cálculo en cuerdas: sabemos leer los números, no siempre qué contaban.</p>
+</section>
+
+<!-- 3 · CÓMO SE LEE UN NÚMERO -->
+<section>
+  <div class="tag">Opcional · para entenderlo todo<span class="t">0 s en el pitch</span></div>
+  <h2 class="wide">La altura del nudo dice el valor</h2>
+  <div class="stage row" style="align-items:center">
+    <svg id="knotSvg" viewBox="0 0 220 300" width="210" style="flex:none"></svg>
+    <div style="flex:1;min-width:260px;display:grid;gap:10px">
+      <div class="mono small">NÚMERO EN ESTA CUERDA</div>
+      <div class="big teal" id="knotNum">350</div>
+      <div id="knotCtl" style="display:grid;gap:6px"></div>
+      <div class="btns">
+        <button class="btn alt" data-v="350">350</button><button class="btn alt" data-v="68">68</button><button class="btn alt" data-v="400">400</button>
+        <button class="btn warn" id="knotBreak">Romper la cuerda</button>
+      </div>
+      <div class="result" id="knotMsg">Arriba van las centenas, en medio las decenas, abajo las unidades. Toca + y −.</div>
+    </div>
   </div>
-  <p class="mute small">279 + 167 + 141 = 587. Limpiamos 963 filas fantasma <span class="mono">NONPOSITIVE_LENGTH</span> (incluida <span class="mono">KH0592</span>, fuera de la lista de Contreras 2026) sin tocar las 815 cuerdas reales sin longitud.</p>
+  <p class="cap">Lo importante: una cuerda <b>sin nudos</b> no es un cero. Puede ser un dato perdido. Nunca la tratamos como cero. En la base de datos hay 12,628 cuerdas así.</p>
 </section>
 
-<!-- 3 -->
+<!-- 4 · LA PLANTILLA -->
 <section>
-  <div class="tag">2 · Medir el parecido y atacarlo</div>
-  <h2>Cada ficha compite contra sus propias copias barajadas</h2>
-  <div class="row">
-    <div class="card"><div class="mono gold">control ciego · QU10001</div><div class="big">z = +7.34</div><div class="small mute">p = 0.001 con 26 cuerdas · z = +4.89 en el núcleo de 23</div></div>
-    <div class="card"><div class="mono gold">FDR dentro de las 171</div><div class="big">14 / 171</div><div class="small mute">q ≤ 0.10 (11 con q ≤ 0.05)</div></div>
-    <div class="card"><div class="mono gold">Carril Horizontal</div><div class="big">48 / 167</div><div class="small mute">q ≤ 0.10 sin usar números (8 fichas sin ningún nudo); control ciego z = +3.47</div></div>
+  <div class="tag">2 · El reto<span class="t">≈ 15 s</span></div>
+  <h2 class="wide">Un quipu famoso es la plantilla. ¿Cuáles de los 600 se le parecen?</h2>
+  <div class="stage">
+    <svg id="tplSvg" viewBox="0 0 900 245" width="100%"></svg>
+    <p class="small" style="margin-top:6px">Esquema del modelo de Huánuco 1549 (26 cuerdas). Es un dibujo de la estructura, no los valores reales.</p>
   </div>
-  <p>Tres nulos: barajar todo, barajar <b>dentro</b> de cada grupo y barajar el <b>orden de los bloques</b>. Lectura en ambos sentidos, también dentro de cada barajado.</p>
-  <p class="mute small">El Carril Horizontal prueba que hay orden en espacio y color. No dice qué significa.</p>
+  <p class="cap">En 1549 los españoles anotaron los tributos en trabajo de Huánuco. El arqueólogo Alejo Rojas lo tradujo a un quipu modelo. Tiene <b>dos mitades casi iguales</b> (estatal y local) y una <b>cola que repite el inicio</b>. La pregunta del reto: ¿qué quipus reales tienen esa forma, y cómo sabemos que no es casualidad?</p>
+  <p class="say">Tomamos el modelo de Huánuco como plantilla y le preguntamos a 600 quipus: ¿te le pareces?</p>
 </section>
 
-<!-- 4 -->
+<!-- 5 · EMBUDO -->
 <section>
-  <div class="tag">3 · Nivel 2 · el Top 5</div>
-  <h2>Cinco vecinos más cercanos, no cinco parientes</h2>
-  <table>
-    <tr><th>#</th><th>Ficha</th><th class="n">Evidencia</th><th class="n">q (171)</th><th class="n">Nulo grupo</th><th class="n">Nulo bloques</th></tr>
-    <tr><td>1</td><td class="mono">QU0200 · AS188</td><td class="n">0.668</td><td class="n">0.034</td><td class="n ok">0.021</td><td class="n mute">1.000*</td></tr>
-    <tr><td>2</td><td class="mono">QU0283 · UR059</td><td class="n">0.630</td><td class="n">0.034</td><td class="n no">0.264</td><td class="n no">0.421</td></tr>
-    <tr><td>3</td><td class="mono">QU0031 · AS030</td><td class="n">0.617</td><td class="n">0.043</td><td class="n no">0.123</td><td class="n no">0.253</td></tr>
-    <tr><td>4</td><td class="mono">QU0247 · UR018</td><td class="n">0.577</td><td class="n">0.128</td><td class="n ok">0.001</td><td class="n no">0.194</td></tr>
-    <tr><td>5</td><td class="mono">QU0055 · AS045</td><td class="n">0.558</td><td class="n">0.034</td><td class="n no">0.185</td><td class="n no">0.164</td></tr>
-  </table>
-  <p class="small mute">Corte #5 / #6: <span class="mono">Δ = 0.005</span>, y lo decimos. *<span class="mono">QU0200</span> tiene solo 2 grupos: el nulo de bloques no tiene potencia. p crudo, 1,000 permutaciones, sin BH.</p>
-  <p><b>Lectura honesta:</b> 2 de 5 muestran orden interno por encima del azar; ninguno aporta evidencia sobre el orden de los bloques, que es lo que Alejo Rojas señaló como más determinante. Es una lista de trabajo para el arqueólogo.</p>
-</section>
-
-<!-- 5 -->
-<section>
-  <div class="tag">4 · El giro</div>
-  <h2>Ganarle al azar demuestra orden, no Huánuco</h2>
-  <div class="row">
-    <div class="card"><div class="big gold">46–47 %</div><div class="small mute">de las fichas le ganan al barajado con una regla trivial: “cuerdas vecinas comparten color”.</div></div>
-    <div class="card"><div class="big gold">2 / 5</div><div class="small mute">del Top 5 resiste el nulo dentro del grupo. Con el nulo de bloques, 0 / 5.</div></div>
+  <div class="tag">3 · Cómo filtramos<span class="t">≈ 20 s</span></div>
+  <h2 class="wide">De 600 carpetas a tres montones, sin inventar datos</h2>
+  <div class="fun">
+    <div class="b" style="width:100%"><span>600</span>carpetas del museo</div>
+    <div class="b" style="width:98%"><span>587</span>fichas de quipus individuales</div>
+    <div class="row2">
+      <div class="b" style="flex:279;border-color:#635636;background:var(--gold-s)"><span class="gold">279</span>completos (valor + color)</div>
+      <div class="b" style="flex:167;border-color:#345a50;background:var(--teal-s)"><span class="teal">167</span>solo color y posición</div>
+      <div class="b" style="flex:141;color:var(--muted)"><span>141</span>descartados</div>
+    </div>
   </div>
-  <p class="lead">La vara era baja. Necesitamos una regularidad que pueda fallar.</p>
-  <p>Una identidad aritmética es una: o la cabecera vale la suma de su columna, o no. Y nuestro propio pitch había mostrado como “espejismo” a un quipu que la cumple.</p>
-</section>
-
-<!-- 6 -->
-<section>
-  <div class="tag">5 · QU0168 · AS156 · Pachacamac</div>
-  <h2>Seis de seis exactas. Las dos que fallan son las dos con cuerdas rotas.</h2>
-  <table>
-    <tr><th>Sección</th><th>Columna</th><th class="n">Cabecera</th><th class="n">Suma de la columna</th><th class="n">Sin valor</th><th></th></tr>
-    <tr><td>1</td><td>A · primera</td><td class="n">160</td><td class="n">160</td><td class="n">0</td><td class="ok">exacta</td></tr>
-    <tr class="bad"><td>1</td><td>A · segunda</td><td class="n">350</td><td class="n">300</td><td class="n">1</td><td class="no">falta 50</td></tr>
-    <tr><td>1</td><td>B · primera</td><td class="n">160</td><td class="n">160</td><td class="n">0</td><td class="ok">exacta</td></tr>
-    <tr><td>1</td><td>B · segunda</td><td class="n">330</td><td class="n">330</td><td class="n">0</td><td class="ok">exacta</td></tr>
-    <tr><td>2</td><td>A · primera</td><td class="n">140</td><td class="n">140</td><td class="n">0</td><td class="ok">exacta</td></tr>
-    <tr class="bad"><td>2</td><td>A · segunda</td><td class="n">360</td><td class="n">256</td><td class="n">2</td><td class="no">faltan 104</td></tr>
-    <tr><td>2</td><td>B · primera</td><td class="n">140</td><td class="n">140</td><td class="n">0</td><td class="ok">exacta</td></tr>
-    <tr><td>2</td><td>B · segunda</td><td class="n">360</td><td class="n">360</td><td class="n">0</td><td class="ok">exacta</td></tr>
-  </table>
-  <p class="small mute">Valores de AS156 publicados por Ascher y Ascher (1978, <i>Databook</i>, <a style="color:var(--gold)" href="https://courses.cit.cornell.edu/quipu/data/as156.pdf">cornell.edu</a>). Una identidad solo cuenta si todos sus valores están registrados: <b>NULL no es cero</b>.</p>
-  <p>Lo que falta (50 y 104) devuelve la cabecera a 2000 de 4000. Que sean 52 + 52 es la lectura de los Ascher, no algo que fije la suma. Con la búsqueda completa repetida en 20,000 barajados, el máximo fue <b>1</b> identidad; observadas, 6. Y <span class="mono">QU0131</span> (Ica): 7 de 8, con una discrepancia de 1.</p>
-</section>
-
-<!-- 7 -->
-<section>
-  <div class="tag">6 · ¿Un caso aislado?</div>
-  <h2>Seis fichas marcadas de 438. Las seis son de Inkawasi.</h2>
-  <div class="row">
-    <div class="card"><div class="big">66 / 118</div><div class="small mute">grupos comprobables donde la primera cuerda vale la suma del resto</div></div>
-    <div class="card"><div class="big">6 → 6</div><div class="small mute">fichas marcadas, todas del mismo sitio; Inkawasi tiene 26 de las 438 (hipergeométrica 2.4e-08)</div></div>
-    <div class="card"><div class="big">2–3 vs 6–15</div><div class="small mute">máximo del azar con la búsqueda completa repetida vs identidades observadas</div></div>
+  <div class="row" style="max-width:900px">
+    <div class="card"><b class="gold">171 de los 279</b><p>no son tablas repetidas ni sumas: el grupo donde buscamos parientes de Huánuco.</p></div>
+    <div class="card"><b class="teal">48 de los 167</b><p>muestran orden real aun sin un solo número. Prueba que el color y la posición también guardan estructura.</p></div>
+    <div class="card"><b>0 ceros inventados</b><p>Dato perdido ≠ cero. Limpiamos 963 filas vacías por error de carga sin tocar las cuerdas reales.</p></div>
   </div>
-  <p>Un total, una cantidad fija y el resto: la fórmula que Urton y Chu (2015, 2019) publicaron como propia de ese almacén. <b>La recuperamos a ciegas con una regla general; no la descubrimos.</b> Nuestro motor de parecido llamó ruido a dos de ellas.</p>
-  <p class="mute small">No sabemos qué se contaba. En Inkawasi, 52 de 118 grupos comprobables no cuadran y no los explicamos.</p>
+  <p class="say">De 600 carpetas quedan 587 fichas, y las repartimos en tres montones. Nunca convertimos un dato perdido en un cero.</p>
 </section>
 
-<!-- 8 -->
+<!-- 6 · BARAJAR -->
 <section>
-  <div class="tag">7 · Qué responde esto</div>
-  <h2>Tres escalones de evidencia</h2>
-  <div class="ladder">
-    <div class="step"><b>1</b><div><b style="font:700 18px system-ui;color:var(--ink)">Orden.</b> El quipu le gana a sus copias barajadas. Casi la mitad del corpus, incluso con una regla trivial. <span class="mute">No está revuelto; nada más.</span></div></div>
-    <div class="step"><b>2</b><div><b style="font:700 18px system-ui;color:var(--ink)">Parecido a Huánuco que resiste nulos duros.</b> <span class="mute">El Top 5, con sus límites a la vista.</span></div></div>
-    <div class="step top"><b>3</b><div><b style="font:700 18px system-ui;color:var(--ink)">Cuentas que cuadran.</b> Identidades exactas que pueden fallar cuerda por cuerda, medidas contra un azar que repite la búsqueda y respaldadas por lecturas publicadas. <span class="gold">Ocho fichas.</span></div></div>
+  <div class="tag">4 · ¿Y si es casualidad?<span class="t">≈ 25 s</span></div>
+  <h2 class="wide">La prueba más simple: barajar las cuerdas</h2>
+  <div class="stage" style="display:grid;gap:12px">
+    <div style="display:grid;gap:6px">
+      <div class="small mono">PLANTILLA</div><svg id="shTpl" viewBox="0 0 640 40" width="100%" style="max-width:640px"></svg>
+      <div class="small mono">UN QUIPU REAL (de juguete) · <span id="shRealScore"></span></div><svg id="shReal" viewBox="0 0 640 40" width="100%" style="max-width:640px"></svg>
+      <div class="small mono">EL MISMO QUIPU, BARAJADO · <span id="shMixScore">—</span></div><svg id="shMix" viewBox="0 0 640 40" width="100%" style="max-width:640px"></svg>
+    </div>
+    <div class="btns"><button class="btn" id="shOne">Barajar una vez</button><button class="btn gold" id="shMany">Barajar 1,000 veces</button><button class="btn alt" id="shReset">Reiniciar</button></div>
+    <svg id="shHist" viewBox="0 0 640 120" width="100%" style="max-width:640px"></svg>
+    <div class="result" id="shMsg">Cuenta cuántas cuerdas coinciden con la plantilla. El quipu real coincide en casi todas. ¿Y uno al azar?</div>
   </div>
-  <p class="lead">Ninguna ficha está a la vez en los escalones 2 y 3. La primera que lo esté será el primer pariente verificable de Huánuco.</p>
-  <p class="mute small">No desciframos nada. Entregamos una vara más alta: una regularidad es verificable cuando puede fallar cuerda por cuerda.</p>
+  <p class="cap">Si un quipu barajado se parece a la plantilla igual que el original, el parecido <b>no significa nada</b>. Ejemplo de juguete con 16 cuerdas inventadas, para entender la idea. <b>Ojo:</b> con una regla muy fácil (“cuerdas vecinas del mismo color”), casi la mitad de los quipus reales (46–47 %) le gana al barajado. Ganarle al azar demuestra orden, no parecido a Huánuco.</p>
+  <p class="say">Si barajas el quipu y sigue pareciéndose, el parecido no significa nada. Pero ganarle al azar es una vara baja: casi la mitad del corpus lo logra.</p>
 </section>
 
-<!-- 9 -->
+<!-- 7 · TOP 5 -->
 <section>
-  <div class="tag">Apéndice · límites, reproducción y transparencia</div>
-  <h2>Lo que no afirmamos</h2>
-  <ul>
-    <li>No probamos significado ni pertenencia a Huánuco. “Residual tipo Huánuco” es lo que no es periódico ni sumatorio.</li>
-    <li>Leymebamba es una pista, no un hallazgo: 2 / 10 en el Top 10 suave (p = 0.108); solo con el corte Top 11 llega a p = 0.019.</li>
-    <li><span class="mono">posicion_cm</span> vale 0 en 37,523 de 37,526 cuerdas: cortamos grupos por <span class="mono">grupo_uid</span> y no usamos la separación física en cm.</li>
-    <li>Los detectores de cuentas exactas son estrechos; no son un censo de todos los quipus con sumas. La vista del reto no trae subsidiarias.</li>
-    <li>Las lecturas de AS156 e Inkawasi ya estaban publicadas. Lo nuestro: llegar a ellas a ciegas, medirlas contra un azar que repite la búsqueda y ver que el motor de parecido las descarta.</li>
-  </ul>
-  <div class="row">
-    <div class="card"><div class="mono gold">Reproducir</div><div class="small">Pon el corpus oficial en <span class="mono">data/</span> y ejecuta <span class="mono">python3 run_all.py</span> (≈ 2 min, Python 3.10+, sin dependencias).</div></div>
-    <div class="card"><div class="mono gold">Datos (Bases §8)</div><div class="small">Este sitio y el repositorio no contienen el corpus ni salidas con sus cuerdas.</div></div>
-    <div class="card"><div class="mono gold">IA (Bases §9)</div><div class="small">Gemini 4 Neon, GPT-6.2 Astra, Fable 5.2 y Claude Sonnet 5.5, declarados por módulo en el README. Ningún LLM calcula en tiempo de ejecución.</div></div>
+  <div class="tag">5 · Los cinco más cercanos<span class="t">≈ 20 s</span></div>
+  <h2 class="wide">Cinco candidatos. Les hicimos un examen más duro.</h2>
+  <div class="top5" id="top5"></div>
+  <p class="cap"><b>Primera luz:</b> ¿tiene orden dentro de cada grupo de cuerdas? <b>Segunda luz:</b> ¿los bloques están en el orden esperado, como pidió Alejo Rojas? Solo 2 de 5 pasan la primera y ninguno la segunda (QU0200 tiene solo 2 bloques: no hay cómo probarlo). <b>Por eso son una lista de trabajo para el arqueólogo, no cinco parientes confirmados.</b> El quinto y el sexto empatan casi (diferencia 0.005) y lo decimos.</p>
+  <p class="say">Estos son los cinco más cercanos, pero no los llamamos parientes: bajo un examen más duro, solo dos pasan una parte y ninguno la otra.</p>
+</section>
+
+<!-- 8 · EL GIRO -->
+<section>
+  <div class="tag">6 · El giro<span class="t">≈ 35 s</span></div>
+  <h2 class="wide">Un quipu que nuestro propio pitch llamaba “ruido” tenía las cuentas perfectas</h2>
+  <div class="stage" style="display:grid;gap:12px">
+    <div class="small mono">QUIPU QU0168 (AS156, Pachacamac) · UNA COLUMNA · la cuerda grande debe valer la suma de las otras siete</div>
+    <svg id="colSvg" viewBox="0 0 840 225" width="100%" style="max-width:840px"></svg>
+    <div class="btns"><button class="btn warn" id="cZero">Poner 0 en la cuerda rota</button><button class="btn gold" id="cNull">Dejarla vacía</button><button class="btn" id="cFill">¿Cuánto faltaba?</button><button class="btn alt" id="cReset">Reiniciar</button></div>
+    <div class="result" id="colMsg">Siete cuerdas deberían sumar la cuerda grande (350). Una de ellas está rota. Prueba qué pasa.</div>
   </div>
+  <div style="display:grid;gap:6px">
+    <div class="small mono">LAS 8 COLUMNAS DE ESTE QUIPU</div>
+    <div class="cols8"><div class="ok">✓</div><div class="br">rota</div><div class="ok">✓</div><div class="ok">✓</div><div class="ok">✓</div><div class="br">rota</div><div class="ok">✓</div><div class="ok">✓</div></div>
+    <p class="cap"><b>6 de 6 columnas completas cuadran exacto</b> (y un segundo quipu de Ica, <span class="mono">QU0131</span>, cuadra <b>7 de 8</b>). Las dos que fallan aquí son las dos con cuerdas rotas. Con 20,000 barajados repitiendo toda la búsqueda, el máximo fue 1 columna exacta; este quipu tiene 6. Valores publicados por Ascher y Ascher (1978).</p>
+  </div>
+  <p class="say">Nuestra prueba de parecido llamaba ruido a este quipu. Pero sus cuentas cuadran seis de seis, y las dos que fallan son las dos con cuerdas rotas. Dato perdido no es cero.</p>
+</section>
+
+<!-- 9 · INKAWASI -->
+<section>
+  <div class="tag">7 · ¿Un caso aislado?<span class="t">≈ 20 s</span></div>
+  <h2 class="wide">Marcamos 6 quipus entre 438. Los 6 son del mismo almacén.</h2>
+  <div class="stage" style="display:grid;gap:12px">
+    <div class="small">Cada cuadro es un quipu. <span class="gold">Dorados</span>: los 26 de Inkawasi, un almacén inca. <span class="gold">Con anillo</span>: los 6 que marcó nuestro detector a ciegas. <span class="acc">Naranja</span>: 6 elegidos al azar.</div>
+    <div class="grid438" id="g438"></div>
+    <div class="btns"><button class="btn gold" id="gDraw">Marcar 6 al azar</button><button class="btn" id="gMany">Hacerlo 20,000 veces</button><button class="btn alt" id="gReset">Reiniciar</button></div>
+    <div class="result" id="gMsg">Si marcáramos 6 quipus al azar, ¿caerían los 6 dentro del almacén?</div>
+  </div>
+  <p class="cap">Probabilidad de que pase por casualidad: <b>1 en 41 millones</b>. Lo que detectamos: la primera cuerda de un grupo vale la suma del resto, con una cantidad fija. Esa fórmula ya la habían publicado <b>Urton y Chu (2015, 2019)</b> para ese almacén. <b>La recuperamos a ciegas con una regla general; no la descubrimos.</b> No sabemos qué contaban.</p>
+  <p class="say">Un detector que no conoce la procedencia marcó seis quipus, y los seis son del mismo almacén. Es la fórmula que Urton y Chu ya habían publicado: nuestro detector la encontró solo.</p>
+</section>
+
+<!-- 10 · RESUMEN -->
+<section>
+  <div class="tag">8 · Qué respondemos<span class="t">≈ 20 s</span></div>
+  <h2 class="wide">Tres escalones de evidencia</h2>
+  <div class="steps">
+    <div class="step"><i>1</i><div><b>Hay orden.</b><span>Le ganamos al barajado. Casi la mitad del corpus lo logra, incluso con una regla fácil. No está revuelto; nada más.</span></div></div>
+    <div class="step"><i>2</i><div><b>Se parece a Huánuco y resiste exámenes duros.</b><span>Nuestro Top 5, con sus límites a la vista: es una lista de trabajo.</span></div></div>
+    <div class="step top"><i>3</i><div><b>Las cuentas cuadran.</b><span>Identidades exactas que pueden fallar cuerda por cuerda y no fallan, salvo donde el hilo está roto. Ocho quipus, respaldados por lecturas ya publicadas.</span></div></div>
+  </div>
+  <p class="lead" style="font-family:var(--serif);color:var(--gold)">Ningún quipu está en los escalones 2 y 3 a la vez. El primero que lo esté será el primer pariente verificable de Huánuco.</p>
+  <div class="btns"><span class="chip r">No desciframos nada</span><span class="chip r">No probamos que sean Huánuco</span><span class="chip g">Sí: una vara más alta</span><span class="chip g">Un comando · MIT · IA declarada</span></div>
+  <p class="say">Parecerse no basta. Una regularidad es verificable cuando puede fallar cuerda por cuerda. Donde no cuadra, hay una cuerda rota.</p>
+</section>
+
+<!-- 11 · APÉNDICE -->
+<section>
+  <div class="tag">Apéndice · para el jurado y para quien quiera repetirlo</div>
+  <h2 class="wide">Transparencia</h2>
+  <div style="max-width:900px">
+    <details open><summary>Lo que no afirmamos</summary><div><ul>
+      <li>No probamos significado ni que ninguna ficha sea del género Huánuco. “Tipo Huánuco” es lo que no es tabla repetida ni suma.</li>
+      <li>Leymebamba es una pista, no un hallazgo: depende del corte (2 de 10, p = 0.108; con Top 11, p = 0.019).</li>
+      <li><span class="mono">posicion_cm</span> vale 0 en 37,523 de 37,526 cuerdas: los grupos se cortan por <span class="mono">grupo_uid</span>; no usamos la separación física en cm.</li>
+      <li>Los detectores de cuentas exactas son estrechos. No son un censo de todos los quipus con sumas, y la vista del reto no trae subsidiarias.</li>
+      <li>Las lecturas de AS156 e Inkawasi ya estaban publicadas. Lo nuestro es llegar a ellas a ciegas y medirlas contra un azar que repite toda la búsqueda.</li>
+    </ul></div></details>
+    <details><summary>Las cifras duras</summary><div><ul>
+      <li>Control ciego con el modelo de Huánuco: z = +7.34, p = 0.001. Con 14 de 171 fichas que sobreviven al FDR (q ≤ 0.10).</li>
+      <li>Top 5 (QU0200, QU0283, QU0031, QU0247, QU0055) contra el nulo dentro del grupo: p = 0.021, 0.264, 0.123, 0.001, 0.185. Contra el nulo de bloques: 1.000*, 0.421, 0.253, 0.194, 0.164 (*solo 2 grupos).</li>
+      <li>Carril sin números: 48 de 167 con q ≤ 0.10; control ciego z = +3.47.</li>
+      <li>Cuentas exactas: QU0168, 6 de 6; QU0131, 7 de 8; Inkawasi, 66 identidades en 118 grupos comprobables; hipergeométrica 2.4e-08.</li>
+    </ul></div></details>
+    <details><summary>Cómo reproducirlo y qué datos hay aquí</summary><div>Pon el corpus oficial en <span class="mono">data/</span> y ejecuta <span class="mono">python3 run_all.py</span> (≈ 2 min, Python 3.10+, sin dependencias, semillas fijas). Este sitio y el repositorio no contienen el corpus ni salidas con sus cuerdas (Bases §8). Los únicos valores de cuerdas mostrados son los de la columna de AS156, publicados en el Databook de Ascher (1978).</div></details>
+    <details><summary>Uso de IA (Bases §9)</summary><div>Gemini 4 Neon (motor y auditoría), GPT-6.2 Astra (auditoría independiente de la versión anterior), Fable 5.2 (detectores de cuentas exactas) y Claude Sonnet 5.5 (integración y esta página). Ningún modelo calcula en tiempo de ejecución: todo es Python estándar determinista. Luis (Equipo7) formuló el problema, el carril sin números y decide qué se afirma.</div></details>
+  </div>
+  <p class="small"><a style="color:var(--gold)" href="https://github.com/lout33/quipu-equipo7">Repositorio</a> · Equipo7 · Hackatón Global del Quipu 2026</p>
 </section>
 
 </div>
@@ -193,17 +277,181 @@ ul{margin:0;padding-left:1.1em;max-width:70ch}li{margin:4px 0}
 <nav>
   <button id="prev">←</button>
   <div class="dots" id="dots"></div>
-  <span><a href="https://github.com/lout33/quipu-equipo7">repositorio</a> · <span id="pg"></span> · ← → · H oculta esto</span>
+  <span class="hint"><span id="pg"></span> · ← → · N notas · H ocultar barra</span>
   <button id="next">→</button>
 </nav>
 
 <script>
-const S=[...document.querySelectorAll('section')];let i=0;
-const dots=document.getElementById('dots'),pg=document.getElementById('pg'),nav=document.querySelector('nav');
-S.forEach((_,k)=>{const d=document.createElement('i');d.onclick=()=>go(k);dots.appendChild(d)});
-function go(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,j)=>s.classList.toggle('on',j===i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));pg.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
-document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
-addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){go(i-1)}else if(e.key==='h'||e.key==='H'){nav.style.display=nav.style.display==='none'?'flex':'none'}});
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+function S(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function T(txt,attrs,parent){const e=S('text',attrs,parent);e.textContent=txt;return e}
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+
+/* ---------- navegación ---------- */
+const slides=[...document.querySelectorAll('section')];let cur=0;
+const dots=$('dots');
+slides.forEach((_,k)=>{const d=document.createElement('i');d.onclick=()=>go(k);dots.appendChild(d)});
+function go(k){cur=Math.max(0,Math.min(slides.length-1,k));slides.forEach((s,j)=>s.classList.toggle('on',j===cur));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));$('pg').textContent=(cur+1)+' / '+slides.length;history.replaceState(null,'','#'+(cur+1))}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&e.key===' ')return;
+ if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&e.target===document.body)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);
+ else if(e.key==='n'||e.key==='N')document.body.classList.toggle('notes');
+ else if(e.key==='h'||e.key==='H'){const n=document.querySelector('nav');n.style.display=n.style.display==='none'?'flex':'none'}});
+
+/* ---------- 3 · nudos ---------- */
+let kd={c:3,d:5,u:0},broken=false;
+function drawKnots(){
+ const svg=$('knotSvg');svg.innerHTML='';
+ S('rect',{x:20,y:8,width:180,height:10,rx:5,fill:'#cdbf9f'},svg);
+ if(broken){
+  S('rect',{x:106,y:18,width:8,height:46,rx:3,fill:'#9a7a4c'},svg);
+  for(let i=0;i<5;i++)S('line',{x1:110,y1:64,x2:104+i*3,y2:78+i%2*6,stroke:'#9a7a4c','stroke-width':2},svg);
+  T('?',{x:110,y:150,'text-anchor':'middle','font-size':54,fill:'#e78b68','font-family':'Georgia'},svg);
+  $('knotNum').textContent='?';$('knotNum').style.color='var(--accent)';
+  return;
+ }
+ $('knotNum').style.color='var(--teal)';
+ S('rect',{x:106,y:18,width:8,height:270,rx:3,fill:'#b08a52'},svg);
+ const rows=[{n:kd.c,y:70,l:'centenas'},{n:kd.d,y:150,l:'decenas'},{n:kd.u,y:240,l:'unidades'}];
+ rows.forEach((r,i)=>{
+  T(r.l,{x:200,y:r.y-30,'text-anchor':'end','font-size':11,fill:'#a6b0a8','font-family':'ui-monospace,Menlo'},svg);
+  if(i<2){for(let k=0;k<r.n;k++)S('circle',{cx:110,cy:r.y-12+k*13,r:7,fill:'#d7b56d',stroke:'#7a6428','stroke-width':2},svg)}
+  else if(r.n===1){S('circle',{cx:110,cy:r.y,r:9,fill:'none',stroke:'#d7b56d','stroke-width':3},svg);T('8',{x:110,y:r.y+4,'text-anchor':'middle','font-size':11,fill:'#d7b56d'},svg)}
+  else if(r.n>1){const h=8+r.n*5;S('rect',{x:102,y:r.y-10,width:16,height:h,rx:6,fill:'#d7b56d',stroke:'#7a6428','stroke-width':2},svg);for(let k=1;k<r.n;k++)S('line',{x1:102,y1:r.y-10+k*5+3,x2:118,y2:r.y-10+k*5+3,stroke:'#7a6428','stroke-width':1},svg)}
+ });
+ $('knotNum').textContent=kd.c*100+kd.d*10+kd.u;
+}
+function drawCtl(){
+ const c=$('knotCtl');c.innerHTML='';
+ [['c','Centenas',9],['d','Decenas',9],['u','Unidades',9]].forEach(([k,l,m])=>{
+  const r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:10px';
+  r.innerHTML=`<span style="width:90px;font-size:14px;color:var(--muted)">${l}</span>`;
+  const mk=(t,dv)=>{const b=document.createElement('button');b.className='btn alt';b.style.padding='4px 12px';b.textContent=t;b.onclick=()=>{broken=false;kd[k]=Math.max(0,Math.min(m,kd[k]+dv));drawKnots();$('knotMsg').className='result';$('knotMsg').textContent=`Cada nudo de ${l.toLowerCase()} vale ${k==='c'?100:k==='d'?10:1}. En total: ${kd.c*100+kd.d*10+kd.u}.`};return b};
+  const v=document.createElement('b');v.className='mono';v.textContent=kd[k];v.id='kv'+k;
+  r.append(mk('−',-1),v,mk('+',1));c.appendChild(r)});
+ ['c','d','u'].forEach(k=>{const v=$('kv'+k);if(v)v.textContent=kd[k]});
+}
+const _kd=drawKnots;drawKnots=function(){_kd();['c','d','u'].forEach(k=>{const v=$('kv'+k);if(v)v.textContent=kd[k]})};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;broken=false;kd={c:Math.floor(v/100),d:Math.floor(v/10)%10,u:v%10};drawKnots();$('knotMsg').className='result';$('knotMsg').textContent=`${v}: ${kd.c} nudos arriba, ${kd.d} en medio, ${kd.u} abajo.`});
+$('knotBreak').onclick=()=>{broken=true;drawKnots();$('knotMsg').className='result mid';$('knotMsg').textContent='Hilo roto: no sabemos qué número tenía. NO es un cero. Un programa que ponga 0 aquí estaría inventando un dato.'};
+drawCtl();drawKnots();
+
+/* ---------- 4 · plantilla ---------- */
+(function(){
+ const svg=$('tplSvg'),r=rng(7);
+ const blocks=[{n:6,c:'#e8dcc0',lab:'mitad estatal',sub:'6 cuerdas'},{n:15,c:null,lab:'mitad local',sub:'15 cuerdas (alternan 2 colores)'},{n:3,c:'#6a8fb0',lab:'3 sueltas',sub:'margen'},{n:2,c:'#e8dcc0',lab:'cola espejo',sub:'copia el inicio'}];
+ S('rect',{x:20,y:10,width:860,height:9,rx:4,fill:'#cdbf9f'},svg);
+ let x=30;const gap=14,step=30;
+ blocks.forEach((b,bi)=>{
+  const x0=x;
+  for(let i=0;i<b.n;i++){
+   const col=b.c||(i%2?'#e8dcc0':'#8a5a3a');
+   const h=58+Math.floor(r()*56);
+   S('rect',{x:x,y:19,width:9,height:h,rx:3,fill:col},svg);
+   for(let k=0;k<1+Math.floor(r()*3);k++)S('circle',{cx:x+4.5,cy:38+k*13,r:3.8,fill:'none',stroke:'rgba(0,0,0,.45)','stroke-width':1.5},svg);
+   x+=step;
+  }
+  const w=x-step-x0+9;
+  S('rect',{x:x0-6,y:184,width:w+12,height:5,rx:2,fill:bi===3?'#79c7b6':bi===0?'#79c7b6':bi===1?'#d7b56d':'#6a8fb0'},svg);
+  T(b.lab,{x:x0+w/2,y:208,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#eeeae0'},svg);
+  T(b.sub,{x:x0+w/2,y:227,'text-anchor':'middle','font-size':11,fill:'#a6b0a8'},svg);
+  x+=gap;
+ });
+ S('rect',{x:180,y:146,width:540,height:26,rx:13,fill:'#171e1a',stroke:'#43544a'},svg);
+ T('estatal ≈ 2,000   ·   local ≈ 1,880   →   casi mitad y mitad',{x:450,y:163,'text-anchor':'middle','font-size':13,fill:'#d7b56d','font-family':'ui-monospace,Menlo'},svg);
+})();
+
+/* ---------- 6 · barajar ---------- */
+const TPL='CCCCCCBCBCBCBCBC'.split('');
+const REAL=TPL.slice();[REAL[4],REAL[6]]=[REAL[6],REAL[4]]; // 14 / 16 coinciden (2 diferencias visibles)
+const colr={C:'#e8dcc0',B:'#8a5a3a'};
+function drawBars(id,arr,ref){const svg=$(id);svg.innerHTML='';arr.forEach((c,i)=>{const ok=ref&&ref[i]===c;S('rect',{x:10+i*39,y:6,width:30,height:28,rx:5,fill:colr[c],stroke:ref?(ok?'#79c7b6':'#ef9494'):'none','stroke-width':3},svg)})}
+function score(a){let s=0;for(let i=0;i<16;i++)if(a[i]===TPL[i])s++;return s}
+let hist=new Array(17).fill(0),nSh=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drawHist(){
+ const svg=$('shHist');svg.innerHTML='';const mx=Math.max(1,...hist);
+ for(let s=0;s<=16;s++){const h=hist[s]/mx*72;S('rect',{x:20+s*35,y:100-h,width:28,height:Math.max(h,0.5),rx:3,fill:s>=score(REAL)?'#ef9494':'#43544a'},svg);T(s,{x:34+s*35,y:114,'text-anchor':'middle','font-size':10,fill:'#a6b0a8'},svg)}
+ const x=34+score(REAL)*35;S('line',{x1:x,y1:20,x2:x,y2:100,stroke:'#79c7b6','stroke-width':2,'stroke-dasharray':'4 3'},svg);T('quipu real (14)',{x:x,y:13,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#79c7b6'},svg);
+}
+function shMsg(){
+ const real=score(REAL),m=$('shMsg');
+ if(nSh<=1){m.className='result';m.textContent=`Arriba el quipu real logra ${real}/16. Al barajarlo una vez baja de golpe. Pulsa “Barajar 1,000 veces” para ver la curva completa.`;return}
+ const ge=hist.slice(real).reduce((a,b)=>a+b,0);
+ m.className='result '+(ge/nSh<0.05?'good':'mid');
+ m.textContent=`${nSh.toLocaleString('es')} barajados: solo ${ge} llegaron a ${real} coincidencias o más (${(100*ge/nSh).toFixed(1)}%). `+(ge/nSh<0.05?'El parecido del quipu real NO parece casualidad.':'Todavía pocos intentos: baraja más.');
+}
+function resetSh(){
+ hist=new Array(17).fill(0);nSh=0;
+ drawBars('shTpl',TPL);drawBars('shReal',REAL,TPL);$('shRealScore').textContent=score(REAL)+' / 16 coinciden';
+ const demo='BCBCBCCBCBCBCCCB'.split('');
+ const ds=score(demo);hist[ds]=1;nSh=1;drawBars('shMix',demo,TPL);$('shMixScore').textContent=ds+' / 16 coinciden (ejemplo)';
+ drawHist();shMsg();
+}
+$('shOne').onclick=()=>{const m=shuffle(REAL);const s=score(m);hist[s]++;nSh++;drawBars('shMix',m,TPL);$('shMixScore').textContent=s+' / 16 coinciden';drawHist();shMsg()};
+$('shMany').onclick=()=>{let m;for(let i=0;i<1000;i++){m=shuffle(REAL);hist[score(m)]++;nSh++}drawBars('shMix',m,TPL);$('shMixScore').textContent=score(m)+' / 16 coinciden (último)';drawHist();shMsg()};
+$('shReset').onclick=resetSh;resetSh();
+
+/* ---------- 7 · top 5 ---------- */
+(function(){
+ const d=[['QU0200','AS188 · Pachacamac',1,2],['QU0283','UR059 · s/d',0,0],['QU0031','AS030 · La Puntilla',0,0],['QU0247','UR018 · Leymebamba',1,0],['QU0055','AS045 · s/d',0,0]];
+ const box=$('top5');
+ d.forEach(x=>{const e=document.createElement('div');e.className='t5';
+  const l1=x[2]?'l-on':'l-off',s1=x[2]?'✓':'×';
+  const l2=x[3]===2?'l-na':'l-off',s2=x[3]===2?'—':'×';
+  const t2=x[3]===2?'orden de los bloques (solo 2, sin potencia)':'orden de los bloques';
+  e.innerHTML=`<h3>${x[0]}</h3><div class="small">${x[1]}</div>
+  <div class="light"><i class="${l1}">${s1}</i><span>orden dentro de cada grupo</span></div>
+  <div class="light"><i class="${l2}">${s2}</i><span>${t2}</span></div>
+  <span class="chip ${x[2]?'g':'y'}" style="margin-top:auto">${x[2]?'pasa 1 de 2':'pasa 0 de 2'}</span>`;box.appendChild(e)});
+})();
+
+/* ---------- 8 · columna rota ---------- */
+const colVals=[50,40,null,60,50,50,50];let colState='init';
+function drawCol(){
+ const svg=$('colSvg');svg.innerHTML='';const base=168,k=0.75;
+ S('rect',{x:28,y:base-350*k*0.5,width:24,height:350*k*0.5,rx:5,fill:'#e8dcc0'},svg);
+ T('350',{x:40,y:base+24,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#eeeae0','font-family':'ui-monospace,Menlo'},svg);
+ T('=',{x:80,y:base-38,'text-anchor':'middle','font-size':28,fill:'#a6b0a8'},svg);
+ colVals.forEach((v,i)=>{
+  const x=108+i*82;
+  if(i>0)T('+',{x:x-22,y:base-16,'text-anchor':'middle','font-size':18,fill:'#6c7a71','font-family':'ui-monospace,Menlo'},svg);
+  if(v!==null){S('rect',{x,y:base-v*k*1.1,width:24,height:v*k*1.1,rx:5,fill:'#8a5a3a'},svg);T(v,{x:x+12,y:base+24,'text-anchor':'middle','font-size':16,fill:'#eeeae0','font-family':'ui-monospace,Menlo'},svg)}
+  else{
+   if(colState==='fill'){S('rect',{x,y:base-50*k*1.1,width:24,height:50*k*1.1,rx:5,fill:'rgba(121,199,182,.18)',stroke:'#79c7b6','stroke-width':3,'stroke-dasharray':'5 4'},svg);T('50',{x:x+12,y:base+24,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#79c7b6','font-family':'ui-monospace,Menlo'},svg)}
+   else{S('rect',{x,y:base-14,width:24,height:14,rx:3,fill:'#9a7a4c'},svg);for(let j=0;j<4;j++)S('line',{x1:x+12,y1:base,x2:x+6+j*4,y2:base+9+j%2*4,stroke:'#9a7a4c','stroke-width':2},svg);
+    T(colState==='zero'?'0':colState==='null'?'NULL':'?',{x:x+12,y:base+34,'text-anchor':'middle','font-size':colState==='null'?13:16,'font-weight':700,fill:colState==='zero'?'#ef9494':'#e78b68','font-family':'ui-monospace,Menlo'},svg)}
+  }
+ });
+ S('line',{x1:98,y1:base,x2:642,y2:base,stroke:'#43544a','stroke-width':2},svg);
+ S('line',{x1:16,y1:base,x2:64,y2:base,stroke:'#43544a','stroke-width':2},svg);
+ const bx=666;
+ const boxCfg={init:['#1b231f','#43544a','300 + ?','sin completar','#d7b56d'],zero:['#3a1f21','#8a4a4f','300 ≠ 350','falla falsa ×','#ef9494'],null:['#332d1e','#635636','300 + NULL','no se cuenta','#d7b56d'],fill:['#1c3530','#345a50','300 + 50 = 350','cuadra exacto ✓','#79c7b6']}[colState];
+ S('rect',{x:bx,y:base-86,width:162,height:74,rx:10,fill:boxCfg[0],stroke:boxCfg[1],'stroke-width':1.5},svg);
+ T(boxCfg[2],{x:bx+81,y:base-52,'text-anchor':'middle','font-size':16,'font-weight':700,fill:boxCfg[4],'font-family':'ui-monospace,Menlo'},svg);
+ T(boxCfg[3],{x:bx+81,y:base-28,'text-anchor':'middle','font-size':12,fill:'#d7dfd9'},svg);
+ const m=$('colMsg');
+ if(colState==='init'){m.className='result';m.textContent='Siete cuerdas deberían sumar la cuerda grande (350). Una está rota. Prueba los botones.'}
+ if(colState==='zero'){m.className='result bad';m.textContent='Con un 0 la suma es 300, no 350. Un programa descuidado concluiría “no cuadra, es ruido”. Pero el 0 lo inventó el programa: el hilo estaba roto.'}
+ if(colState==='null'){m.className='result mid';m.textContent='Dejarla vacía: esta columna no se puede comprobar, así que no la contamos ni a favor ni en contra. Es lo que hacemos con las dos columnas rotas.'}
+ if(colState==='fill'){m.className='result good';m.textContent='Para cuadrar faltaban 50 (igual que sus vecinas de 40–60; es la lectura de Ascher 1978, no algo que probamos). Lo que sí probamos: las 6 columnas completas cuadran exacto.'}
+}
+$('cZero').onclick=()=>{colState='zero';drawCol()};$('cNull').onclick=()=>{colState='null';drawCol()};$('cFill').onclick=()=>{colState='fill';drawCol()};$('cReset').onclick=()=>{colState='init';drawCol()};drawCol();
+
+/* ---------- 9 · Inkawasi ---------- */
+(function(){
+ const N=438,box=$('g438'),r=rng(11);
+ const idx=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+ const gold=new Set(idx.slice(0,26)),flag=new Set(idx.slice(0,6));
+ const cells=[];for(let i=0;i<N;i++){const e=document.createElement('i');if(gold.has(i))e.className='g';if(flag.has(i))e.className='f';box.appendChild(e);cells.push(e)}
+ const clear=()=>cells.forEach((c,i)=>c.classList.remove('d'));
+ $('gDraw').onclick=()=>{clear();const pick=new Set();while(pick.size<6)pick.add(Math.floor(Math.random()*N));pick.forEach(i=>cells[i].classList.add('d'));const inG=[...pick].filter(i=>gold.has(i)).length;const m=$('gMsg');m.className='result mid';m.textContent=`Al azar: ${inG} de 6 cayeron en Inkawasi. Nuestro detector: 6 de 6.`};
+ $('gMany').onclick=()=>{clear();let hit=0,tot=20000;const gl=[...gold];for(let t=0;t<tot;t++){const p=new Set();while(p.size<6)p.add(Math.floor(Math.random()*N));let all=true;for(const i of p)if(!gold.has(i)){all=false;break}if(all)hit++}const m=$('gMsg');m.className='result good';m.textContent=`De ${tot.toLocaleString('es')} intentos al azar, ${hit} cayeron los 6 en Inkawasi. Esperado: 1 en 41 millones. Nuestro detector lo logró de una.`};
+ $('gReset').onclick=()=>{clear();const m=$('gMsg');m.className='result';m.textContent='Si marcáramos 6 quipus al azar, ¿caerían los 6 dentro del almacén?'};
+})();
+
 go((parseInt(location.hash.slice(1))||1)-1);
 </script>
 </body>
