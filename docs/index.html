@@ -123,11 +123,6 @@ section.hero > .wrap{position:relative;z-index:1;gap:22px;max-width:1480px}
 #funRules .rule{padding:7px 14px}
 
 /* Slide 5 Top 5 */
-.score-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.score-box{background:var(--well);border:1px solid var(--line2);border-radius:12px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.score-box .lbl{font-size:16px;color:var(--ink-soft);line-height:1.38}
-.score-box .lbl b{display:block;color:var(--ink);font-size:17px;line-height:1.35}
-.score-box .val{font:700 32px/1.1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .top5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .t5{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -140,6 +135,18 @@ section.hero > .wrap{position:relative;z-index:1;gap:22px;max-width:1480px}
 .ico-ok{background:var(--teal-s);border:1.5px solid var(--teal);color:var(--teal)}
 .ico-no{background:var(--red-s);border:1.5px solid var(--red);color:var(--red)}
 .ico-na{background:var(--well);border:1.5px dashed var(--line2);color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ptest{background:var(--well);border:1px solid var(--line2);border-radius:14px;padding:12px 16px 10px;display:flex;flex-direction:column;gap:6px}
+.ptest-h{display:flex;gap:12px;align-items:center}
+.ptest-h i{font:700 15px var(--mono);font-style:normal;width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--muted);color:var(--ink)}
+.ptest-h b{display:block;font:700 21px/1.2 var(--sans);color:var(--ink)}
+.ptest-h span{display:block;font-size:15.5px;line-height:1.35;color:var(--ink-soft)}
+.ptest svg{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.ptest-r{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:17px;color:var(--ink-soft)}
+.ptest-r b{font:700 26px/1.1 var(--mono);white-space:nowrap}
+.ptest-r small{flex-basis:100%;font-size:14px;color:var(--muted);margin-top:-2px}
+.t5{padding:12px 14px;gap:7px}
+.t5 h3{font-size:20px}
 
 /* Slide 6 Columns */
 .cols8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
@@ -304,7 +311,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:3px}
 svg text{user-select:none}
 
 @media(max-width:980px){
-  .split-60,.split-65,.score-strip,.qa-tray,.sim-grid,.steps3{grid-template-columns:1fr}
+  .split-60,.split-65,.pair,.qa-tray,.sim-grid,.steps3{grid-template-columns:1fr}
   .rules4{grid-template-columns:1fr 1fr}
   .st3-arr{display:none}
   .top5{grid-template-columns:repeat(2,1fr)}
@@ -427,23 +434,21 @@ svg text{user-select:none}
 <!-- 5 · TOP 5 BAJO EXÁMENES DUROS -->
 <section>
   <div class="wrap">
-    <h2>Nuestro Top 5 bajo dos pruebas más duras</h2>
-    <div class="score-strip">
-      <div class="score-box">
-        <div class="lbl"><b>Prueba 1 · dentro del grupo</b>Barajar sin mezclar grupos distintos</div>
-        <div class="val teal">2 / 5</div>
+    <h2 style="max-width:none">Nuestro Top 5 bajo dos pruebas duras</h2>
+    <div class="pair">
+      <div class="ptest">
+        <div class="ptest-h"><i>1</i><div><b>Dentro del grupo</b><span>Las cuerdas se revuelven, sin salir de su grupo.</span></div></div>
+        <svg id="pgIn" viewBox="0 0 540 112" width="100%" role="img" aria-label="Un quipu con tres grupos: las cuerdas de cada grupo se revuelven sin salir de su grupo"></svg>
+        <div class="ptest-r"><span>¿Importa el orden de adentro?</span><b class="teal">2 de 5 sí</b></div>
       </div>
-      <div class="score-box">
-        <div class="lbl"><b>Prueba 2 · orden de bloques</b>Cambiar de lugar bloques enteros (poca potencia si hay ≤4)</div>
-        <div class="val red">0 / 5</div>
-      </div>
-      <div class="score-box">
-        <div class="lbl"><b>Diferencia #5 vs #6 (<span class="mono">QU0280</span>)</b>Un quipu de un solo color queda a 0.005</div>
-        <div class="val gold">Δ 0.005</div>
+      <div class="ptest">
+        <div class="ptest-h"><i>2</i><div><b>Orden de bloques</b><span>Cada grupo queda intacto, pero cambia de lugar.</span></div></div>
+        <svg id="pgBl" viewBox="0 0 540 112" width="100%" role="img" aria-label="Un quipu con tres grupos: los grupos enteros cambian de lugar"></svg>
+        <div class="ptest-r"><span>¿Importa el orden de los grupos?</span><b class="red">0 de 5</b><small>prueba débil: con pocos grupos casi no decide</small></div>
       </div>
     </div>
     <div class="top5" id="top5"></div>
-    <p class="cue">Presentamos estos cinco como una <b>lista de trabajo para revisar con un arqueólogo</b>, no como quipus confirmados de Huánuco.</p>
+    <p class="cue" style="max-width:none">Presentamos estos cinco como una <b>lista de trabajo para revisar con un arqueólogo</b>, no como quipus confirmados de Huánuco.</p>
   </div>
 </section>
 
@@ -1147,6 +1152,37 @@ $('shPlay').onclick=()=>{
  step();
 };
 
+/* ---------- 5 · dos pruebas, dibujo antes / después ---------- */
+(function(){
+ const GRP=[{c:'CBCB',col:'#7ad0be'},{c:'CCB',col:'#dfb96a'},{c:'BC',col:'#6f98bc'}];
+ const MUT='#9fb0a5';
+ function quipu(svg,x0,groups){
+  let n=0;groups.forEach(g=>n+=g.c.length);
+  const w=n*18+groups.length*2+(groups.length-1)*14+4;
+  S('rect',{x:x0-6,y:12,width:w,height:9,rx:4.5,fill:'url(#qRope)'},svg);
+  let x=x0;
+  groups.forEach(g=>{
+   const gw=g.c.length*18+2;
+   S('rect',{x:x-5,y:16,width:gw,height:72,rx:9,fill:g.col,'fill-opacity':.1,stroke:g.col,'stroke-width':1.5,'stroke-dasharray':'4 3'},svg);
+   [...g.c].forEach((ch,i)=>drawCord(svg,{x:x+i*18,top:24,w:10,h:56,code:ch==='C'?'W':'AB',val:0}));
+   x+=gw+14;
+  });
+  return w;
+ }
+ function panel(id,before,after,l1,l2){
+  const svg=$(id);
+  quipu(svg,14,before);
+  quipu(svg,324,after);
+  S('path',{d:'M236 50H292',stroke:MUT,'stroke-width':3,'stroke-linecap':'round',fill:'none'},svg);
+  S('path',{d:'M283 42L292 50L283 58',stroke:MUT,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},svg);
+  T(l1,{x:264,y:74,'text-anchor':'middle','font-size':13.5,fill:MUT},svg);
+  T(l2,{x:264,y:90,'text-anchor':'middle','font-size':13.5,fill:MUT},svg);
+  T('antes',{x:110,y:107,'text-anchor':'middle','font-size':13.5,fill:MUT},svg);
+  T('después',{x:420,y:107,'text-anchor':'middle','font-size':13.5,fill:MUT},svg);
+ }
+ panel('pgIn',GRP,[{c:'CCBB',col:'#7ad0be'},{c:'BCC',col:'#dfb96a'},{c:'CB',col:'#6f98bc'}],'revolver','adentro');
+ panel('pgBl',GRP,[GRP[2],GRP[1],GRP[0]],'cambiar','de lugar');
+})();
 /* ---------- 5 · top 5 ---------- */
 (function(){
  const icoOk='<span class="ico ico-ok"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-6.5"/></svg></span>';
