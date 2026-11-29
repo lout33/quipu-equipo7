@@ -158,6 +158,38 @@ section.hero > .wrap{position:relative;z-index:1;gap:24px}
 .qa-tray .qa-body li{margin:5px 0}
 .qa-tray a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 
+/* Slide 9 Simulator */
+.sim-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sim-bar .btn{padding:7px 13px;font-size:14px}
+.sim-bar select{background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:9px;padding:7px 11px;font:600 13.5px var(--mono);max-width:250px}
+.sim-grid{display:grid;grid-template-columns:1.05fr 1.25fr;gap:18px;align-items:stretch}
+.sim-panel{background:var(--well);border:1px solid var(--line2);border-radius:14px;padding:15px 17px;display:flex;flex-direction:column;gap:10px}
+.sim-ed{width:100%;height:175px;resize:none;background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font:500 13px/1.45 var(--mono);font-variant-numeric:tabular-nums}
+.sim-ed:focus{border-color:var(--teal);outline:none}
+.sim-verdict{padding:12px 15px;border-radius:12px;background:var(--surface);border:1.5px solid var(--line2);font-size:16.5px;line-height:1.4;color:var(--ink)}
+.sim-verdict.good{background:var(--teal-s);border-color:var(--teal)}
+.sim-verdict.gold{background:var(--gold-s);border-color:var(--gold)}
+.sim-verdict.bad{background:var(--red-s);border-color:var(--red)}
+.vallas{display:grid;gap:10px}
+.valla{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 15px;display:grid;gap:6px}
+.valla.pass{border-color:#3a6a5e;background:rgba(22,48,43,.55)}
+.valla.part{border-color:#786435;background:rgba(47,40,24,.55)}
+.valla.fail{border-color:#643639;background:rgba(56,28,30,.38)}
+.valla-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.valla-hd b{font-size:16px;color:var(--ink)}
+.vbadge{padding:3px 10px;border-radius:99px;font:700 12px var(--mono);letter-spacing:.03em;white-space:nowrap}
+.vbadge.pass{background:var(--teal-s);color:var(--teal);border:1px solid #3a6a5e}
+.vbadge.part{background:var(--gold-s);color:var(--gold);border:1px solid #786435}
+.vbadge.fail{background:var(--red-s);color:var(--red);border:1px solid #7c4043}
+.valla-txt{font-size:14.5px;color:var(--ink-soft);line-height:1.4}
+.abars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:2px}
+.abar{background:var(--well);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.abar-top{display:flex;justify-content:space-between;font:600 12px var(--mono);color:var(--muted);margin-bottom:4px}
+.abar-top span:last-child{color:var(--ink)}
+.abar-tr{height:5px;border-radius:99px;background:#202b25;overflow:hidden}
+.abar-tr i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.sim-note{font-size:13px;color:var(--muted);line-height:1.4}
+
 /* Bottom Navigation */
 nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 5vw;background:#0a0e0c;border-top:1px solid var(--line);font-size:14px;color:var(--muted);z-index:10}
 nav button{background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:600 14px var(--sans)}
@@ -170,7 +202,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:3px}
 svg text{user-select:none}
 
 @media(max-width:980px){
-  .split-60,.split-65,.score-strip,.qa-tray{grid-template-columns:1fr}
+  .split-60,.split-65,.score-strip,.qa-tray,.sim-grid{grid-template-columns:1fr}
   .top5{grid-template-columns:repeat(2,1fr)}
   .cols8{grid-template-columns:repeat(4,1fr)}
   .step.s2,.step.s3{margin-left:0}
@@ -186,61 +218,61 @@ svg text{user-select:none}
 <section class="on hero">
   <div class="hero-bg"></div>
   <div class="wrap">
-    <div class="meta-pill">Equipo7 · Hackatón Global del Quipu 2026 · Nivel 2 + Nivel 3</div>
+    <div class="meta-pill">Equipo7 · Hackatón Global del Quipu 2026 · Nivel 2 y Nivel 3</div>
     <h1>Parecerse<br>no basta.</h1>
-    <p class="lead">Buscamos quipus parecidos a Huánuco 1549, atacamos nuestro propio resultado y la prueba que resistió es la que puede fallar cuerda por cuerda.</p>
+    <p class="lead">Buscamos quipus parecidos a Huánuco 1549, pusimos a prueba nuestro propio resultado y nos quedamos con un criterio que puede fallar cuerda por cuerda.</p>
     <p class="quote">“Donde no cuadra, hay una cuerda rota.”</p>
-    <p class="cue"><b>Enfoque:</b> auditamos 587 fichas sin inventar ceros, mostramos dónde se rompe el parecido y elevamos la vara a identidades aritméticas verificables.</p>
+    <p class="cue">Revisamos las 587 fichas sin inventar ceros, mostramos dónde falla el parecido y probamos sumas exactas que sí se pueden verificar.</p>
   </div>
 </section>
 
 <!-- 2 · LA PLANTILLA HUÁNUCO -->
 <section>
   <div class="wrap">
-    <h2>La plantilla Huánuco 1549 y qué buscamos en el corpus</h2>
+    <h2>La plantilla de Huánuco 1549 y qué buscamos en el corpus</h2>
     <div class="stage" style="padding:18px 22px">
       <svg id="tplSvg" viewBox="0 0 1160 300" width="100%"></svg>
     </div>
     <div class="row" style="align-items:center">
-      <p class="cap" style="flex:1.6">Traducimos <b>QU10001</b> a cuatro reglas sin etiquetas ni montos fijos: bipartición física, proporciones, alternancia abstracta de color y fronteras de grupo. Leemos en ambos sentidos (<span class="mono">L→R</span> y <span class="mono">R→L</span>), también dentro de cada barajado.</p>
+      <p class="cap" style="flex:1.6">Convertimos <b>QU10001</b> en cuatro reglas simples, sin depender de nombres de colores ni montos fijos: dos mitades parecidas, proporciones internas, dos colores que se alternan y cortes limpios entre grupos. Cada quipu se lee en los dos sentidos (<span class="mono">L→R</span> y <span class="mono">R→L</span>), también al barajarlo.</p>
       <div class="card" style="flex:0.85;border-color:#3a6a5e;background:var(--teal-s)">
         <div class="card-title teal mono">Control ciego · QU10001</div>
-        <p><b class="mono" style="color:var(--ink);font-size:20px">z = +7.34 · p = 0.001</b><br>26 cuerdas (y <span class="mono">z = +4.89</span> en núcleo de 23)</p>
+        <p><b class="mono" style="color:var(--ink);font-size:20px">z = +7.34 · p = 0.001</b><br>26 cuerdas (y <span class="mono">z = +4.89</span> en las 23 centrales)</p>
       </div>
     </div>
-    <p class="cue"><b>Clave etnohistórica:</b> aceptamos variantes sin cola militar (p. ej. costa / Canta 1549) y no dependemos de colores fijos.</p>
+    <p class="cue">También aceptamos quipus sin cola final de 500 + 500 (como el caso costero de Canta 1549) y cualquier pareja de colores.</p>
   </div>
 </section>
 
 <!-- 3 · EMBUDO VISUAL -->
 <section>
   <div class="wrap">
-    <h2>587 fichas en tres destinos — sin inventar un solo cero</h2>
+    <h2>587 fichas en tres grupos, sin inventar un solo cero</h2>
     <div class="stage" style="padding:18px 22px">
       <svg id="funnelSvg" viewBox="0 0 1160 285" width="100%"></svg>
     </div>
     <div class="row">
       <div class="card">
-        <div class="card-title gold">171 tipo Huánuco</div>
-        <p>Apartamos 101 tablas periódicas y 7 sumatorias antes del Top 5. <b>14 sobreviven FDR</b> (<span class="mono">q ≤ 0.10</span>).</p>
+        <div class="card-title gold">171 compatibles con Huánuco</div>
+        <p>Apartamos antes 101 tablas repetitivas y 7 sumas directas. De estas 171, <b>14 pasan el filtro de múltiples pruebas</b> (<span class="mono">q ≤ 0.10</span>).</p>
       </div>
       <div class="card">
-        <div class="card-title teal">48 / 167 rescatadas</div>
-        <p>Orden real (<span class="mono">q ≤ 0.10</span>) solo con color y posición, incluyendo <b>8 sin nudos</b>. Control ciego <span class="mono">QU10001</span>: <span class="mono">z = +3.47</span>.</p>
+        <div class="card-title teal">48 de 167 rescatadas</div>
+        <p>Tienen orden real (<span class="mono">q ≤ 0.10</span>) mirando solo color y posición, incluyendo <b>8 sin ningún nudo</b>. Control <span class="mono">QU10001</span>: <span class="mono">z = +3.47</span>.</p>
       </div>
       <div class="card">
-        <div class="card-title">Higiene OKR + cero ceros</div>
-        <p>Cero coerción <span class="mono">NULL → 0</span> (12,628 cuerdas). Limpiamos <b>963 filas vacías</b> <span class="mono">NONPOSITIVE_LENGTH</span> (incluida <span class="mono">KH0592</span>) sin tocar 815 reales.</p>
+        <div class="card-title">Datos limpios, sin ceros inventados</div>
+        <p>Nunca ponemos 0 cuando faltan nudos (12,628 cuerdas). Quitamos <b>963 filas vacías</b> sin color ni valor (<span class="mono">NONPOSITIVE_LENGTH</span>, incluida <span class="mono">KH0592</span>) y dejamos intactas 815 cuerdas reales.</p>
       </div>
     </div>
-    <p class="cue"><b>Diferencial:</b> en lugar de descartar 167 fichas incompletas o llenarlas de ceros, las auditamos en un carril horizontal dedicado.</p>
+    <p class="cue">En vez de descartar 167 fichas con pocos nudos o llenarlas de ceros, las revisamos aparte usando solo color y posición.</p>
   </div>
 </section>
 
 <!-- 4 · BARAJAR ES VARA BAJA -->
 <section>
   <div class="wrap">
-    <h2>Ganarle al barajado es una vara baja</h2>
+    <h2>Ganarle al barajado es demasiado fácil</h2>
     <div class="split split-60">
       <div class="stage" style="display:grid;gap:12px">
         <div style="display:grid;gap:6px">
@@ -248,7 +280,7 @@ svg text{user-select:none}
           <svg id="shTpl" viewBox="0 0 670 48" width="100%"></svg>
           <div class="mono" style="font-size:13.5px;color:var(--teal)">ORIGINAL · <span id="shRealScore"></span></div>
           <svg id="shReal" viewBox="0 0 670 48" width="100%"></svg>
-          <div class="mono" style="font-size:13.5px;color:var(--accent)">BARAJADO · <span id="shMixScore">—</span></div>
+          <div class="mono" style="font-size:13.5px;color:var(--accent)">BARAJADO · <span id="shMixScore">...</span></div>
           <svg id="shMix" viewBox="0 0 670 48" width="100%"></svg>
         </div>
         <div class="btns">
@@ -262,48 +294,48 @@ svg text{user-select:none}
 
       <div class="stat-hero">
         <div class="big-num gold">46–47 %</div>
-        <p class="cap" style="font-size:21px">de los quipus reales <b>le ganan al barajado</b> con una regla trivial:</p>
+        <p class="cap" style="font-size:21px">de los quipus reales <b>le ganan al barajado</b> con una regla muy simple:</p>
         <div class="mini-rule">
           <span class="mini-swatch" aria-hidden="true"><i></i><i></i><i class="alt"></i><i class="alt"></i></span>
-          <span><b>“Cuerdas vecinas comparten color”</b></span>
+          <span><b>“Dos cuerdas vecinas tienen el mismo color”</b></span>
         </div>
-        <p class="cap" style="font-size:18.5px;color:var(--muted)">Superar el barajado global demuestra que un quipu <b>no está revuelto</b>. No demuestra que pertenezca a Huánuco.</p>
-        <div class="chip y" style="align-self:flex-start">Siguiente paso: atacar el Top 5 con nulos más duros</div>
+        <p class="cap" style="font-size:18.5px;color:var(--muted)">Ganarle al azar solo dice que el quipu <b>tiene algún orden</b>. No prueba que sea como Huánuco.</p>
+        <div class="chip y" style="align-self:flex-start">Siguiente paso: probar el Top 5 con controles más duros</div>
       </div>
     </div>
-    <p class="cue"><b>El punto:</b> si casi la mitad del corpus vence al barajado simple, el filtro de orden es solo el punto de partida.</p>
+    <p class="cue">Si casi la mitad del corpus pasa una prueba tan simple, ganarle al barajado es solo el primer filtro.</p>
   </div>
 </section>
 
 <!-- 5 · TOP 5 BAJO EXÁMENES DUROS -->
 <section>
   <div class="wrap">
-    <h2>Top 5 de parecido: sometido a dos exámenes más duros</h2>
+    <h2>Nuestro Top 5 bajo dos pruebas más duras</h2>
     <div class="score-strip">
       <div class="score-box">
-        <div class="lbl"><b>Examen 1 · dentro del grupo</b>Barajar sin romper los grupos físicos</div>
+        <div class="lbl"><b>Prueba 1 · dentro del grupo</b>Barajar sin mezclar grupos distintos</div>
         <div class="val teal">2 / 5</div>
       </div>
       <div class="score-box">
-        <div class="lbl"><b>Examen 2 · orden de bloques</b>El criterio clave según Alejo Rojas</div>
+        <div class="lbl"><b>Prueba 2 · orden de bloques</b>Cambiar de lugar bloques enteros (poca potencia si hay ≤4)</div>
         <div class="val red">0 / 5</div>
       </div>
       <div class="score-box">
-        <div class="lbl"><b>Corte #5 vs #6 (<span class="mono">QU0280</span>)</b>Monocromo <span class="mono">R→L</span> queda a un paso</div>
+        <div class="lbl"><b>Diferencia #5 vs #6 (<span class="mono">QU0280</span>)</b>Un quipu de un solo color queda a 0.005</div>
         <div class="val gold">Δ 0.005</div>
       </div>
     </div>
     <div class="top5" id="top5"></div>
-    <p class="cue"><b>Lectura honesta:</b> entregamos estos cinco como <b>lista de trabajo priorizada para el arqueólogo</b>, no como parientes confirmados de Huánuco.</p>
+    <p class="cue">Presentamos estos cinco como una <b>lista de trabajo para revisar con un arqueólogo</b>, no como quipus confirmados de Huánuco.</p>
   </div>
 </section>
 
 <!-- 6 · EL GIRO QU0168 -->
 <section>
   <div class="wrap" style="gap:14px">
-    <h2 style="max-width:34ch">El quipu “ruido” tenía las cuentas exactas</h2>
+    <h2 style="max-width:34ch">Un quipu descartado tenía las cuentas exactas</h2>
     <div class="stage" style="display:grid;gap:11px;padding:15px 20px">
-      <div class="mono" style="font-size:14px;color:var(--ink-soft)">QU0168 · AS156 (Pachacamac · #46/171 en parecido) · cabecera = suma de sus 7 cuerdas</div>
+      <div class="mono" style="font-size:14px;color:var(--ink-soft)">QU0168 · AS156 (Pachacamac · puesto #46/171 en parecido) · cada cabecera suma sus 7 cuerdas</div>
       <svg id="colSvg" viewBox="0 0 1120 225" width="100%"></svg>
       <div class="btns">
         <button class="btn warn" id="cZero">Poner 0 en la rota</button>
@@ -324,16 +356,16 @@ svg text{user-select:none}
         <div class="c8 ok"><b>140</b><span>exacta</span></div>
         <div class="c8 ok"><b>360</b><span>exacta</span></div>
       </div>
-      <p class="cap" style="font-size:17.5px"><b>6 de 6 columnas completas exactas</b>; las 2 que fallan son las 2 con cabos rotos (Ascher 1978). En <b>20,000 barajados</b> repitiendo toda la búsqueda, el azar llegó máximo a <b>1</b>. En Ica, <span class="mono">QU0131</span> (<span class="mono">AS120</span>) cuadra <b>7 de 8</b>.</p>
+      <p class="cap" style="font-size:17.5px"><b>Las 6 columnas completas cuadran exacto</b>; las únicas 2 que fallan son las 2 con cabos rotos (Ascher, 1978). Repitiendo toda la búsqueda en <b>20,000 barajados</b>, el azar llegó como máximo a <b>1</b>. En Ica, <span class="mono">QU0131</span> (<span class="mono">AS120</span>) cuadra <b>7 de 8</b>.</p>
     </div>
-    <p class="cue" style="padding-top:9px;font-size:15.5px"><b>Moraleja física:</b> aquí el propio quipu demuestra que <span class="mono">NULL ≠ 0</span> — imputar cero rompe una contabilidad real.</p>
+    <p class="cue" style="padding-top:9px;font-size:15.5px">Aquí el propio quipu muestra por qué una cuerda sin nudos no es un cero: poner 0 rompe una suma real.</p>
   </div>
 </section>
 
 <!-- 7 · INKAWASI -->
 <section>
   <div class="wrap">
-    <h2>Un segundo detector marcó 6 de 438 quipus. Los 6 son de Inkawasi.</h2>
+    <h2>Otro detector marcó 6 de 438 quipus. Los 6 son de Inkawasi.</h2>
     <div class="split split-65">
       <div class="stage" style="display:grid;gap:14px">
         <div class="legend-row">
@@ -353,53 +385,54 @@ svg text{user-select:none}
 
       <div class="stat-hero">
         <div class="big-num gold">6 / 6</div>
-        <p class="cap" style="font-size:20px">fichas marcadas sin ver procedencia caen dentro de las 26 de <b>Inkawasi</b>.</p>
+        <p class="cap" style="font-size:20px">fichas encontradas sin ver el lugar de origen caen dentro de las 26 de <b>Inkawasi</b>.</p>
         <div class="card" style="background:var(--well)">
           <div class="card-title teal mono">1 en 41 millones</div>
-          <p>Azar hipergeométrico (<span class="mono">p = 2.4e-08</span>). <b>66 / 118</b> grupos exactos: primera cuerda = suma del resto.</p>
+          <p>Probabilidad por azar (<span class="mono">p = 2.4e-08</span>). <b>66 de 118</b> grupos cuadran exacto: primera cuerda = suma del resto.</p>
         </div>
-        <p class="cap" style="font-size:17px;color:var(--muted)">Recuperamos a ciegas la fórmula del almacén publicada por <b>Urton y Chu (2015, 2019)</b>. Dos de ellas habían salido como ruido en el motor de parecido.</p>
+        <p class="cap" style="font-size:17px;color:var(--muted)">Llegamos a ciegas a la misma fórmula del almacén que publicaron <b>Urton y Chu (2015, 2019)</b>. Dos de estas fichas habían salido como ruido en el buscador de parecido.</p>
       </div>
     </div>
-    <p class="cue"><b>Hoja de respuestas independiente:</b> que ya estuviera publicado valida que el detector encuentra aritmética real sin sobreajustar.</p>
+    <p class="cue">Que esta regla ya estuviera publicada nos sirve como verificación externa: el detector encuentra cuentas reales sin forzar los datos.</p>
   </div>
 </section>
 
 <!-- 8 · CIERRE + TRANSPARENCIA EXPANDIBLE -->
 <section>
   <div class="wrap">
-    <h2>Tres escalones de evidencia</h2>
+    <h2>Tres niveles de evidencia</h2>
     <div class="steps">
       <div class="step">
         <div class="snum">1</div>
         <div>
-          <div class="stitle">Orden</div>
-          <div class="sdesc">Supera el barajado (casi medio corpus con regla trivial; <b>48/167</b> en Carril Horizontal). Demuestra estructura, no Huánuco.</div>
+          <div class="stitle">Tiene orden</div>
+          <div class="sdesc">Supera el barajado (casi medio corpus con una regla simple; <b>48/167</b> usando solo color y posición). Muestra estructura, pero no parentesco con Huánuco.</div>
         </div>
       </div>
       <div class="step s2">
         <div class="snum">2</div>
         <div>
-          <div class="stitle">Parecido a Huánuco bajo controles duros</div>
-          <div class="sdesc">Top 5 auditado (<b>2/5</b> orden intra-grupo, <b>0/5</b> orden de bloques): lista de trabajo con sus límites a la vista.</div>
+          <div class="stitle">Se parece a Huánuco bajo pruebas duras</div>
+          <div class="sdesc">Nuestro Top 5 (<b>2/5</b> pasan orden dentro del grupo, <b>0/5</b> orden de bloques): sirve como lista de trabajo con sus límites visibles.</div>
         </div>
       </div>
       <div class="step s3">
         <div class="snum">3</div>
         <div>
-          <div class="stitle">Cuentas que cuadran cuerda por cuerda</div>
-          <div class="sdesc">Identidades exactas contra barajados que repiten toda la búsqueda y respaldadas por literatura publicada: <b>8 fichas</b> (<span class="mono">QU0168</span>, <span class="mono">QU0131</span> y 6 de Inkawasi).</div>
+          <div class="stitle">Sus cuentas cuadran cuerda por cuerda</div>
+          <div class="sdesc">Sumas exactas que resisten repetir toda la búsqueda al azar y coinciden con estudios publicados: <b>8 fichas</b> (<span class="mono">QU0168</span>, <span class="mono">QU0131</span> y 6 de Inkawasi).</div>
         </div>
       </div>
     </div>
 
-    <p class="quote">Ninguna ficha está hoy en los escalones 2 y 3 a la vez. La primera que lo esté será el primer pariente verificable de Huánuco.</p>
+    <p class="quote">Ninguna ficha está hoy en los niveles 2 y 3 al mismo tiempo. La primera que lo logre será el primer pariente verificable de Huánuco.</p>
 
-    <div class="btns">
-      <span class="chip r">No desciframos significado</span>
-      <span class="chip r">No afirmamos pertenencia a Huánuco</span>
-      <span class="chip g">Vara falsable cuerda por cuerda</span>
-      <span class="chip g">Python stdlib · 1 comando · MIT</span>
+    <div class="btns" style="gap:8px">
+      <span class="chip r" style="padding:5px 11px;font-size:13.5px">No desciframos significado</span>
+      <span class="chip r" style="padding:5px 11px;font-size:13.5px">No decimos que el Top 5 sea Huánuco</span>
+      <span class="chip g" style="padding:5px 11px;font-size:13.5px">Prueba verificable cuerda por cuerda</span>
+      <span class="chip g" style="padding:5px 11px;font-size:13.5px">Python estándar · 1 comando · MIT</span>
+      <button class="btn" id="goSim" style="margin-left:auto;padding:6px 13px;font-size:13.5px">Probar simulador en vivo →</button>
     </div>
 
     <div class="qa-tray">
@@ -409,35 +442,102 @@ svg text{user-select:none}
           <svg class="qa-plus" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg>
         </summary>
         <div class="qa-body"><ul>
-          <li><b>Leymebamba:</b> sensible al corte (Top 10 suave: 2/10, <span class="mono">p=0.108</span>; solo Top 11 llega a <span class="mono">p=0.019</span>). Pista, no hallazgo.</li>
-          <li><b><span class="mono">posicion_cm</span>:</b> vale 0 en 37,523/37,526 cuerdas; los grupos se cortan por <span class="mono">grupo_uid</span>, sin usar separación en cm.</li>
-          <li><b>Alcance:</b> vista sin subsidiarias; detectores estrechos; en Inkawasi 52/118 grupos no cuadran.</li>
-          <li><b>Autoría:</b> Ascher (1978) y Urton &amp; Chu (2015, 2019) publicaron las lecturas; lo nuestro es recuperarlas a ciegas con nulos completos.</li>
+          <li><b>Leymebamba:</b> depende del corte (Top 10 suave: 2/10, <span class="mono">p=0.108</span>; solo Top 11 da <span class="mono">p=0.019</span>). Es una pista, no un hallazgo firme.</li>
+          <li><b><span class="mono">posicion_cm</span>:</b> vale 0 en 37,523 de 37,526 cuerdas; cortamos grupos por <span class="mono">grupo_uid</span>, sin usar distancia en cm.</li>
+          <li><b>Alcance:</b> esta base no trae subsidiarias; nuestros detectores buscan solo dos formas de suma; en Inkawasi 52 de 118 grupos no cuadran.</li>
+          <li><b>Autoría:</b> Ascher (1978) y Urton y Chu (2015, 2019) publicaron esas lecturas. Lo nuestro es encontrarlas a ciegas y medirlas contra el azar.</li>
         </ul></div>
       </details>
       <details>
         <summary>
-          <span>Cifras duras (p, q, z)</span>
+          <span>Cifras clave (p, q, z)</span>
           <svg class="qa-plus" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg>
         </summary>
         <div class="qa-body"><ul>
-          <li><b>Control QU10001:</b> <span class="mono">S=0.876, z=+7.34, p=0.001</span> (26c); <span class="mono">z=+4.89</span> (23c); horizontal <span class="mono">z=+3.47</span>.</li>
-          <li><b>FDR (171):</b> 14 con <span class="mono">q≤0.10</span> (11 con <span class="mono">q≤0.05</span>). Carril Horizontal: 48/167 (<span class="mono">q≤0.10</span>).</li>
-          <li><b>Top 5 N2 / N3 (p crudo 1k):</b> QU0200 <span class="mono">0.021/1.00*</span> · QU0283 <span class="mono">0.264/0.421</span> · QU0031 <span class="mono">0.123/0.253</span> · QU0247 <span class="mono">0.001/0.194</span> · QU0055 <span class="mono">0.185/0.164</span>.</li>
-          <li><b>Nulos exactos (20k):</b> QU0168 máx azar 1 vs 6; QU0131 máx 1 vs 7; Inkawasi máx 2–3 / 4–7 vs 6–15 (<span class="mono">p&lt;5e-5</span>).</li>
+          <li><b>Control QU10001:</b> <span class="mono">S=0.876, z=+7.34, p=0.001</span> (26c; <span class="mono">N3=0.125</span> en 4 bloques); <span class="mono">z=+4.89</span> (23c); solo color y posición <span class="mono">z=+3.47</span>.</li>
+          <li><b>FDR (171):</b> 14 con <span class="mono">q≤0.10</span> (11 con <span class="mono">q≤0.05</span>). Solo color y posición: 48/167 (<span class="mono">q≤0.10</span>).</li>
+          <li><b>Top 5 N2 / N3 (p crudo; N3 exacto si g≤6):</b> QU0200 <span class="mono">0.021/1.00</span> (2 bloques) · QU0283 <span class="mono">0.264/0.421</span> · QU0031 <span class="mono">0.123/0.258</span> · QU0247 <span class="mono">0.001/0.208</span> · QU0055 <span class="mono">0.185/0.164</span>.</li>
+          <li><b>Nulos de cuentas exactas (20k):</b> QU0168 máx azar 1 vs 6; QU0131 máx 1 vs 7; Inkawasi máx 2–3 y 4–7 vs 6–15 (<span class="mono">p&lt;5e-5</span>).</li>
         </ul></div>
       </details>
       <details>
         <summary>
-          <span>Código, §8 e IA (§9)</span>
+          <span>Código, datos (§8) e IA (§9)</span>
           <svg class="qa-plus" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg>
         </summary>
         <div class="qa-body"><ul>
-          <li><b>Reproducir:</b> <span class="mono">python3 run_all.py</span> (≈2 min, Python 3.10+ stdlib, semillas fijas) en <a href="https://github.com/lout33/quipu-equipo7">github.com/lout33/quipu-equipo7</a>.</li>
-          <li><b>Datos (§8):</b> 0 filas del corpus privado en repo o web; solo agregados y una columna de AS156 (Ascher 1978).</li>
-          <li><b>IA (§9):</b> Gemini 4 Neon (motor v4), GPT-6.2 Astra (auditoría v3), Fable 5.2 (cuentas exactas), Claude Sonnet 5.5 (integración). 0 LLM en ejecución.</li>
+          <li><b>Reproducir:</b> <span class="mono">python3 run_all.py</span> (≈2 min, solo Python 3.10+, semillas fijas) en <a href="https://github.com/lout33/quipu-equipo7">github.com/lout33/quipu-equipo7</a>.</li>
+          <li><b>Datos (§8):</b> 0 filas del corpus privado en repo o web; solo resúmenes y una columna de AS156 (Ascher, 1978).</li>
+          <li><b>IA (§9):</b> Gemini 4 Neon (motor v4), GPT-6.2 Astra (auditoría v3), Fable 5.2 (cuentas exactas), Claude Sonnet 5.5 (integración y web). Ningún LLM corre al calcular.</li>
         </ul></div>
       </details>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · SIMULADOR EN VIVO -->
+<section>
+  <div class="wrap" style="gap:14px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap">
+      <h2 style="max-width:none;font-size:clamp(28px,3.2vw,44px)">Pruébalo en vivo: ¿qué vallas pasa un quipu?</h2>
+      <span class="mono" style="font-size:13.5px;color:var(--teal)" id="simMeta">100 % local en tu navegador · sin datos privados</span>
+    </div>
+
+    <div class="sim-bar">
+      <button class="btn active" data-preset="qu10001">QU10001 · Huánuco</button>
+      <button class="btn alt" data-preset="as156">AS156 (Ascher 1978)</button>
+      <button class="btn alt" data-preset="store">Almacén sintético</button>
+      <button class="btn alt" data-preset="noise">Quipu al azar</button>
+      <label class="btn gold" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+        Cargar CSV local
+        <input id="simFile" type="file" accept=".csv,.txt" style="display:none">
+      </label>
+      <select id="simSheet" style="display:none" aria-label="Elegir ficha del CSV"></select>
+    </div>
+
+    <div class="sim-grid">
+      <div class="sim-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span class="mono" style="font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="simTitle">QU10001 · 26 cuerdas · 4 grupos</span>
+          <span class="mono" style="font-size:12.5px;color:var(--gold);white-space:nowrap;flex:none" id="simNullInfo">0 vacías</span>
+        </div>
+        <svg id="simStrip" viewBox="0 0 540 94" width="100%" style="background:var(--paper);border:1px solid var(--line);border-radius:10px"></svg>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="mono" style="font-size:12.5px;color:var(--muted)">CUERDAS (grupo, color, valor; vacío = NULL)</span>
+          <span class="mono" style="font-size:12px;color:var(--muted)">editable</span>
+        </div>
+        <textarea class="sim-ed" id="simEd" spellcheck="false" aria-label="Lista de cuerdas del quipu"></textarea>
+        <div class="btns">
+          <button class="btn" id="simRun">Evaluar quipu</button>
+          <button class="btn warn" id="simZeroBtn" title="Cambia cuerdas vacías por 0 para ver cómo rompe cuentas reales">Poner 0 en vacías</button>
+          <button class="btn alt" id="simNullBtn">Dejar vacías (NULL)</button>
+        </div>
+        <div class="sim-note">También acepta el <span class="mono">quipus_hackathon.csv</span> oficial desde tu computadora: el archivo se lee solo en tu navegador y nunca se sube a ningún servidor.</div>
+      </div>
+
+      <div class="sim-panel" style="justify-content:space-between">
+        <div class="sim-verdict" id="simVerdict">Cargando evaluación...</div>
+
+        <div class="vallas">
+          <div class="valla" id="v1Box">
+            <div class="valla-hd"><b>Valla 1 · Orden frente al azar</b><span class="vbadge" id="v1Tag">...</span></div>
+            <div class="valla-txt" id="v1Txt">...</div>
+            <div class="abars" id="simBars"></div>
+          </div>
+
+          <div class="valla" id="v2Box">
+            <div class="valla-hd"><b>Valla 2 · Parecido bajo pruebas duras</b><span class="vbadge" id="v2Tag">...</span></div>
+            <div class="valla-txt" id="v2Txt">...</div>
+          </div>
+
+          <div class="valla" id="v3Box">
+            <div class="valla-hd"><b>Valla 3 · Cuentas exactas cuerda por cuerda</b><span class="vbadge" id="v3Tag">...</span></div>
+            <div class="valla-txt" id="v3Txt">...</div>
+          </div>
+        </div>
+
+        <div class="sim-note" id="simTime">Corre en vivo con las mismas reglas matemáticas del motor Python (300 barajados por control, orden exacto si hay ≤ 6 bloques).</div>
+      </div>
     </div>
   </div>
 </section>
@@ -476,41 +576,50 @@ function go(k){
  history.replaceState(null,'','#'+(cur+1));
 }
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+if($('goSim'))$('goSim').onclick=()=>go(slides.length-1);
 addEventListener('keydown',e=>{
+ if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
  if(['BUTTON','SUMMARY'].includes(e.target.tagName)&&e.key===' ')return;
  if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&e.target===document.body)){e.preventDefault();go(cur+1)}
  else if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);
  else if(e.key==='h'||e.key==='H'){const n=document.querySelector('nav');n.style.display=n.style.display==='none'?'flex':'none'}
 });
 
-/* ---------- 2 · plantilla Huánuco (1160x300) ---------- */
+/* ---------- 2 · plantilla Huánuco (1160x300, colores reales de QU10001) ---------- */
 (function(){
- const svg=$('tplSvg'),r=rng(7);
+ const svg=$('tplSvg');
+ const defs=S('defs',{},svg);
+ const pat=S('pattern',{id:'wkbStripe',width:'8',height:'8',patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+ S('rect',{width:'8',height:'8',fill:'#ece0c4'},pat);
+ S('rect',{width:'4',height:'8',fill:'#633520'},pat);
+ const cmap={W:'#ece0c4',AB:'#a86e46',KB:'#633520','W:KB':'url(#wkbStripe)',BL:'#6f98bc',GG:'#7a8c72'};
  const blocks=[
-  {n:6,c:'#ece0c4',lab:'Bloque estatal',sub:'6 cuerdas · 1,500',col:'#7ad0be',dx:0},
-  {n:15,c:null,lab:'Bloque local (alternado)',sub:'15 cuerdas · 2 colores · 1,380',col:'#dfb96a',dx:0},
-  {n:3,c:'#6f98bc',lab:'Margen',sub:'3c · +148',col:'#6f98bc',dx:-10},
-  {n:2,c:'#ece0c4',lab:'Cola espejo',sub:'500 + 500',col:'#7ad0be',dx:10}
+  {cords:[['W',400],['W:KB',400],['KB',150],['KB',150],['W',200],['W',200]],lab:'Bloque estatal',sub:'6 cuerdas · 1,500',col:'#7ad0be',dx:0},
+  {cords:[['AB',120],['AB',60],['AB',120],['AB',60],['W',400],['W',40],['AB',240],['W',40],['W',40],['W',40],['W',60],['AB',40],['W',40],['W',40],['W',40]],lab:'Bloque local (6 rachas A-B)',sub:'15 cuerdas · 1,380',col:'#dfb96a',dx:0},
+  {cords:[['BL',68],['GG',40],['GG',40]],lab:'Margen',sub:'3c · +148',col:'#6f98bc',dx:-10},
+  {cords:[['W',500],['W:KB',500]],lab:'Cola espejo',sub:'500 + 500',col:'#7ad0be',dx:10}
  ];
- // Arc connecting start (cord 1-2) to mirror tail (cord 25-26)
- S('path',{d:'M 66 42 Q 580 -8 1094 42',fill:'none',stroke:'#7ad0be','stroke-width':2,'stroke-dasharray':'6 5',opacity:'0.8'},svg);
- S('rect',{x:435,y:5,width:290,height:26,rx:13,fill:'#16302b',stroke:'#3a6a5e'},svg);
- T('cola repite el par de colores del inicio',{x:580,y:23,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'#7ad0be'},svg);
+ // Arc connecting start (cords 1-2: W, W:KB) to mirror tail (cords 25-26: W, W:KB)
+ S('path',{d:'M 69 42 Q 580 -8 1089 42',fill:'none',stroke:'#7ad0be','stroke-width':2,'stroke-dasharray':'6 5',opacity:'0.8'},svg);
+ S('rect',{x:405,y:5,width:350,height:26,rx:13,fill:'#16302b',stroke:'#3a6a5e'},svg);
+ T('cola repite el par inicial (W, W:KB)',{x:580,y:23,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'#7ad0be'},svg);
  // Main horizontal cord
  S('rect',{x:28,y:44,width:1104,height:12,rx:6,fill:'#d6c7a3'},svg);
 
  let x=44;const step=38,gap=36;
- blocks.forEach((b,bi)=>{
+ blocks.forEach(b=>{
   const x0=x;
-  for(let i=0;i<b.n;i++){
-   const col=b.c||(i%2?'#ece0c4':'#9c6844');
-   const h=72+Math.floor(r()*64);
-   S('rect',{x:x,y:56,width:12,height:h,rx:4,fill:col},svg);
-   for(let k=0;k<1+Math.floor(r()*3);k++){
-    S('circle',{cx:x+6,cy:78+k*17,r:4.8,fill:'#0a0f0c',opacity:'0.45'},svg);
+  b.cords.forEach(([code,val])=>{
+   const h=74+Math.round(Math.log10(val/30)*44);
+   const attrs={x:x,y:56,width:12,height:h,rx:4,fill:cmap[code]};
+   if(code==='KB'||code==='W:KB'){attrs.stroke='#945d42';attrs['stroke-width']='0.9';}
+   S('rect',attrs,svg);
+   const nk=val>=400?3:val>=120?2:1;
+   for(let k=0;k<nk;k++){
+    S('circle',{cx:x+6,cy:76+k*17,r:4.4,fill:'#0a0f0c',opacity:'0.45'},svg);
    }
    x+=step;
-  }
+  });
   const w=x-step-x0+12;
   S('rect',{x:x0-6,y:242,width:w+12,height:6,rx:3,fill:b.col},svg);
   T(b.lab,{x:x0+w/2+b.dx,y:270,'text-anchor':'middle','font-size':17,'font-weight':700,fill:'#f1ede4'},svg);
@@ -614,15 +723,15 @@ function drawHist(){
 }
 function shMsg(){
  const real=score(REAL),m=$('shMsg');
- if(nSh<=1){m.className='result';m.textContent=`El original logra ${real}/16. Al barajarlo cae a 4/16. Pulsa “Barajar 1,000 veces” para ver la distribución nula.`;return}
+ if(nSh<=1){m.className='result';m.textContent=`El original logra ${real}/16. Al barajarlo cae a 6/16. Pulsa “Barajar 1,000 veces” para ver la distribución nula.`;return}
  const ge=hist.slice(real).reduce((a,b)=>a+b,0);
  m.className='result '+(ge/nSh<0.05?'good':'mid');
- m.textContent=`${nSh.toLocaleString('es')} barajados: solo ${ge} llegaron a ${real}/16 o más (${(100*ge/nSh).toFixed(1)}%). Descarta azar puro — pero no basta para confirmar Huánuco.`;
+ m.textContent=`${nSh.toLocaleString('es')} barajados: solo ${ge} llegaron a ${real}/16 o más (${(100*ge/nSh).toFixed(1)}%). Descarta azar puro, pero no alcanza para confirmar Huánuco.`;
 }
 function resetSh(){
  hist=new Array(17).fill(0);nSh=0;
  drawBars('shTpl',TPL);drawBars('shReal',REAL,TPL);$('shRealScore').textContent=score(REAL)+' / 16 coinciden';
- const demo='BCBCBCCBCBCBCCCB'.split('');
+ const demo='BCBCBCCBCBCCCCCC'.split('');
  const ds=score(demo);hist[ds]=1;nSh=1;drawBars('shMix',demo,TPL);$('shMixScore').textContent=ds+' / 16 coinciden (ejemplo)';
  drawHist();shMsg();
 }
@@ -638,8 +747,8 @@ $('shReset').onclick=resetSh;resetSh();
  const d=[
   ['QU0200','AS188 · Pachacamac',1,'p = 0.021',2,'solo 2 bloques'],
   ['QU0283','UR059 · s/d',0,'p = 0.264',0,'p = 0.421'],
-  ['QU0031','AS030 · La Puntilla',0,'p = 0.123',0,'p = 0.253'],
-  ['QU0247','UR018 · Leymebamba',1,'p = 0.001',0,'p = 0.194'],
+  ['QU0031','AS030 · La Puntilla',0,'p = 0.123',0,'p = 0.258'],
+  ['QU0247','UR018 · Leymebamba',1,'p = 0.001',0,'p = 0.208'],
   ['QU0055','AS045 · s/d',0,'p = 0.185',0,'p = 0.164']
  ];
  const box=$('top5');
@@ -662,7 +771,7 @@ function drawCol(){
  // Top main cord
  S('rect',{x:22,y:topY-10,width:798,height:11,rx:5.5,fill:'#d6c7a3'},svg);
 
- // Header cord hanging down (350) — cleanly separated from its value label
+ // Header cord hanging down (350), separated from its value label
  S('rect',{x:48,y:topY+1,width:34,height:142,rx:8,fill:'#ece0c4'},svg);
  T('CABECERA',{x:65,y:16,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#dfb96a','font-family':'ui-monospace,Menlo'},svg);
  T('350',{x:65,y:206,'text-anchor':'middle','font-size':24,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
@@ -714,9 +823,9 @@ function drawCol(){
 
  const m=$('colMsg');
  if(colState==='init'){m.className='result';m.textContent='Siete cuerdas cuelgan bajo la cabecera (350). La tercera es un cabo roto de 5.5 cm. Prueba cada opción.';}
- if(colState==='zero'){m.className='result bad';m.textContent='Imputar 0 da 300 ≠ 350: rompe una cuenta exacta al inventar un cero donde el hilo se quebró.';}
- if(colState==='null'){m.className='result mid';m.textContent='Dejarla NULL: no cuenta ni a favor ni en contra. Por eso solo evaluamos las 6 columnas completas (6 de 6 exactas).';}
- if(colState==='fill'){m.className='result good';m.textContent='Faltaban 50 aquí (y 104 en la otra columna rota), devolviendo 2,000 / 2,000 exactos — misma lectura publicada por Ascher (1978).';}
+ if(colState==='zero'){m.className='result bad';m.textContent='Si pones 0 da 300 en vez de 350. Inventar un cero donde el hilo se rompió arruina una cuenta real.';}
+ if(colState==='null'){m.className='result mid';m.textContent='Si la dejas vacía (NULL), no cuenta ni a favor ni en contra. Por eso solo evaluamos las 6 columnas completas (6 de 6 exactas).';}
+ if(colState==='fill'){m.className='result good';m.textContent='Faltaban 50 aquí (y 104 en la otra columna rota). Al sumar esos 154 vuelve a dar 2,000 / 2,000, igual que publicó Ascher (1978).';}
 }
 $('cZero').onclick=()=>{colState='zero';drawCol()};
 $('cNull').onclick=()=>{colState='null';drawCol()};
@@ -757,6 +866,687 @@ drawCol();
   $('gMsg').textContent=`En ${tot.toLocaleString('es')} sorteos al azar, ${hit} veces cayeron los 6 en Inkawasi (probabilidad exacta: 1 en 41 millones).`;
  };
  $('gReset').onclick=()=>{clear();$('gMsg').className='result';$('gMsg').textContent=resetMsg;};
+})();
+
+/* ---------- 9 · simulador en vivo (port exacto del motor v4 + cuentas exactas) ---------- */
+(function(){
+ const PRESETS={
+  qu10001:{
+   name:'QU10001 · Huánuco 1549 (modelo público)',
+   rows:[
+    [1,'W',400],[1,'W:KB',400],[1,'KB',150],[1,'KB',150],[1,'W',200],[1,'W',200],
+    [2,'AB',120],[2,'AB',60],[2,'AB',120],[2,'AB',60],[2,'W',400],[2,'W',40],[2,'AB',240],[2,'W',40],[2,'W',40],[2,'W',40],[2,'W',60],[2,'AB',40],[2,'W',40],[2,'W',40],[2,'W',40],
+    [3,'BL',68],[3,'GG',40],[3,'GG',40],
+    [4,'W',500],[4,'W:KB',500]
+   ]
+  },
+  as156:{
+   name:'AS156 · Pachacamac (Ascher, 1978)',
+   rows:[
+    [1,'B:BB:GG',160],[1,'W',350],[1,'B',160],[1,'B',330],[2,'B:BB:GG',140],[2,'W',360],[3,'B',140],[3,'B',360],
+    [4,'B:BB:GG',20],[4,'W',50],[5,'B',20],[5,'B',50],[6,'B:BB:GG',20],[6,'W',40],[7,'B',20],[7,'B',40],
+    [8,'B:BB:GG',20],[8,'W',null],[9,'B',20],[9,'B',50],[10,'B:BB:GG',40],[10,'W',60],[11,'B',40],[11,'B',60],
+    [12,'B:BB:GG',20],[12,'W',50],[13,'B',20],[13,'B',50],[14,'B:BB:GG',20],[14,'W',50],[15,'B',20],[15,'B',40],
+    [16,'B:BB:GG',20],[16,'W',50],[17,'B',20],[17,'B',40],[18,'GG',null],
+    [19,'B:BB:GG',20],[19,'W',52],[20,'B',20],[20,'B',51],[21,'B:BB:GG',20],[21,'W',52],[22,'B',20],[22,'B',51],
+    [23,'B:BB:GG',20],[23,'W',52],[24,'B',20],[24,'B',51],[25,'B:BB:GG',20],[25,'W',null],[26,'B',20],[26,'B',52],
+    [27,'B:BB:GG',20],[27,'W',null],[28,'B',20],[28,'B',51],[29,'B:BB:GG',20],[29,'W',50],[30,'B',20],[30,'B',52],
+    [31,'B:BB:GG',20],[31,'W',50],[32,'B',20],[32,'B',52]
+   ]
+  },
+  store:{
+   name:'Almacén sintético (primera cuerda = suma del resto)',
+   rows:[
+    [1,'W',115],[1,'AB',15],[1,'AB',100],
+    [2,'W',85],[2,'KB',15],[2,'KB',70],
+    [3,'W',145],[3,'AB',15],[3,'AB',90],[3,'AB',40],
+    [4,'W',65],[4,'KB',15],[4,'KB',50],
+    [5,'W',105],[5,'AB',15],[5,'AB',60],[5,'AB',30],
+    [6,'W',95],[6,'KB',15],[6,'KB',80]
+   ]
+  },
+  noise:{
+   name:'Quipu al azar (ruido sintético)',
+   rows:[
+    [1,'B',17],[1,'W',83],[1,'GG',29],[1,'AB',54],
+    [2,'KB',61],[2,'B',13],[2,'W',92],[2,'GG',38],
+    [3,'AB',47],[3,'KB',76],[3,'B',21],[3,'W',65],
+    [4,'GG',33],[4,'AB',88],[4,'KB',19],[4,'B',71],
+    [5,'W',44],[5,'GG',57],[5,'AB',26],[5,'KB',69]
+   ]
+  }
+ };
+
+ function baseComps(c){return c?c.split(/[:|/\-*]+/).filter(Boolean):[];}
+ function isComp(c){return Boolean(c&&(c.includes(':')||c.includes('*')));}
+ function solidCompPair(c1,c2){
+  if(!c1||!c2||c1===c2)return false;
+  const k1=isComp(c1),k2=isComp(c2);
+  if(k1===k2)return false;
+  const solid=k1?c2:c1,comp=k1?c1:c2;
+  if(solid.includes('|'))return false;
+  return baseComps(comp).includes(solid);
+ }
+ function extractRuns(cols){
+  const runs=[];let i=0,n=cols.length;
+  while(i<n){
+   const c=cols[i];if(c===null){i++;continue;}
+   let j=i+1;while(j<n&&cols[j]===c)j++;
+   runs.push([c,i,j-i]);i=j;
+  }
+  return runs;
+ }
+ function bestAltRuns(cols){
+  const runs=extractRuns(cols);
+  if(runs.length<2)return{maxRuns:runs.length,span:runs.reduce((a,r)=>a+r[2],0)};
+  let bestSpan=runs[0][2],bestN=1,i=0;
+  while(i<runs.length-1){
+   const ca=runs[i][0],cb=runs[i+1][0];
+   if(ca===cb){i++;continue;}
+   let j=i+2;
+   while(j<runs.length&&runs[j][0]===((j-i)%2===0?ca:cb))j++;
+   const nr=j-i;let sp=0;for(let k=i;k<j;k++)sp+=runs[k][2];
+   if(sp>bestSpan||(sp===bestSpan&&nr>bestN)){bestSpan=sp;bestN=nr;}
+   i=j-1;
+  }
+  return{maxRuns:bestN,span:bestSpan};
+ }
+ function scoreOneDir(vals,cols,gs,gaps){
+  const n=vals.length,groups=[];let pos=0;
+  for(const sz of gs){groups.push([pos,pos+sz]);pos+=sz;}
+  const ng=groups.length;
+  const validVals=vals.filter(v=>v!==null&&v>0);
+  const tot=validVals.reduce((a,b)=>a+b,0);
+  if(tot<=0||validVals.length<6)return{total:0,a1:0,a2:0,a3:0,a4:0};
+  const gSums=groups.map(([a,b])=>{let s=0;for(let i=a;i<b;i++)if(vals[i]!==null&&vals[i]>0)s+=vals[i];return s;});
+  const gNv=groups.map(([a,b])=>{let c=0;for(let i=a;i<b;i++)if(vals[i]!==null&&vals[i]>0)c++;return c;});
+
+  let b2=0;
+  if(ng>=2){
+   let pref=0,nv1=0,nvTot=gNv.reduce((a,b)=>a+b,0);
+   for(let k=1;k<ng;k++){
+    pref+=gSums[k-1];nv1+=gNv[k-1];
+    const rem=tot-pref,nv2=nvTot-nv1;
+    if(pref>0&&rem>0&&nv1>=2&&nv2>=2){
+     const r=pref/tot,bal=Math.exp(-(((r-0.5)/0.1)**2));
+     const cut=groups[k][0],gb=(cut>0&&cut<n&&gaps[cut])?1.0:0.88;
+     const sc=bal*gb;if(sc>b2)b2=sc;
+    }
+   }
+  }
+  let b3=0;
+  if(n>=10){
+   const tv1=vals[n-2],tv2=vals[n-1],tc1=cols[n-2],tc2=cols[n-1];
+   if(tv1!==null&&tv2!==null&&tv1>0&&tv2>0){
+    const tSum=tv1+tv2,tShare=tSum/tot,tSym=Math.min(tv1,tv2)/Math.max(tv1,tv2);
+    const tailIso=(ng>=3&&(groups[ng-1][1]-groups[ng-1][0])===2)||gaps[n-2];
+    if(tShare>=0.12&&tShare<=0.42&&tSym>=0.70){
+     const bodyTot=tot-tSum;
+     if(bodyTot>0&&ng>=3){
+      const bgs=[];for(let i=0;i<ng;i++)if(groups[i][1]<=n-2)bgs.push(i);
+      let pref=0;
+      for(let u=0;u<bgs.length-1;u++){
+       pref+=gSums[bgs[u]];const rem=bodyTot-pref;
+       if(pref>0&&rem>0){
+        const est=pref+tv1,loc=rem+tv2,rt=est/(est+loc);
+        const bt=Math.exp(-(((rt-0.5)/0.1)**2)),sf=Math.exp(-(((tShare-0.25)/0.1)**2));
+        const im=tailIso?1.0:0.85;
+        const mirror=Boolean(tc1&&tc2&&cols[0]&&cols[1]&&(((tc1===cols[0]&&tc2===cols[1])||(tc1===cols[1]&&tc2===cols[0]))||(solidCompPair(tc1,tc2)&&solidCompPair(cols[0],cols[1]))));
+        const sc3=Math.min(1.0,(0.45*bt+0.30*sf+0.25*tSym)*im+(mirror?0.15:0));
+        if(sc3>b3)b3=sc3;
+       }
+      }
+     }
+    }
+   }
+  }
+  const a1=(b3>b2*0.95)?(0.70*b3+0.30*b2):(0.80*b2+0.20*b3);
+
+  let adjP=0,ratH=0;
+  for(let i=0;i<n-1;i++){
+   const v1=vals[i],v2=vals[i+1];
+   if(v1!==null&&v2!==null&&v1>0&&v2>0){
+    adjP++;const rat=Math.max(v1,v2)/Math.min(v1,v2);
+    if(Math.abs(rat-1)<=0.05||Math.abs(rat-2)<=0.08||Math.abs(rat-10)<=0.4)ratH++;
+   }
+  }
+  const adjR=adjP>0?ratH/adjP:0;
+  const f10=validVals.filter(v=>v%10===0).length/validVals.length;
+  const f4=validVals.filter(v=>v%4===0).length/validVals.length;
+  let repH=0;for(let i=0;i<n-2;i++)if(vals[i]!==null&&vals[i]===vals[i+2])repH++;
+  const repR=repH/Math.max(1,n-2);
+  const a2=Math.min(1.0,0.45*Math.min(1.0,adjR/0.55)+0.30*(0.65*f10+0.35*f4)+0.25*Math.min(1.0,repR/0.35));
+
+  const validCols=cols.filter(c=>c!==null);
+  const uniq=new Set(validCols).size;
+  const alt=bestAltRuns(cols);
+  const altFrac=alt.span/Math.max(1,validCols.length);
+  const altSc=(alt.maxRuns>=3&&alt.span>=5)?(0.55*Math.exp(-(((alt.maxRuns-6)/3)**2))+0.45*Math.min(1.0,altFrac/0.45)):0;
+  let colP=0,sameC=0,scP=0;
+  for(let i=0;i<n-1;i++){
+   if(cols[i]!==null&&cols[i+1]!==null){colP++;if(cols[i]===cols[i+1])sameC++;if(solidCompPair(cols[i],cols[i+1]))scP++;}
+  }
+  const runCoh=colP>0?sameC/colP:0;
+  const cohFit=uniq>=2?Math.exp(-(((runCoh-0.52)/0.28)**2)):0;
+  const scScore=scP>=1?Math.min(1.0,(scP/Math.max(1,colP))/0.08):0;
+  const palFit=uniq<2?0:Math.exp(-(((uniq-5)/5)**2));
+  const a3=0.40*altSc+0.25*cohFit+0.20*scScore+0.15*palFit;
+
+  const gStarts=new Set();for(const [a] of groups)if(a>0)gStarts.add(a);
+  let bct=0,btot=0,ict=0,itot=0,bvj=0,bvtot=0,ivj=0,ivtot=0;
+  for(let i=1;i<n;i++){
+   const isB=gStarts.has(i);
+   if(cols[i-1]!==null&&cols[i]!==null){const d=cols[i-1]!==cols[i]?1:0;if(isB){bct+=d;btot++;}else{ict+=d;itot++;}}
+   if(vals[i-1]!==null&&vals[i]!==null&&vals[i-1]>0&&vals[i]>0){const lr=Math.abs(Math.log2(vals[i]/vals[i-1]));if(isB){bvj+=lr;bvtot++;}else{ivj+=lr;ivtot++;}}
+  }
+  const colAl=(btot>=1&&itot>=2)?Math.max(0,Math.min(1,(bct/btot-ict/itot)/0.6+0.3*(bct/btot))):0;
+  const valAl=(bvtot>=1&&ivtot>=2)?Math.max(0,Math.min(1,(bvj/bvtot-ivj/ivtot)/1.5)):0;
+  const a4=0.60*colAl+0.40*valAl;
+  return{total:0.35*a1+0.25*a2+0.25*a3+0.15*a4,a1,a2,a3,a4};
+ }
+ function revGaps(gaps){
+  const n=gaps.length,rg=new Array(n).fill(false);
+  for(let i=1;i<n;i++)if(gaps[i])rg[n-i]=true;
+  return rg;
+ }
+ function scoreBidir(vals,cols,gs,gaps){
+  const fwd=scoreOneDir(vals,cols,gs,gaps);
+  const rev=scoreOneDir(vals.slice().reverse(),cols.slice().reverse(),gs.slice().reverse(),revGaps(gaps));
+  if(rev.total>fwd.total){rev.dir='R->L';return rev;}
+  fwd.dir='L->R';return fwd;
+ }
+
+ function scoreHorizOne(cols,gs,gaps){
+  const n=cols.length,groups=[];let pos=0;
+  for(const sz of gs){groups.push([pos,pos+sz]);pos+=sz;}
+  const ng=groups.length,vc=cols.filter(c=>c!==null),nv=vc.length;
+  if(nv<8||ng<2)return{total:0,h1:0,h2:0,h3:0};
+  const rightC=new Map(),leftC=new Map();
+  for(const c of vc)rightC.set(c,(rightC.get(c)||0)+1);
+  const vocab=[...rightC.keys()];
+  let lTot=0,rTot=nv,bestZ=0;
+  for(let k=1;k<ng;k++){
+   const [a,b]=groups[k-1];
+   for(let i=a;i<b;i++){const c=cols[i];if(c!==null){leftC.set(c,(leftC.get(c)||0)+1);rightC.set(c,rightC.get(c)-1);lTot++;rTot--;}}
+   const ci=groups[k][0];
+   if(ci<3||n-ci<3||lTot===0||rTot===0)continue;
+   let tvd=0;for(const c of vocab)tvd+=Math.abs((leftC.get(c)||0)/lTot-(rightC.get(c)||0)/rTot);
+   tvd*=0.5;const bal=Math.exp(-(((ci/n-0.5)/0.28)**2));
+   const sc=tvd*(0.55+0.45*bal)*(gaps[ci]?1.0:0.90);
+   if(sc>bestZ)bestZ=sc;
+  }
+  let tm=false;
+  if(n>=10&&cols[0]&&cols[1]&&cols[n-2]&&cols[n-1]){
+   const iso=(ng>=3&&(groups[ng-1][1]-groups[ng-1][0])===2)||gaps[n-2];
+   if(iso&&(((cols[n-2]===cols[0]&&cols[n-1]===cols[1])||(cols[n-2]===cols[1]&&cols[n-1]===cols[0]))||(solidCompPair(cols[n-2],cols[n-1])&&solidCompPair(cols[0],cols[1]))))tm=true;
+  }
+  const h1=Math.min(1.0,bestZ+(tm?0.20:0));
+  const uniq=vocab.length,alt=bestAltRuns(cols),altFrac=alt.span/Math.max(1,nv);
+  const altSc=(alt.maxRuns>=3&&alt.span>=5)?(0.55*Math.exp(-(((alt.maxRuns-6)/3)**2))+0.45*Math.min(1.0,altFrac/0.45)):0;
+  let colP=0,sameC=0,scP=0;
+  for(let i=0;i<n-1;i++)if(cols[i]!==null&&cols[i+1]!==null){colP++;if(cols[i]===cols[i+1])sameC++;if(solidCompPair(cols[i],cols[i+1]))scP++;}
+  const runCoh=colP>0?sameC/colP:0;
+  const h2=0.40*altSc+0.25*(uniq>=2?Math.exp(-(((runCoh-0.55)/0.25)**2)):0)+0.20*(scP>=1?Math.min(1.0,(scP/Math.max(1,colP))/0.08):0)+0.15*(uniq<2?0:Math.exp(-(((uniq-5)/5)**2)));
+  const gStarts=new Set();for(const [a] of groups)if(a>0)gStarts.add(a);
+  let bct=0,btot=0,ict=0,itot=0;
+  for(let i=1;i<n;i++)if(cols[i-1]!==null&&cols[i]!==null){const d=cols[i-1]!==cols[i]?1:0;if(gStarts.has(i)){bct+=d;btot++;}else{ict+=d;itot++;}}
+  const colAl=(btot>=1&&itot>=2)?Math.max(0,Math.min(1,(bct/btot-ict/itot)/0.6+0.3*(bct/btot))):0;
+  const bySz=new Map();
+  for(const [a,b] of groups){const sz=b-a;if(sz>=3){if(!bySz.has(sz))bySz.set(sz,[]);bySz.get(sz).push(cols.slice(a,b));}}
+  let tSim=0,tPairs=0;
+  for(const [sz,seqs] of bySz){
+   const m=seqs.length;if(m<3)continue;
+   let mp=0;
+   for(let p=0;p<sz;p++){const cnt=new Map();for(const s of seqs)if(s[p]!==null)cnt.set(s[p],(cnt.get(s[p])||0)+1);for(const c of cnt.values())if(c>=2)mp+=c*(c-1)/2;}
+   tSim+=mp/sz;tPairs+=m*(m-1)/2;
+  }
+  const tmpl=tPairs>0?tSim/tPairs:0;
+  const h3=Math.max(colAl,0.5*colAl+0.5*tmpl);
+  return{total:0.25*h1+0.45*h2+0.30*h3,h1,h2,h3};
+ }
+ function scoreHorizBidir(cols,gs,gaps){
+  const f=scoreHorizOne(cols,gs,gaps),r=scoreHorizOne(cols.slice().reverse(),gs.slice().reverse(),revGaps(gaps));
+  if(r.total>f.total){r.dir='R->L';return r;}
+  f.dir='L->R';return f;
+ }
+
+ function shufInPlace(arr,rnd){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=arr[i];arr[i]=arr[j];arr[j]=t;}
+ }
+ function permsOf(k){
+  const res=[],a=[...Array(k).keys()];
+  function gen(i){if(i===k){res.push(a.slice());return;}for(let j=i;j<k;j++){[a[i],a[j]]=[a[j],a[i]];gen(i+1);[a[i],a[j]]=[a[j],a[i]];}}
+  gen(0);return res;
+ }
+ function scoreBlockOrder(blocks,ord){
+  const sv=[],sc=[],sgs=[],sgaps=[];
+  for(let bp=0;bp<ord.length;bp++){
+   const b=blocks[ord[bp]];
+   for(let i=0;i<b.v.length;i++){sv.push(b.v[i]);sc.push(b.c[i]);}
+   sgs.push(b.v.length);
+   sgaps.push(bp>0);
+   for(let i=1;i<b.g.length;i++)sgaps.push(b.g[i]);
+  }
+  return scoreBidir(sv,sc,sgs,sgaps).total;
+ }
+
+ /* Detector A: cabeceras por columna (exact_sums/selfcheck_scan.py) */
+ function scanColHeadersOne(vals,gs){
+  const n=vals.length,G=gs.length,starts=[0];
+  for(let i=0;i<G-1;i++)starts.push(starts[i]+gs[i]);
+  const nxt={};
+  for(let u=2;u<=12;u++){
+   const arr=new Array(G+1).fill(null);
+   for(let g=0;g<G;g++){let acc=0,h=g;while(h<G&&acc<u){acc+=gs[h];h++;}if(acc===u)arr[g]=h;}
+   nxt[u]=arr;
+  }
+  let best=null,nCand=0,stopped=false;
+  function better(m1,m2){for(let i=0;i<m1.length;i++)if(m1[i]!==m2[i])return m1[i]>m2[i];return false;}
+  function consider(snum,u,sections){
+   nCand++;if(nCand>25000){stopped=true;return;}
+   let exact=0,testable=0,total=0;const broken=[];
+   for(let si=0;si<sections.length;si++){
+    const units=sections[si].units,hs=si*u;
+    for(let j=0;j<u;j++){
+     const hv=vals[hs+j];if(hv===null)continue;
+     total++;let miss=0,sm=0;
+     for(const st of units){const x=vals[st+j];if(x===null)miss++;else sm+=x;}
+     if(miss===0){testable++;if(hv===sm)exact++;}
+     else broken.push({sec:si+1,col:j+1,hv,sm,miss,res:hv-sm});
+    }
+   }
+   if(testable===0)return;
+   const metric=[exact,exact/testable,testable,total,-snum,-u];
+   if(!best||better(metric,best.metric))best={metric,exact,testable,total,snum,u,broken};
+  }
+  function parseSec(si,snum,u,g,secs){
+   if(stopped)return;
+   if(si===snum){if(g===G)consider(snum,u,secs);return;}
+   const units=[];let h=g;
+   for(let k=1;k<=20;k++){
+    const nh=(h!==null&&h<G)?nxt[u][h]:null;if(nh===null)break;
+    units.push(starts[h]);h=nh;if(k<3)continue;
+    if(si===snum-1){if(h===G)consider(snum,u,secs.concat([{units:units.slice()}]));}
+    else{let m=h;while(m<G&&gs[m]===1&&vals[starts[m]]===null){m++;parseSec(si+1,snum,u,m,secs.concat([{units:units.slice()}]));}}
+   }
+  }
+  for(const snum of [1,2,3]){
+   for(let u=2;u<=12;u++){
+    let g=0,ok=true;
+    for(let t=0;t<snum;t++){g=(g!==null&&g<G)?nxt[u][g]:null;if(g===null){ok=false;break;}}
+    if(!ok)continue;
+    parseSec(0,snum,u,g,[]);if(stopped)break;
+   }
+   if(stopped)break;
+  }
+  return best;
+ }
+ function scanColHeaders(vals,gs){
+  const f=scanColHeadersOne(vals,gs);
+  const r=scanColHeadersOne(vals.slice().reverse(),gs.slice().reverse());
+  if(!f)return r;if(!r)return f;
+  return(r.exact>f.exact||(r.exact===f.exact&&r.exact/r.testable>f.exact/f.testable))?r:f;
+ }
+
+ /* Detector B: primera o última cuerda = suma del resto (exact_sums/leader_sum_scan.py) */
+ function scanLeader(vals,gs){
+  let best={exact:0,testable:0,mode:'leader',addend:null,addendN:0};
+  for(const mode of ['leader','trailer']){
+   let ex=0,te=0;const addCnt=new Map();let pos=0;
+   for(const sz of gs){
+    const g=vals.slice(pos,pos+sz);pos+=sz;
+    if(sz<3||g.some(v=>v===null))continue;
+    const head=mode==='leader'?g[0]:g[sz-1];
+    const rest=mode==='leader'?g.slice(1):g.slice(0,sz-1);
+    if(head<10)continue;
+    te++;
+    if(head===rest.reduce((a,b)=>a+b,0)){
+     ex++;for(const v of rest)addCnt.set(v,(addCnt.get(v)||0)+1);
+    }
+   }
+   if(ex>best.exact){
+    let topV=null,topN=0;for(const [v,c] of addCnt)if(c>topN){topV=v;topN=c;}
+    best={exact:ex,testable:te,mode,addend:topV,addendN:topN};
+   }
+  }
+  return best;
+ }
+
+ /* Dibujo en vivo del quipu cargado */
+ const COLOR_MAP={W:'#ece0c4',AB:'#a86e46',KB:'#633520',B:'#825638',BB:'#4d2e1b',BL:'#6f98bc',GG:'#7a8c72',MB:'#7c4d30',LC:'#4e5a61',YG:'#8b9659',LB:'#6b4426',R:'#a8473c'};
+ function colorHex(code){
+  if(!code)return'#4c5b53';
+  if(COLOR_MAP[code])return COLOR_MAP[code];
+  const parts=baseComps(code);
+  for(const p of parts)if(COLOR_MAP[p])return COLOR_MAP[p];
+  return'#8c8678';
+ }
+ function drawStrip(vals,cols,gs){
+  const svg=$('simStrip');svg.innerHTML='';
+  const n=vals.length,ng=gs.length;if(!n)return;
+  S('rect',{x:10,y:12,width:520,height:6,rx:3,fill:'#d6c7a3'},svg);
+  const gapW=Math.min(10,Math.max(3,Math.floor(110/Math.max(1,ng))));
+  const totalGaps=(ng-1)*gapW,avail=512-totalGaps;
+  const step=avail/n,cw=Math.max(2.5,Math.min(10,step*0.68));
+  const maxV=Math.max(10,...vals.filter(v=>v!==null&&v>0));
+  let x=14,idx=0;
+  for(let gi=0;gi<ng;gi++){
+   for(let k=0;k<gs[gi];k++){
+    const v=vals[idx],c=cols[idx];
+    const cx=x+(step-cw)/2;
+    if(v===null){
+     S('rect',{x:cx,y:18,width:cw,height:16,rx:1.5,fill:colorHex(c),opacity:'0.55'},svg);
+     S('line',{x1:cx,y1:37,x2:cx+cw,y2:41,stroke:'#f0908e','stroke-width':'1.4'},svg);
+    } else {
+     const h=24+Math.round(Math.log10(Math.max(1,v)+1)/Math.log10(maxV+1)*46);
+     S('rect',{x:cx,y:18,width:cw,height:h,rx:Math.min(3,cw/2),fill:colorHex(c)},svg);
+    }
+    x+=step;idx++;
+   }
+   x+=gapW;
+  }
+ }
+
+ /* Parser de texto (grupo,color,valor) y CSV oficial */
+ function splitCsvLine(line){
+  const out=[];let cur='',inQ=false;
+  for(let i=0;i<line.length;i++){
+   const ch=line[i];
+   if(ch==='"'){if(inQ&&line[i+1]==='"'){cur+='"';i++;}else inQ=!inQ;}
+   else if(ch===','&&!inQ){out.push(cur.trim());cur='';}
+   else cur+=ch;
+  }
+  out.push(cur.trim());return out;
+ }
+ function rowsToText(rows){return rows.map(r=>`${r[0]}, ${r[1]||''}, ${r[2]===null?'':r[2]}`).join('\n');}
+ function parseEditor(txt){
+  const rows=[],lines=txt.split(/\r?\n/);
+  for(const raw of lines){
+   const ln=raw.trim();if(!ln||ln.startsWith('#'))continue;
+   const p=splitCsvLine(ln);
+   if(p.length<2)continue;
+   if(rows.length===0&&/^(grupo|group|cuerda|cord)/i.test(p[0]))continue;
+   const g=p[0]||'1';
+   const col=(p[1]&&p[1]!=='NULL'&&p[1]!=='-')?p[1]:null;
+   let val=null;
+   if(p.length>=3&&p[2]!==''&&p[2]!=='NULL'&&p[2]!=='-'&&p[2]!=='?'){
+    const num=Number(p[2]);if(Number.isFinite(num)&&num>=0)val=Math.round(num);
+   }
+   rows.push([g,col,val]);
+  }
+  return rows;
+ }
+ function buildArrays(rows){
+  const vals=[],cols=[],gs=[],gaps=[];let curG=null;
+  for(let i=0;i<rows.length;i++){
+   const [g,c,v]=rows[i];
+   vals.push(v);cols.push(c);
+   if(g===curG&&gs.length){gs[gs.length-1]++;gaps.push(false);}
+   else{gs.push(1);gaps.push(i>0);curG=g;}
+  }
+  return{vals,cols,gs,gaps};
+ }
+
+ function setValla(id,cls,tag,txt){
+  $(id+'Box').className='valla '+cls;
+  $(id+'Tag').className='vbadge '+cls;
+  $(id+'Tag').textContent=tag;
+  $(id+'Txt').innerHTML=txt;
+ }
+
+ let curName=PRESETS.qu10001.name;
+ let loadedSheets=null;
+ let baseRowsWithNulls=null;
+
+ function evaluate(){
+  const t0=performance.now();
+  const rows=parseEditor($('simEd').value);
+  if(rows.length<6){
+   $('simVerdict').className='sim-verdict bad';
+   $('simVerdict').textContent='Necesitamos al menos 6 cuerdas (formato: grupo, color, valor) para evaluar el quipu.';
+   return;
+  }
+  const {vals,cols,gs,gaps}=buildArrays(rows);
+  const n=vals.length,ng=gs.length;
+  const nVal=vals.filter(v=>v!==null&&v>0).length;
+  const nNull=vals.filter(v=>v===null).length;
+  const nCol=cols.filter(c=>c!==null).length;
+  const valCov=nVal/n,colCov=nCol/n;
+
+  $('simTitle').textContent=`${curName} · ${n} cuerdas · ${ng} grupos`;
+  $('simNullInfo').textContent=nNull>0?`${nNull} vacías (NULL)`:'0 vacías';
+  drawStrip(vals,cols,gs);
+
+  const rnd=rng(20261129);
+  const NPERM=300;
+  const horizOnly=(nVal<10||valCov<0.70);
+
+  let pass1=false,pass2='no';
+  if(horizOnly){
+   const obs=scoreHorizBidir(cols,gs,gaps);
+   let geq=0;
+   for(let t=0;t<NPERM;t++){const sc=cols.slice();shufInPlace(sc,rnd);if(scoreHorizBidir(sc,gs,gaps).total>=obs.total-1e-12)geq++;}
+   const p1=(geq+1)/(NPERM+1);pass1=p1<=0.05;
+   setValla('v1',pass1?'pass':'fail',pass1?'PASA (SOLO COLOR)':'NO PASA',
+    `Modo solo color y posición (sin inventar ceros, cobertura numérica ${Math.round(valCov*100)}%). Puntaje <span class="mono">H = ${obs.total.toFixed(3)}</span> (${obs.dir}), barajado global <span class="mono">p = ${p1.toFixed(3)}</span>.`);
+   $('simBars').innerHTML=[['H1 zonas',obs.h1],['H2 color',obs.h2],['H3 bordes',obs.h3],['Nudos',valCov]].map(([k,v])=>`<div class="abar"><div class="abar-top"><span>${k}</span><span>${v.toFixed(2)}</span></div><div class="abar-tr"><i style="width:${Math.round(v*100)}%"></i></div></div>`).join('');
+   setValla('v2','part','SOLO COLOR','Tiene menos de 70 % de cuerdas con nudos, así que no entra en la comparación numérica de Huánuco. Se evalúa solo por orden visual.');
+  } else {
+   const obs=scoreBidir(vals,cols,gs,gaps);
+   const pairs=vals.map((v,i)=>[v,cols[i]]);
+   let geq1=0;
+   for(let t=0;t<NPERM;t++){
+    const sh=pairs.slice();shufInPlace(sh,rnd);
+    const sv=sh.map(x=>x[0]),sc=sh.map(x=>x[1]);
+    if(scoreBidir(sv,sc,gs,gaps).total>=obs.total-1e-12)geq1++;
+   }
+   const p1=(geq1+1)/(NPERM+1);pass1=p1<=0.05;
+   setValla('v1',pass1?'pass':'fail',pass1?'PASA':'NO PASA',
+    `Puntaje de parecido <span class="mono">S = ${obs.total.toFixed(3)}</span> (${obs.dir}). Barajado global (${NPERM} veces): <span class="mono">p = ${p1.toFixed(3)}</span>. ${pass1?'Supera el azar simple (hay orden).':'El azar iguala este puntaje.'}`);
+   $('simBars').innerHTML=[['A1 mitades',obs.a1],['A2 razones',obs.a2],['A3 color',obs.a3],['A4 bordes',obs.a4]].map(([k,v])=>`<div class="abar"><div class="abar-top"><span>${k}</span><span>${v.toFixed(2)}</span></div><div class="abar-tr"><i style="width:${Math.round(v*100)}%"></i></div></div>`).join('');
+
+   // Null 2 within-group
+   const groups=[];let pos=0;for(const sz of gs){groups.push([pos,pos+sz]);pos+=sz;}
+   let geq2=0;
+   for(let t=0;t<NPERM;t++){
+    const sv=[],sc=[];
+    for(const [a,b] of groups){
+     const ch=[];for(let i=a;i<b;i++)ch.push([vals[i],cols[i]]);
+     shufInPlace(ch,rnd);for(const x of ch){sv.push(x[0]);sc.push(x[1]);}
+    }
+    if(scoreBidir(sv,sc,gs,gaps).total>=obs.total-1e-12)geq2++;
+   }
+   const p2=(geq2+1)/(NPERM+1);
+
+   // Null 3 block-order (exact if g<=6; con g<=4 y lectura doble L->R/R->L no tiene potencia para p<0.05)
+   const blocks=[];pos=0;
+   for(const sz of gs){blocks.push({v:vals.slice(pos,pos+sz),c:cols.slice(pos,pos+sz),g:gaps.slice(pos,pos+sz)});pos+=sz;}
+   let p3=1,n3Note='',n3Underpowered=(ng<=4);
+   if(ng<=1){p3=1;n3Note=' (solo 1 bloque, sin potencia)';}
+   else if(ng<=6){
+    const allP=permsOf(ng);let geq3=0;
+    for(const ord of allP)if(scoreBlockOrder(blocks,ord)>=obs.total-1e-12)geq3++;
+    p3=geq3/allP.length;
+    n3Note=ng<=2?' (solo 2 bloques, sin potencia)':` (exacto ${geq3}/${allP.length}${ng<=4?', sin potencia con ≤4 bloques':''})`;
+   } else {
+    let geq3=0;const idxs=[...Array(ng).keys()];
+    for(let t=0;t<NPERM;t++){const o=idxs.slice();shufInPlace(o,rnd);if(scoreBlockOrder(blocks,o)>=obs.total-1e-12)geq3++;}
+    p3=(geq3+1)/(NPERM+1);
+   }
+   const ok2=p2<=0.05,ok3=(!n3Underpowered&&p3<=0.05);
+   if(n3Underpowered){
+    pass2=ok2?'all':'no';
+    setValla('v2',ok2?'pass':'fail',ok2?'PASA (N2)':'NO PASA',
+     `Dentro del grupo (N2): <span class="mono">p = ${p2.toFixed(3)}</span> ${ok2?'(pasa)':'(no pasa)'}. Orden de bloques (N3): <span class="mono">p = ${p3.toFixed(3)}</span>${n3Note}.`);
+   } else {
+    pass2=(ok2&&ok3)?'all':(ok2||ok3)?'part':'no';
+    setValla('v2',pass2==='all'?'pass':pass2==='part'?'part':'fail',
+     pass2==='all'?'PASA 2 DE 2':pass2==='part'?'PASA 1 DE 2':'PASA 0 DE 2',
+     `Dentro del grupo (N2): <span class="mono">p = ${p2.toFixed(3)}</span> ${ok2?'(pasa)':'(no pasa)'}. Orden de bloques (N3): <span class="mono">p = ${p3.toFixed(3)}</span>${n3Note}.`);
+   }
+  }
+
+  // Valla 3: cuentas exactas (Detector A + Detector B)
+  const colHit=ng>=4?scanColHeaders(vals,gs):null;
+  const colPass=Boolean(colHit&&colHit.exact>=3&&colHit.testable>=4&&colHit.exact/colHit.testable>=0.60);
+  const leadHit=scanLeader(vals,gs);
+  const leadPass=leadHit.exact>=3;
+  let pass3=false;
+  if(colPass){
+   pass3=true;
+   // Full-search null check (100 perms in browser)
+   const vPos=[];for(let i=0;i<n;i++)if(vals[i]!==null)vPos.push(i);
+   const pool=vPos.map(i=>vals[i]);let mx=0;
+   for(let t=0;t<100;t++){
+    const sh=pool.slice();shufInPlace(sh,rnd);
+    const w=vals.slice();for(let k=0;k<vPos.length;k++)w[vPos[k]]=sh[k];
+    const h=scanColHeaders(w,gs);if(h&&h.exact>mx)mx=h.exact;
+   }
+   const brTxt=colHit.broken.length?` · ${colHit.broken.length} columna(s) con cuerda rota (faltan ${colHit.broken.map(b=>b.res).join(' y ')})`:'';
+   setValla('v3','pass',`PASA · ${colHit.exact}/${colHit.testable} COLUMNAS`,
+    `Cabeceras que suman su columna: <b>${colHit.exact} de ${colHit.testable} completas exactas</b>${brTxt}. Al repetir toda la búsqueda en 100 barajados, el azar llegó máximo a <span class="mono">${mx}</span>.`);
+  } else if(leadPass){
+   pass3=true;
+   const vPos=[];for(let i=0;i<n;i++)if(vals[i]!==null)vPos.push(i);
+   const pool=vPos.map(i=>vals[i]);let mx=0;
+   for(let t=0;t<250;t++){
+    const sh=pool.slice();shufInPlace(sh,rnd);
+    const w=vals.slice();for(let k=0;k<vPos.length;k++)w[vPos[k]]=sh[k];
+    const h=scanLeader(w,gs);if(h.exact>mx)mx=h.exact;
+   }
+   const fixTxt=leadHit.addend!==null?` (sumando más repetido: <span class="mono">${leadHit.addend}</span> en ${leadHit.addendN} grupos)`:'';
+   setValla('v3','pass',`PASA · ${leadHit.exact}/${leadHit.testable} GRUPOS`,
+    `Regla de almacén (${leadHit.mode==='leader'?'primera':'última'} cuerda = suma del resto): <b>${leadHit.exact} de ${leadHit.testable} grupos exactos</b>${fixTxt}. Máximo al azar en 250 barajados: <span class="mono">${mx}</span>.`);
+  } else {
+   const colInfo=colHit&&colHit.exact>0?` (${colHit.exact}/${colHit.testable} por columna)`:'';
+   const ldInfo=leadHit.exact>0?` (${leadHit.exact}/${leadHit.testable} por grupo)`:'';
+   const nZero=vals.filter(v=>v===0).length;
+   const zHint=nZero>0?` Atención: hay ${nZero} cuerda(s) con valor 0; convertir vacías en 0 rompe marcadores y sumas reales.`:'';
+   setValla('v3','fail','NO PASA',
+    `Sin patrón de sumas exactas detectado${colInfo}${ldInfo}.${zHint} Estos dos detectores buscan cabeceras por columna y primera o última cuerda igual a la suma del grupo.`);
+  }
+
+  // Veredicto resumen
+  const vBox=$('simVerdict');
+  if(pass3&&pass2!=='no'){
+   vBox.className='sim-verdict good';
+   vBox.innerHTML='<b>Pasa parecido duro y cuentas exactas.</b> Este sería el perfil de un pariente verificable: orden real y aritmética que cuadra cuerda por cuerda.';
+  } else if(pass3){
+   vBox.className='sim-verdict good';
+   vBox.innerHTML='<b>Pasa la Valla 3 (cuentas exactas), pero no se parece a Huánuco.</b> Tiene contabilidad real comprobable cuerda por cuerda, de otro género.';
+  } else if(pass1&&pass2==='all'){
+   vBox.className='sim-verdict gold';
+   vBox.innerHTML='<b>Pasa Valla 1 (orden) y Valla 2 (parecido duro), pero sin sumas explícitas en Valla 3.</b> Es un buen candidato estructural para revisar con un arqueólogo.';
+  } else if(pass1&&pass2==='part'){
+   vBox.className='sim-verdict gold';
+   vBox.innerHTML='<b>Pasa orden y parte del parecido duro, pero sin cuentas exactas explícitas.</b> Queda como candidato para revisar con un arqueólogo.';
+  } else if(pass1){
+   vBox.className='sim-verdict gold';
+   vBox.innerHTML='<b>Solo pasa la Valla 1 (tiene orden frente al azar).</b> Ganarle al barajado simple no basta para probar parentesco ni contabilidad exacta.';
+  } else {
+   vBox.className='sim-verdict bad';
+   vBox.innerHTML='<b>No pasa ninguna de las tres vallas.</b> Con estas reglas no se distingue del azar ni muestra sumas exactas internas.';
+  }
+  const ms=Math.max(1,Math.round(performance.now()-t0));
+  $('simTime').textContent=`Calculado en vivo en ${ms} ms con las mismas reglas del código Python (300 barajados por control; orden exacto si hay ≤ 6 bloques).`;
+ }
+
+ function loadPreset(key){
+  const pr=PRESETS[key];if(!pr)return;
+  curName=pr.name;
+  baseRowsWithNulls=pr.rows.map(r=>r.slice());
+  $('simEd').value=rowsToText(pr.rows);
+  $('simSheet').style.display='none';
+  document.querySelectorAll('[data-preset]').forEach(b=>{
+   const on=b.dataset.preset===key;
+   b.className=on?'btn active':'btn alt';
+  });
+  evaluate();
+ }
+ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>loadPreset(b.dataset.preset));
+ $('simRun').onclick=()=>{baseRowsWithNulls=parseEditor($('simEd').value);evaluate();};
+ $('simZeroBtn').onclick=()=>{
+  const cur=parseEditor($('simEd').value);
+  if(!baseRowsWithNulls||cur.some(r=>r[2]===null))baseRowsWithNulls=cur.map(r=>r.slice());
+  const z=cur.map(r=>[r[0],r[1],r[2]===null?0:r[2]]);
+  $('simEd').value=rowsToText(z);evaluate();
+ };
+ $('simNullBtn').onclick=()=>{
+  if(baseRowsWithNulls){$('simEd').value=rowsToText(baseRowsWithNulls);evaluate();}
+ };
+
+ // Carga de CSV local (acepta formato simple, huanuco-QU10001.csv o quipus_hackathon.csv oficial)
+ $('simFile').onchange=ev=>{
+  const f=ev.target.files&&ev.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+   const text=String(rd.result||'').replace(/^\uFEFF/,'');
+   const lines=text.split(/\r?\n/).filter(l=>l.trim());
+   if(lines.length<2)return;
+   const hdr=splitCsvLine(lines[0]).map(s=>s.toLowerCase());
+   const idxQu=hdr.indexOf('codigo_qu'),idxKh=hdr.indexOf('codigo_kh');
+   if(idxQu>=0&&idxKh>=0){
+    const idxG=hdr.indexOf('grupo_uid'),idxGO=hdr.indexOf('grupo_ordinal');
+    const idxC=hdr.indexOf('color'),idxEC=hdr.indexOf('estado_color');
+    const idxV=hdr.indexOf('valor'),idxEV=hdr.indexOf('estado_valor');
+    const idxInc=hdr.indexOf('incidencias_json');
+    const map=new Map();
+    for(let i=1;i<lines.length;i++){
+     const p=splitCsvLine(lines[i]);
+     const qu=p[idxQu],kh=p[idxKh];if(!qu||!kh)continue;
+     const hasVal=idxEV>=0?(p[idxEV]==='suma_de_valores_registrados'&&p[idxV]!==''):(p[idxV]!=='');
+     const hasCol=idxEC>=0?((p[idxEC]==='un_codigo'||p[idxEC]==='varios_codigos')&&p[idxC]!==''):(p[idxC]!=='');
+     const isNpl=idxInc>=0&&(p[idxInc]||'').includes('NONPOSITIVE_LENGTH');
+     if(isNpl&&!hasVal&&!hasCol)continue;
+     const k=`${qu}/${kh}`;
+     if(!map.has(k))map.set(k,[]);
+     const gval=(idxG>=0&&p[idxG])?p[idxG]:((idxGO>=0&&p[idxGO])?`O_${p[idxGO]}`:'1');
+     map.get(k).push([gval,hasCol?p[idxC]:null,hasVal?Math.round(Number(p[idxV])):null]);
+    }
+    loadedSheets=map;
+    const sel=$('simSheet');sel.innerHTML='';
+    const keys=[...map.keys()].sort();
+    for(const k of keys){const o=document.createElement('option');o.value=k;o.textContent=`${k} (${map.get(k).length}c)`;sel.appendChild(o);}
+    sel.style.display='inline-block';
+    const def=keys.includes('QU0168/KH0172')?'QU0168/KH0172':keys[0];
+    sel.value=def;
+    document.querySelectorAll('[data-preset]').forEach(b=>b.className='btn alt');
+    curName=`CSV local · ${def}`;
+    baseRowsWithNulls=map.get(def).map(r=>r.slice());
+    $('simEd').value=rowsToText(baseRowsWithNulls);
+    evaluate();
+   } else if(hdr.includes('cuerda')&&hdr.includes('color_ascher')&&hdr.includes('valor')){
+    const ic=hdr.indexOf('cuerda'),icol=hdr.indexOf('color_ascher'),iv=hdr.indexOf('valor');
+    const out=[];let gi=1;
+    for(let i=1;i<lines.length;i++){
+     const p=splitCsvLine(lines[i]);if((p[ic]||'').includes('.'))continue;
+     const n=out.length;gi=n<6?1:n<21?2:n<24?3:4;
+     out.push([gi,p[icol]||null,p[iv]?Math.round(Number(p[iv])):null]);
+    }
+    $('simSheet').style.display='none';
+    document.querySelectorAll('[data-preset]').forEach(b=>b.className='btn alt');
+    curName=`CSV local · ${f.name}`;
+    baseRowsWithNulls=out.map(r=>r.slice());
+    $('simEd').value=rowsToText(out);evaluate();
+   } else {
+    $('simSheet').style.display='none';
+    document.querySelectorAll('[data-preset]').forEach(b=>b.className='btn alt');
+    curName=`CSV local · ${f.name}`;
+    $('simEd').value=text;
+    baseRowsWithNulls=parseEditor(text);evaluate();
+   }
+  };
+  rd.readAsText(f);
+ };
+ $('simSheet').onchange=ev=>{
+  const k=ev.target.value;if(!loadedSheets||!loadedSheets.has(k))return;
+  curName=`CSV local · ${k}`;
+  baseRowsWithNulls=loadedSheets.get(k).map(r=>r.slice());
+  $('simEd').value=rowsToText(baseRowsWithNulls);evaluate();
+ };
+
+ const initP=new URLSearchParams(location.search).get('preset');
+ loadPreset(PRESETS[initP]?initP:'qu10001');
 })();
 
 go((parseInt(location.hash.slice(1))||1)-1);

@@ -106,12 +106,12 @@ def main():
                    exact=ex, testable=te, mode=mode, p_full_search=p_full, null_full_max=max(d_full),
                    p_head_reassign=p_head, null_head_max=max(d_head),
                    most_common_addend=fixed, exact_groups_with_it=fixed_n,
-                   engine_rank_170=e['rank'] if e else None, engine_perm_p=e['perm_p_250'] if e else None)
+                   engine_rank_171=e['rank'] if e else None, engine_perm_p=(e.get('perm_p_1000') if e else None))
         out.append(row)
         print(f"{k:15s} {str(s['alias']):8s} {str(s['proc']):10s} exact={ex}/{te} {mode:7s} "
               f"full-search null: max {max(d_full)}, p={p_full:.6f} | head-reassign null: max {max(d_head)}, p={p_head:.6f} | "
               f"addend {fixed} in {fixed_n} of {ex} exact groups | engine: "
-              + (f"#{e['rank']}/170, p={e['perm_p_250']}" if e else 'not in the 170'))
+              + (f"#{e['rank']}/171, p={e.get('perm_p_1000')}" if e else 'not in the 171'))
     provs = Counter((s['proc'] or 'sin procedencia') for s in elig.values())
     fl_prov = Counter((elig[r[3]]['proc'] or 'sin procedencia') for r in flagged)
     top_prov, k_top = fl_prov.most_common(1)[0]

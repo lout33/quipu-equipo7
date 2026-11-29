@@ -1226,7 +1226,7 @@ function renderTab4() {
     </table>
     <div class="note-box warn">
       <strong style="color:var(--gold)">⚠ Confusor de catalogador atrapado (no sobrevender paleta global):</strong><br>
-      En todo el corpus (587 KH), el código <code>KB</code> aparece en <strong>${kb.UR?.pct_kh_with_kb ?? 43.8}%</strong> de fichas <code>UR</code> (${kb.UR?.kh_with_kb ?? 159}/${kb.UR?.total_kh ?? 363}) y <strong>${kb.PE?.pct_kh_with_kb ?? 51.8}%</strong> de <code>PE</code>, pero solo en <strong>${kb.AS?.pct_kh_with_kb ?? 13.4}%</strong> de fichas Ascher <code>AS</code> (${kb.AS?.kh_with_kb ?? 21}/${kb.AS?.total_kh ?? 157}; <strong>0/41</strong> en Huánuco 171). La convergencia <code>{W,AB,KB,W:KB}</code> es real en <strong>Leymebamba</strong> (<code>#4 UR018</code> tiene <strong>92.6%</strong> en esos 4 tokens; <code>#11 UR017</code> <strong>67.5%</strong>), pero <em>no</em> existe fuera de Leymebamba (<code>0/8</code> en Top 10).
+      En todo el corpus (587 KH), el código <code>KB</code> aparece en <strong>${kb.UR?.pct_kh_with_kb ?? 43.8}%</strong> de fichas <code>UR</code> (${kb.UR?.kh_with_kb ?? 159}/${kb.UR?.total_kh ?? 363}) y <strong>${kb.PE?.pct_kh_with_kb ?? 51.8}%</strong> de <code>PE</code>, pero solo en <strong>${kb.AS?.pct_kh_with_kb ?? 13.4}%</strong> de fichas Ascher <code>AS</code> (${kb.AS?.kh_with_kb ?? 21}/${kb.AS?.total_kh ?? 157}; <strong>0/41</strong> con la tríada <code>{W,AB,KB}</code> en Huánuco 171). La convergencia <code>{W,AB,KB,W:KB}</code> es real en <strong>Leymebamba</strong> (<code>#4 UR018</code> tiene <strong>92.6%</strong> en esos 4 tokens; <code>#11 UR017</code> <strong>67.5%</strong>), pero <em>no</em> existe fuera de Leymebamba (<code>0/8</code> en Top 10).
     </div>
   `;
 }

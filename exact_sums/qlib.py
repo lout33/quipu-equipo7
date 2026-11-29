@@ -1,4 +1,4 @@
-"""Scratch audit helpers (not part of the project). Read-only on the corpus."""
+"""Read-only corpus loader and group layout helpers for exact_sums/."""
 import os, sys, sqlite3, json, statistics, math, random
 from collections import defaultdict, Counter
 sys.dont_write_bytecode = True
