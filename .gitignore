@@ -1,0 +1,24 @@
+# Bases §8 — NEVER commit or redistribute the official hackathon corpus
+data/*
+!data/README.md
+*.sqlite
+*.sqlite3
+*.db
+*.zip
+quipus_hackathon*.csv
+huanuco-QU10001.csv
+
+# Generated outputs (reproduced locally via `python3 run_all.py`)
+engine/out/
+findings-explorer.html
+checkpoint3-pitch.html
+
+# OS / Python artifacts
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+
+# Salidas locales (derivadas del corpus): se regeneran con run_all.py
+out/
+exact_sums/out/

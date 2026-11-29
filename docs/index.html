@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parecerse no basta · Equipo7 · Hackatón Global del Quipu 2026</title>
+<meta name="description" content="Equipo7: buscamos parientes de Huánuco 1549, atacamos nuestro propio Top 5 y subimos la vara a cuentas exactas que pueden fallar cuerda por cuerda.">
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#2a2f3a;--ink:#ece8df;--mute:#9aa0ac;--gold:#e0b04a;--red:#e5604d;--green:#6cc08b;--blue:#6aa7d8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.deck{height:100%;position:relative;overflow:hidden}
+section{position:absolute;inset:0;padding:5vh 7vw 9vh;display:none;flex-direction:column;justify-content:center;gap:2.2vh;overflow:auto}
+section.on{display:flex}
+h1{font-size:clamp(34px,6vw,76px);line-height:1.04;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.4vw,42px);line-height:1.12;margin:0;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}
+.lead{font-size:clamp(18px,2vw,26px);color:var(--ink);max-width:56ch}
+.mute{color:var(--mute)}
+.gold{color:var(--gold)}.red{color:var(--red)}.green{color:var(--green)}.blue{color:var(--blue)}
+.tag{font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.row{display:flex;gap:2vw;flex-wrap:wrap;align-items:stretch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;flex:1;min-width:210px}
+.big{font:700 clamp(34px,4.6vw,60px)/1 ui-monospace,Menlo,monospace}
+.small{font-size:14px}
+table{border-collapse:collapse;width:100%;max-width:900px;font-size:clamp(14px,1.5vw,18px)}
+th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:600;font-size:.82em;text-transform:uppercase;letter-spacing:.08em}
+td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
+tr.bad td{background:rgba(229,96,77,.12)}
+tr.bad td:first-child{border-left:3px solid var(--red)}
+.ok{color:var(--green)}.no{color:var(--red)}
+.bars{display:flex;flex-direction:column;gap:9px;max-width:920px}
+.bar{display:flex;align-items:center;gap:12px}
+.bar .l{width:34%;font-size:15px;color:var(--mute)}
+.bar .t{height:26px;background:var(--panel);border:1px solid var(--line);border-radius:6px;flex:1;position:relative;overflow:hidden}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bar .v{width:130px;font:600 15px ui-monospace,Menlo,monospace}
+.ladder{display:flex;flex-direction:column;gap:10px;max-width:900px}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.step b{font:700 28px/1 ui-monospace,Menlo,monospace;color:var(--gold);width:34px}
+.step.top{border-color:var(--gold)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:10px 7vw;background:linear-gradient(transparent,rgba(15,17,21,.96) 40%);font-size:13px;color:var(--mute);z-index:5}
+nav button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+nav a{color:var(--gold);text-decoration:none}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}.dots i.on{background:var(--gold)}
+.quote{font:italic 600 clamp(20px,2.6vw,34px)/1.25 Georgia,serif;color:var(--gold);max-width:30ch}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font:600 13px ui-monospace,Menlo,monospace;border:1px solid var(--line)}
+.chip.g{color:var(--green);border-color:var(--green)}.chip.r{color:var(--red);border-color:var(--red)}.chip.y{color:var(--gold);border-color:var(--gold)}
+ul{margin:0;padding-left:1.1em;max-width:70ch}li{margin:4px 0}
+@media (max-width:700px){section{padding:4vh 5vw 11vh}.bar .l{width:44%}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="on">
+  <div class="tag">Equipo7 · Hackatón Global del Quipu 2026 · Nivel 2 + Nivel 3</div>
+  <h1>Parecerse no basta.</h1>
+  <p class="lead">Buscamos quipus parecidos a Huánuco 1549, atacamos nuestro propio resultado y la prueba que resistió es la que puede fallar cuerda por cuerda.</p>
+  <div class="quote">“Donde no cuadra, hay una cuerda rota.”</div>
+  <p class="mute small">Todo corre con Python estándar en un comando · MIT · sin datos del corpus en este sitio · IA declarada.</p>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="tag">1 · El embudo, sin inventar ceros</div>
+  <h2>600 carpetas, 587 fichas, tres destinos</h2>
+  <div class="bars">
+    <div class="bar"><span class="l">600 QU oficiales</span><span class="t"><i style="width:100%"></i></span><span class="v">600</span></div>
+    <div class="bar"><span class="l">587 fichas KH</span><span class="t"><i style="width:97.8%"></i></span><span class="v">587</span></div>
+    <div class="bar"><span class="l">Carril 1 · completas</span><span class="t"><i style="width:46.5%;background:var(--gold)"></i></span><span class="v">279</span></div>
+    <div class="bar"><span class="l">Carril Horizontal · posición + color</span><span class="t"><i style="width:27.8%;background:var(--green)"></i></span><span class="v">167</span></div>
+    <div class="bar"><span class="l">Excluidas</span><span class="t"><i style="width:23.5%;background:var(--mute)"></i></span><span class="v">141</span></div>
+  </div>
+  <div class="row">
+    <div class="card"><div class="big gold">171</div><div class="small mute">residual tipo Huánuco (foco del Top 5)</div></div>
+    <div class="card"><div class="big">101</div><div class="small mute">tablas periódicas</div></div>
+    <div class="card"><div class="big">7</div><div class="small mute">jerarquías sumatorias</div></div>
+    <div class="card"><div class="big green">0</div><div class="small mute">ceros inventados sobre 12,628 cuerdas sin nudos</div></div>
+  </div>
+  <p class="mute small">279 + 167 + 141 = 587. Limpiamos 963 filas fantasma <span class="mono">NONPOSITIVE_LENGTH</span> (incluida <span class="mono">KH0592</span>, fuera de la lista de Contreras 2026) sin tocar las 815 cuerdas reales sin longitud.</p>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="tag">2 · Medir el parecido y atacarlo</div>
+  <h2>Cada ficha compite contra sus propias copias barajadas</h2>
+  <div class="row">
+    <div class="card"><div class="mono gold">control ciego · QU10001</div><div class="big">z = +7.34</div><div class="small mute">p = 0.001 con 26 cuerdas · z = +4.89 en el núcleo de 23</div></div>
+    <div class="card"><div class="mono gold">FDR dentro de las 171</div><div class="big">14 / 171</div><div class="small mute">q ≤ 0.10 (11 con q ≤ 0.05)</div></div>
+    <div class="card"><div class="mono gold">Carril Horizontal</div><div class="big">48 / 167</div><div class="small mute">q ≤ 0.10 sin usar números (8 fichas sin ningún nudo); control ciego z = +3.47</div></div>
+  </div>
+  <p>Tres nulos: barajar todo, barajar <b>dentro</b> de cada grupo y barajar el <b>orden de los bloques</b>. Lectura en ambos sentidos, también dentro de cada barajado.</p>
+  <p class="mute small">El Carril Horizontal prueba que hay orden en espacio y color. No dice qué significa.</p>
+</section>
+
+<!-- 4 -->
+<section>
+  <div class="tag">3 · Nivel 2 · el Top 5</div>
+  <h2>Cinco vecinos más cercanos, no cinco parientes</h2>
+  <table>
+    <tr><th>#</th><th>Ficha</th><th class="n">Evidencia</th><th class="n">q (171)</th><th class="n">Nulo grupo</th><th class="n">Nulo bloques</th></tr>
+    <tr><td>1</td><td class="mono">QU0200 · AS188</td><td class="n">0.668</td><td class="n">0.034</td><td class="n ok">0.021</td><td class="n mute">1.000*</td></tr>
+    <tr><td>2</td><td class="mono">QU0283 · UR059</td><td class="n">0.630</td><td class="n">0.034</td><td class="n no">0.264</td><td class="n no">0.421</td></tr>
+    <tr><td>3</td><td class="mono">QU0031 · AS030</td><td class="n">0.617</td><td class="n">0.043</td><td class="n no">0.123</td><td class="n no">0.253</td></tr>
+    <tr><td>4</td><td class="mono">QU0247 · UR018</td><td class="n">0.577</td><td class="n">0.128</td><td class="n ok">0.001</td><td class="n no">0.194</td></tr>
+    <tr><td>5</td><td class="mono">QU0055 · AS045</td><td class="n">0.558</td><td class="n">0.034</td><td class="n no">0.185</td><td class="n no">0.164</td></tr>
+  </table>
+  <p class="small mute">Corte #5 / #6: <span class="mono">Δ = 0.005</span>, y lo decimos. *<span class="mono">QU0200</span> tiene solo 2 grupos: el nulo de bloques no tiene potencia. p crudo, 1,000 permutaciones, sin BH.</p>
+  <p><b>Lectura honesta:</b> 2 de 5 muestran orden interno por encima del azar; ninguno aporta evidencia sobre el orden de los bloques, que es lo que Alejo Rojas señaló como más determinante. Es una lista de trabajo para el arqueólogo.</p>
+</section>
+
+<!-- 5 -->
+<section>
+  <div class="tag">4 · El giro</div>
+  <h2>Ganarle al azar demuestra orden, no Huánuco</h2>
+  <div class="row">
+    <div class="card"><div class="big gold">46–47 %</div><div class="small mute">de las fichas le ganan al barajado con una regla trivial: “cuerdas vecinas comparten color”.</div></div>
+    <div class="card"><div class="big gold">2 / 5</div><div class="small mute">del Top 5 resiste el nulo dentro del grupo. Con el nulo de bloques, 0 / 5.</div></div>
+  </div>
+  <p class="lead">La vara era baja. Necesitamos una regularidad que pueda fallar.</p>
+  <p>Una identidad aritmética es una: o la cabecera vale la suma de su columna, o no. Y nuestro propio pitch había mostrado como “espejismo” a un quipu que la cumple.</p>
+</section>
+
+<!-- 6 -->
+<section>
+  <div class="tag">5 · QU0168 · AS156 · Pachacamac</div>
+  <h2>Seis de seis exactas. Las dos que fallan son las dos con cuerdas rotas.</h2>
+  <table>
+    <tr><th>Sección</th><th>Columna</th><th class="n">Cabecera</th><th class="n">Suma de la columna</th><th class="n">Sin valor</th><th></th></tr>
+    <tr><td>1</td><td>A · primera</td><td class="n">160</td><td class="n">160</td><td class="n">0</td><td class="ok">exacta</td></tr>
+    <tr class="bad"><td>1</td><td>A · segunda</td><td class="n">350</td><td class="n">300</td><td class="n">1</td><td class="no">falta 50</td></tr>
+    <tr><td>1</td><td>B · primera</td><td class="n">160</td><td class="n">160</td><td class="n">0</td><td class="ok">exacta</td></tr>
+    <tr><td>1</td><td>B · segunda</td><td class="n">330</td><td class="n">330</td><td class="n">0</td><td class="ok">exacta</td></tr>
+    <tr><td>2</td><td>A · primera</td><td class="n">140</td><td class="n">140</td><td class="n">0</td><td class="ok">exacta</td></tr>
+    <tr class="bad"><td>2</td><td>A · segunda</td><td class="n">360</td><td class="n">256</td><td class="n">2</td><td class="no">faltan 104</td></tr>
+    <tr><td>2</td><td>B · primera</td><td class="n">140</td><td class="n">140</td><td class="n">0</td><td class="ok">exacta</td></tr>
+    <tr><td>2</td><td>B · segunda</td><td class="n">360</td><td class="n">360</td><td class="n">0</td><td class="ok">exacta</td></tr>
+  </table>
+  <p class="small mute">Valores de AS156 publicados por Ascher y Ascher (1978, <i>Databook</i>, <a style="color:var(--gold)" href="https://courses.cit.cornell.edu/quipu/data/as156.pdf">cornell.edu</a>). Una identidad solo cuenta si todos sus valores están registrados: <b>NULL no es cero</b>.</p>
+  <p>Lo que falta (50 y 104) devuelve la cabecera a 2000 de 4000. Que sean 52 + 52 es la lectura de los Ascher, no algo que fije la suma. Con la búsqueda completa repetida en 20,000 barajados, el máximo fue <b>1</b> identidad; observadas, 6. Y <span class="mono">QU0131</span> (Ica): 7 de 8, con una discrepancia de 1.</p>
+</section>
+
+<!-- 7 -->
+<section>
+  <div class="tag">6 · ¿Un caso aislado?</div>
+  <h2>Seis fichas marcadas de 438. Las seis son de Inkawasi.</h2>
+  <div class="row">
+    <div class="card"><div class="big">66 / 118</div><div class="small mute">grupos comprobables donde la primera cuerda vale la suma del resto</div></div>
+    <div class="card"><div class="big">6 → 6</div><div class="small mute">fichas marcadas, todas del mismo sitio; Inkawasi tiene 26 de las 438 (hipergeométrica 2.4e-08)</div></div>
+    <div class="card"><div class="big">2–3 vs 6–15</div><div class="small mute">máximo del azar con la búsqueda completa repetida vs identidades observadas</div></div>
+  </div>
+  <p>Un total, una cantidad fija y el resto: la fórmula que Urton y Chu (2015, 2019) publicaron como propia de ese almacén. <b>La recuperamos a ciegas con una regla general; no la descubrimos.</b> Nuestro motor de parecido llamó ruido a dos de ellas.</p>
+  <p class="mute small">No sabemos qué se contaba. En Inkawasi, 52 de 118 grupos comprobables no cuadran y no los explicamos.</p>
+</section>
+
+<!-- 8 -->
+<section>
+  <div class="tag">7 · Qué responde esto</div>
+  <h2>Tres escalones de evidencia</h2>
+  <div class="ladder">
+    <div class="step"><b>1</b><div><b style="font:700 18px system-ui;color:var(--ink)">Orden.</b> El quipu le gana a sus copias barajadas. Casi la mitad del corpus, incluso con una regla trivial. <span class="mute">No está revuelto; nada más.</span></div></div>
+    <div class="step"><b>2</b><div><b style="font:700 18px system-ui;color:var(--ink)">Parecido a Huánuco que resiste nulos duros.</b> <span class="mute">El Top 5, con sus límites a la vista.</span></div></div>
+    <div class="step top"><b>3</b><div><b style="font:700 18px system-ui;color:var(--ink)">Cuentas que cuadran.</b> Identidades exactas que pueden fallar cuerda por cuerda, medidas contra un azar que repite la búsqueda y respaldadas por lecturas publicadas. <span class="gold">Ocho fichas.</span></div></div>
+  </div>
+  <p class="lead">Ninguna ficha está a la vez en los escalones 2 y 3. La primera que lo esté será el primer pariente verificable de Huánuco.</p>
+  <p class="mute small">No desciframos nada. Entregamos una vara más alta: una regularidad es verificable cuando puede fallar cuerda por cuerda.</p>
+</section>
+
+<!-- 9 -->
+<section>
+  <div class="tag">Apéndice · límites, reproducción y transparencia</div>
+  <h2>Lo que no afirmamos</h2>
+  <ul>
+    <li>No probamos significado ni pertenencia a Huánuco. “Residual tipo Huánuco” es lo que no es periódico ni sumatorio.</li>
+    <li>Leymebamba es una pista, no un hallazgo: 2 / 10 en el Top 10 suave (p = 0.108); solo con el corte Top 11 llega a p = 0.019.</li>
+    <li><span class="mono">posicion_cm</span> vale 0 en 37,523 de 37,526 cuerdas: cortamos grupos por <span class="mono">grupo_uid</span> y no usamos la separación física en cm.</li>
+    <li>Los detectores de cuentas exactas son estrechos; no son un censo de todos los quipus con sumas. La vista del reto no trae subsidiarias.</li>
+    <li>Las lecturas de AS156 e Inkawasi ya estaban publicadas. Lo nuestro: llegar a ellas a ciegas, medirlas contra un azar que repite la búsqueda y ver que el motor de parecido las descarta.</li>
+  </ul>
+  <div class="row">
+    <div class="card"><div class="mono gold">Reproducir</div><div class="small">Pon el corpus oficial en <span class="mono">data/</span> y ejecuta <span class="mono">python3 run_all.py</span> (≈ 2 min, Python 3.10+, sin dependencias).</div></div>
+    <div class="card"><div class="mono gold">Datos (Bases §8)</div><div class="small">Este sitio y el repositorio no contienen el corpus ni salidas con sus cuerdas.</div></div>
+    <div class="card"><div class="mono gold">IA (Bases §9)</div><div class="small">Gemini 4 Neon, GPT-6.2 Astra, Fable 5.2 y Claude Sonnet 5.5, declarados por módulo en el README. Ningún LLM calcula en tiempo de ejecución.</div></div>
+  </div>
+</section>
+
+</div>
+
+<nav>
+  <button id="prev">←</button>
+  <div class="dots" id="dots"></div>
+  <span><a href="https://github.com/lout33/quipu-equipo7">repositorio</a> · <span id="pg"></span> · ← → · H oculta esto</span>
+  <button id="next">→</button>
+</nav>
+
+<script>
+const S=[...document.querySelectorAll('section')];let i=0;
+const dots=document.getElementById('dots'),pg=document.getElementById('pg'),nav=document.querySelector('nav');
+S.forEach((_,k)=>{const d=document.createElement('i');d.onclick=()=>go(k);dots.appendChild(d)});
+function go(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,j)=>s.classList.toggle('on',j===i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));pg.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){go(i-1)}else if(e.key==='h'||e.key==='H'){nav.style.display=nav.style.display==='none'?'flex':'none'}});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
