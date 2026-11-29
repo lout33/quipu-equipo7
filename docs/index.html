@@ -120,6 +120,7 @@ section.hero > .wrap{position:relative;z-index:1;gap:22px;max-width:1480px}
 .rule.on i{color:var(--gold);border-color:var(--gold)}
 #tplSvg .cord{transition:opacity .25s ease}
 #tplSvg .blk{transition:opacity .25s ease}
+#funRules .rule{padding:7px 14px}
 
 /* Slide 5 Top 5 */
 .score-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -370,28 +371,20 @@ svg text{user-select:none}
 <!-- 3 · EMBUDO VISUAL -->
 <section>
   <div class="wrap">
-    <h2>587 fichas en tres grupos, sin inventar un solo cero</h2>
-    <div class="stage" style="padding:18px 22px">
-      <svg id="funnelSvg" viewBox="0 0 1160 285" width="100%"></svg>
+    <h2>587 fichas, tres preguntas</h2>
+    <p class="lead" style="margin-top:-6px;max-width:none">Si a una ficha le faltan los números, no se los inventamos: la medimos con lo que sí tiene.</p>
+    <div class="stage" style="padding:6px 20px 2px;display:grid;gap:5px">
+      <svg id="funnelSvg" viewBox="0 0 1160 328" width="100%" role="img" aria-label="Las 587 fichas pasan tres preguntas: se puede leer, tiene números y le gana al azar"></svg>
+      <div class="rules4" id="funRules" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <button class="rule" data-rule="0"><i>1</i><b>¿Se puede leer?</b><span>12+ cuerdas · 2+ grupos · color</span></button>
+        <button class="rule" data-rule="1"><i>2</i><b>¿Tiene números?</b><span>7 de cada 10 cuerdas</span></button>
+        <button class="rule" data-rule="2"><i>3</i><b>¿Le gana al azar?</b><span>1,000 barajados</span></button>
+      </div>
+      <div class="qcalc" id="funCap" style="font-family:var(--sans);font-size:16.5px"></div>
     </div>
-    <div class="row">
-      <div class="card">
-        <div class="card-title gold">171 compatibles con Huánuco</div>
-        <p>Apartamos antes 101 tablas repetitivas y 7 sumas directas. De estas 171, <b>14 pasan el filtro de múltiples pruebas</b> (<span class="mono">q ≤ 0.10</span>).</p>
-      </div>
-      <div class="card">
-        <div class="card-title teal">48 de 167 rescatadas</div>
-        <p>Tienen orden real (<span class="mono">q ≤ 0.10</span>) mirando solo color y posición, incluyendo <b>8 sin ningún nudo</b>. Control <span class="mono">QU10001</span>: <span class="mono">z = +3.47</span>.</p>
-      </div>
-      <div class="card">
-        <div class="card-title">Datos limpios, sin ceros inventados</div>
-        <p>Nunca ponemos 0 cuando faltan nudos (12,628 cuerdas). Quitamos <b>963 filas vacías</b> sin color ni valor (<span class="mono">NONPOSITIVE_LENGTH</span>, incluida <span class="mono">KH0592</span>) y dejamos intactas 815 cuerdas reales.</p>
-      </div>
-    </div>
-    <p class="cue">En vez de descartar 167 fichas con pocos nudos o llenarlas de ceros, las revisamos aparte usando solo color y posición.</p>
+    <p class="cue" style="max-width:none">Nunca ponemos <span class="mono">0</span> donde faltan nudos (12,628 cuerdas). Quitamos <b>963 filas vacías</b> sin color ni valor y dejamos intactas 815 cuerdas reales.</p>
   </div>
 </section>
-
 <!-- 4 · BARAJAR ES VARA BAJA -->
 <section>
   <div class="wrap">
@@ -1017,64 +1010,79 @@ function drawNullHist(svg,scores,obs,upto,label){
  btns.forEach((b,j)=>b.onclick=()=>show(sel===j?-1:j));
  show(-1);
 })();
-/* ---------- 3 · embudo visual (1160x285) ---------- */
+/* ---------- 3 · tres preguntas (1160x336) ---------- */
 (function(){
  const svg=$('funnelSvg');
- // Stage 1: 600 QU
- S('rect',{x:14,y:66,width:165,height:152,rx:14,fill:'#18201c',stroke:'#44574d','stroke-width':1.5},svg);
- T('600',{x:96,y:134,'text-anchor':'middle','font-size':44,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
- T('carpetas QU',{x:96,y:164,'text-anchor':'middle','font-size':16,fill:'#cfd7d1'},svg);
- T('corpus oficial',{x:96,y:186,'text-anchor':'middle','font-size':13.5,fill:'#9fb0a5'},svg);
+ const mono={'font-family':'ui-monospace,Menlo,monospace','font-weight':700};
+ const INK='#f1ede4',SOFT='#cfd7d1',MUT='#9fb0a5',GOLD='#dfb96a',TEAL='#7ad0be',RED='#f0908e';
+ const G=[S('g',{},svg),S('g',{},svg),S('g',{},svg)];
+ const box=(g,x,y,w,h,fill,stroke,sw)=>S('rect',{x,y,width:w,height:h,rx:14,fill,stroke,'stroke-width':sw||1.5},g);
+ const tx=(g,s,x,y,size,fill,o={})=>T(s,{x,y,'font-size':size,fill,'text-anchor':o.a||'start','font-weight':o.w||400,...(o.m?mono:{})},g);
+ const badge=(g,n,cx,cy)=>{S('circle',{cx,cy,r:15,fill:'#0a0f0c',stroke:MUT,'stroke-width':2},g);T(String(n),{x:cx,y:cy+6,'text-anchor':'middle','font-size':17,fill:INK,...mono},g)};
+ const arrowH=(g,x1,x2,y,col)=>{S('path',{d:`M${x1} ${y}L${x2} ${y}`,stroke:col,'stroke-width':3,'stroke-linecap':'round',fill:'none'},g);S('path',{d:`M${x2-9} ${y-8}L${x2} ${y}L${x2-9} ${y+8}`,fill:'none',stroke:col,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},g)};
+ const arrowV=(g,x,y1,y2,col)=>{S('path',{d:`M${x} ${y1}L${x} ${y2}`,stroke:col,'stroke-width':3,'stroke-linecap':'round',fill:'none'},g);S('path',{d:`M${x-8} ${y2-9}L${x} ${y2}L${x+8} ${y2-9}`,fill:'none',stroke:col,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},g)};
+ const checks=(g,x,y0,items)=>items.forEach((s,i)=>{tx(g,'✓',x,y0+i*28,17,TEAL,{w:700});tx(g,s,x+24,y0+i*28,16,SOFT)});
+ const Y=130;
 
- // Arrow 1->2
- S('path',{d:'M 184 142 L 228 142',stroke:'#44574d','stroke-width':3,'stroke-linecap':'round'},svg);
- S('path',{d:'M 220 134 L 230 142 L 220 150',fill:'none',stroke:'#44574d','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},svg);
+ box(svg,0,72,118,116,'#18201c','#44574d');
+ tx(svg,'587',59,124,46,INK,{a:'middle',w:700,m:1});
+ tx(svg,'fichas',59,148,17,SOFT,{a:'middle'});
+ tx(svg,'de 600 carpetas',59,170,13,MUT,{a:'middle'});
+ arrowH(svg,122,160,Y,'#44574d');
 
- // Stage 2: 587 KH
- S('rect',{x:236,y:66,width:185,height:152,rx:14,fill:'#18201c',stroke:'#44574d','stroke-width':1.5},svg);
- T('587',{x:328,y:134,'text-anchor':'middle','font-size':44,'font-weight':700,fill:'#f1ede4','font-family':'ui-monospace,Menlo'},svg);
- T('fichas KH',{x:328,y:164,'text-anchor':'middle','font-size':16,fill:'#cfd7d1'},svg);
- T('5 dobles separadas',{x:328,y:186,'text-anchor':'middle','font-size':13.5,fill:'#9fb0a5'},svg);
+ const a=G[0];
+ box(a,164,10,304,166,'#18201c','#44574d');
+ badge(a,1,190,38);tx(a,'¿Se puede leer?',214,45,22,INK,{w:700});
+ checks(a,190,82,['12 cuerdas o más','2 grupos o más','color en 7 de cada 10 cuerdas']);
+ tx(a,'y no ser una anomalía de Dallas',190,164,14,MUT);
+ arrowV(a,316,180,206,RED);tx(a,'no',330,198,14,RED,{w:700});
+ box(a,164,208,304,116,'#141a17','#2d3a33');
+ tx(a,'141',188,246,28,SOFT,{w:700,m:1});tx(a,'no se pueden leer',250,245,18,SOFT,{w:700});
+ [['110','muy cortas',188,282],['22','un solo grupo',338,282],['8','anomalía Dallas',188,308],['1','sin color',338,308]].forEach(([n,l,x,y])=>{
+  tx(a,n,x,y,19,RED,{w:700,m:1});tx(a,l,x+n.length*11.5+8,y-1,14.5,SOFT)});
 
- // 3 Branch curves
- const branches=[
-  {y1:98,y2:48,col:'#dfb96a',w:12},
-  {y1:142,y2:142,col:'#7ad0be',w:8},
-  {y1:186,y2:236,col:'#53635a',w:6}
+ const b=G[1];
+ arrowH(b,472,524,Y,TEAL);tx(b,'446',498,Y-16,17,TEAL,{a:'middle',w:700,m:1});tx(b,'sí',498,Y+26,13.5,TEAL,{a:'middle',w:700});
+ box(b,528,10,304,166,'#18201c','#44574d');
+ badge(b,2,554,38);tx(b,'¿Tiene números?',578,45,22,INK,{w:700});
+ checks(b,554,82,['número en 7 de cada 10 cuerdas','10 cuerdas con número, mínimo','suma total de 100 o más']);
+ arrowV(b,680,180,206,RED);tx(b,'no',694,198,14,RED,{w:700});
+ box(b,528,208,304,116,'#16302b','#3a6a5e');
+ tx(b,'167',552,246,28,TEAL,{w:700,m:1});tx(b,'solo color y posición',614,245,17.5,INK,{w:700});
+ tx(b,'no rellenamos con ceros',552,272,15.5,SOFT);
+ tx(b,'146',552,294,15,TEAL,{w:700,m:1});tx(b,'con pocos números',552+3*9+8,294,14.5,SOFT);
+ tx(b,'21',552,314,15,TEAL,{w:700,m:1});tx(b,'con suma menor a 100',552+2*9+8,314,14.5,SOFT);
+
+ const c=G[2];
+ arrowH(c,836,888,Y,GOLD);tx(c,'279',862,Y-16,17,GOLD,{a:'middle',w:700,m:1});tx(c,'sí',862,Y+26,13.5,TEAL,{a:'middle',w:700});
+ arrowH(c,836,888,266,TEAL);tx(c,'167',862,250,17,TEAL,{a:'middle',w:700,m:1});
+ badge(c,3,908,20);tx(c,'¿Le gana al azar?',932,27,21,INK,{w:700});
+ tx(c,'barajamos las cuerdas 1,000 veces',892,45,14.5,SOFT);
+ tx(c,'q ≤ 0.10: hasta 1 de 10 es colado',892,65,14.5,GOLD,{w:700});
+ box(c,892,78,268,118,'#2f2818',GOLD,1.8);
+ tx(c,'14',914,148,46,GOLD,{w:700,m:1});tx(c,'le ganan al azar',982,130,17,INK,{w:700});tx(c,'de 171 tipo Huánuco',982,153,15,SOFT);
+ box(c,892,208,268,116,'#16302b',TEAL,1.8);
+ tx(c,'48',914,272,46,TEAL,{w:700,m:1});tx(c,'le ganan al azar',982,254,17,INK,{w:700});tx(c,'de 167 sin números',982,277,15,SOFT);
+ tx(c,'incluye 8 sin ningún nudo',914,306,13,MUT);
+
+ const cap=$('funCap'),btns=[...document.querySelectorAll('#funRules .rule')];
+ const DEF='<span>Partimos de 587 fichas (600 carpetas: 18 sin cuerdas y 5 con dos fichas). Toca una pregunta, o las teclas 1 a 3.</span>';
+ const SAY=[
+  '<b>¿Se puede leer?</b> Hace falta 12 cuerdas o más, 2 grupos o más y color en 7 de cada 10. Pasan 446. Salen 141, cada una por su primer motivo: 110 muy cortas, 22 de un solo grupo, 8 anomalías de Dallas y 1 sin color.',
+  '<b>¿Tiene números?</b> Con número en 7 de cada 10 cuerdas y suma de 100 o más, va a las 4 reglas de Huánuco: son 279. Las otras 167 se miden solo con color y posición, sin rellenar con ceros.',
+  '<b>¿Le gana al azar?</b> Barajamos 1,000 veces. Con <span class="mono">q ≤ 0.10</span>, hasta 1 de cada 10 que pasan puede ser colado. De las 171 tipo Huánuco (las otras 108 ya tienen otra explicación), 14 le ganan. De las 167 sin números, 48.'
  ];
- branches.forEach(b=>{
-  S('path',{d:`M 424 ${b.y1} C 472 ${b.y1}, 472 ${b.y2}, 524 ${b.y2}`,fill:'none',stroke:b.col,'stroke-width':b.w,opacity:'0.75','stroke-linecap':'round'},svg);
- });
-
- // Lane 1: 279 -> 171 Huánuco + 101 + 7
- S('rect',{x:530,y:12,width:230,height:74,rx:12,fill:'#2f2818',stroke:'#786435','stroke-width':1.5},svg);
- T('279',{x:586,y:56,'text-anchor':'middle','font-size':32,'font-weight':700,fill:'#dfb96a','font-family':'ui-monospace,Menlo'},svg);
- T('Completos',{x:632,y:44,'font-size':17,'font-weight':700,fill:'#f1ede4'},svg);
- T('valor + color',{x:632,y:66,'font-size':14,fill:'#cfd7d1'},svg);
-
- S('path',{d:'M 764 48 L 800 48',stroke:'#dfb96a','stroke-width':2.5},svg);
- S('rect',{x:806,y:12,width:340,height:74,rx:12,fill:'#2f2818',stroke:'#dfb96a','stroke-width':2},svg);
- T('171 tipo Huánuco',{x:826,y:44,'font-size':20,'font-weight':700,fill:'#dfb96a'},svg);
- T('14 FDR · + 101 periódicas · 7 sumas',{x:826,y:68,'font-size':14.5,fill:'#f1ede4'},svg);
-
- // Lane 2: 167 -> 48
- S('rect',{x:530,y:105,width:230,height:74,rx:12,fill:'#16302b',stroke:'#3a6a5e','stroke-width':1.5},svg);
- T('167',{x:586,y:149,'text-anchor':'middle','font-size':32,'font-weight':700,fill:'#7ad0be','font-family':'ui-monospace,Menlo'},svg);
- T('Horizontal',{x:632,y:137,'font-size':17,'font-weight':700,fill:'#f1ede4'},svg);
- T('sin imputar 0',{x:632,y:159,'font-size':14,fill:'#cfd7d1'},svg);
-
- S('path',{d:'M 764 142 L 800 142',stroke:'#7ad0be','stroke-width':2.5},svg);
- S('rect',{x:806,y:105,width:340,height:74,rx:12,fill:'#16302b',stroke:'#7ad0be','stroke-width':1.5},svg);
- T('48 con orden real',{x:826,y:137,'font-size':20,'font-weight':700,fill:'#7ad0be'},svg);
- T('solo color y posición · 8 con 0 nudos',{x:826,y:161,'font-size':14.5,fill:'#f1ede4'},svg);
-
- // Lane 3: 141 excluded
- S('rect',{x:530,y:198,width:616,height:74,rx:12,fill:'#141a17',stroke:'#2d3a33','stroke-width':1.5},svg);
- T('141',{x:586,y:243,'text-anchor':'middle','font-size':32,'font-weight':700,fill:'#9fb0a5','font-family':'ui-monospace,Menlo'},svg);
- T('Excluidas por baja cobertura o anomalías',{x:636,y:231,'font-size':17,'font-weight':700,fill:'#cfd7d1'},svg);
- T('963 filas fantasma NONPOSITIVE_LENGTH limpiadas (incl. KH0592)',{x:636,y:254,'font-size':14,fill:'#9fb0a5'},svg);
+ let sel=-1;
+ function show(k){
+  sel=k;
+  btns.forEach((x,j)=>{x.classList.toggle('on',j===k);x.setAttribute('aria-pressed',j===k)});
+  G.forEach((g,j)=>{g.style.opacity=(k<0||j===k)?1:.2});
+  cap.innerHTML=k<0?DEF:SAY[k];
+ }
+ btns.forEach((x,j)=>x.onclick=()=>show(sel===j?-1:j));
+ G.forEach((g,j)=>{g.style.cursor='pointer';g.style.transition='opacity .25s ease';g.addEventListener('click',()=>show(sel===j?-1:j))});
+ show(-1);
 })();
-
 /* ---------- 4 · barajar ---------- */
 const TPL='CCCCCCBCBCBCBCBC'.split('');
 const REAL=TPL.slice();[REAL[4],REAL[6]]=[REAL[6],REAL[4]];
